@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mitorya — v18.3</title>
+<title>Mitorya — v19</title>
 <script>
 /* ============================================================
    VERSÃO DO JOGO — Sidney: a cada build nova, troque SÓ este
@@ -11,7 +11,7 @@
    compara ao abrir para se atualizar sozinho no navegador
    dos jogadores, sem ninguém precisar apertar Ctrl+Shift+R.
    ============================================================ */
-const BUILD_VERSION="18.3";
+const BUILD_VERSION="19";
 function compareBuildVersions(a,b){
   const pa=String(a).replace(/^v/i,"").split(".").map(x=>parseInt(x,10)||0);
   const pb=String(b).replace(/^v/i,"").split(".").map(x=>parseInt(x,10)||0);
@@ -1785,13 +1785,60 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
  #boardActions{flex-wrap:nowrap;min-height:48px}
  #advBtn{min-height:46px}
 }
+
+/* ===== v19: moeda, configurações, gráficos, texto, tapete ===== */
+.coin-face.me{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c04e 48%,#b45309 100%);border-color:#ffdf7e;color:#451a03}
+.coin-face.opp{background:radial-gradient(circle at 35% 30%,#c4b5fd,#7c3aed 52%,#2e1065 100%);border-color:#a78bfa;color:#f5f3ff}
+.coin-face .coinwho{font-size:15px;font-weight:1000;letter-spacing:.04em;text-align:center;padding:0 10px;line-height:1.15}
+.coin-face .dragonmini{width:56px}
+.coin-legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.coin-legend span{border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px;border:2px solid}
+.coin-legend .lg-me{background:rgba(245,192,78,.18);border-color:#f5c04e;color:#ffdf7e}
+.coin-legend .lg-opp{background:rgba(124,58,237,.25);border-color:#a78bfa;color:#ddd6fe}
+#board.board-img{background-size:cover;background-position:center;background-repeat:no-repeat}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(100,106,208,.25);text-align:left}
+.setrow:last-child{border-bottom:0}
+.setrow .setlbl{font-weight:800;font-size:15px}
+.setrow .setnote{display:block;font-weight:600;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.4}
+.setrow select{min-height:46px;border-radius:10px;padding:8px 10px;font-size:15px;font-weight:700;max-width:55%}
+.setswitch{position:relative;width:58px;height:34px;flex:0 0 auto;border-radius:999px;border:2px solid var(--border2);background:rgba(13,10,40,.8);cursor:pointer;padding:0}
+.setswitch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:#c2c6f2;transition:left .18s,background .18s}
+.setswitch.on{background:linear-gradient(180deg,#3d8bff,var(--blue2));border-color:#7db1ff}
+.setswitch.on::after{left:26px;background:#fff}
+.setradio{display:flex;flex-direction:column;gap:8px;width:100%}
+.setradio label{display:flex;gap:10px;align-items:flex-start;background:rgba(13,10,40,.55);border:1.5px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;font-weight:800;text-align:left}
+.setradio label.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.setradio input{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.setradio small{display:block;font-weight:600;color:var(--mut);margin-top:2px;line-height:1.4}
+.settings-box{width:min(94vw,560px)}
+.redeemrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.redeemrow input{flex:1;min-width:180px;min-height:50px;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:800;text-transform:uppercase}
+.redeemrow button{min-height:50px;padding:10px 20px;font-size:15px;font-weight:900}
+body.gfx-baixa .rune-ring{display:none}
+body.gfx-baixa .card,body.gfx-baixa #board,body.gfx-baixa .panel{box-shadow:none!important}
+body.gfx-baixa .card.playable{animation:none}
+body.gfx-baixa .confetti{display:none}
+body.gfx-media .rune-ring svg{animation:none}
+body.gfx-media .card{box-shadow:0 3px 8px rgba(0,0,0,.45)}
+body.cardtext-grande .card .nome{font-size:14.5px}
+body.cardtext-grande .card .efeito{font-size:12.5px}
+body.cardtext-grande #bigCard .nome{font-size:24px}
+body.cardtext-grande #bigCard .efeito{font-size:18px}
+body.cardtext-pequeno .card .nome{font-size:11px}
+body.cardtext-pequeno .card .efeito{font-size:9.5px}
+body.cardtext-pequeno #bigCard .nome{font-size:18px}
+body.cardtext-pequeno #bigCard .efeito{font-size:14px}
+.profitem .profboard{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}
+.profitem .profback{width:74px;height:104px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 8px}
+.pava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 </style>
 
 </head>
 <body>
 <div id="screenApp" class="screen on">
 <header class="appbar">
- <div class="logo">MITORYA<small>JOGO DE CARTAS · v18.3</small></div>
+ <div class="logo">MITORYA<small>JOGO DE CARTAS · v19</small></div>
  <nav class="appnav">
   <button data-nav="home" class="on" onclick="showView('home')">Início</button>
   <button data-nav="modes" onclick="showView('modes')">Jogar</button>
@@ -1802,6 +1849,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
   <button data-nav="online" onclick="showView('online')">Online</button>
   <button data-nav="history" onclick="showView('history')">Histórico</button>
   <button data-nav="profile" onclick="showView('profile')">Perfil</button>
+  <button data-nav="settings" onclick="showView('settings')">⚙ Configurações</button>
  </nav>
  <div class="creditchip" title="Créditos para comprar cartas"><small>Créditos</small>● <span class="js-credits">0</span></div>
  <button class="profilechip" onclick="showView('profile')" title="Meu perfil">
@@ -1898,10 +1946,16 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
    </section>
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
-    <div class="upd"><b>v18.3 — Destaque honesto e blefe respeitado</b> <span>· agora</span>
+    <div class="upd"><b>v19 — Cosméticos sorteados, configurações e códigos</b> <span>· agora</span>
+       <p><strong>Efeitos honestos:</strong> a fase de Efeitos só espera se houver Magia/Armadilha realmente usável (com alvo e espaço). Sem uso possível, ela avança sozinha — para você, o robô e o online.</p>
+       <p><strong>Novos cosméticos na loja:</strong> 3 versos, 6 tapetes (a imagem preenche o tabuleiro) e 5 avatares. Por padrão jogamos com <b>cosméticos sorteados</b>: o verso é o do dono do deck sorteado e o tapete é o de quem começa, para os dois. Em Configurações dá para jogar sempre com os seus.</p>
+       <p><strong>Moeda clara, rendição e AFK:</strong> a moeda mostra quem começa e de quem é o deck, com faces de cores diferentes. Render-se não rende créditos e, no Ranqueado, perde pontos como derrota. <b>3 turnos seguidos estourando o cronômetro (fixo em 75s) sem agir = derrota automática</b>, como rendição; agir a tempo zera a contagem.</p>
+       <p><strong>Configurações e códigos:</strong> menu novo com som, música, animações, gráficos, texto das cartas, vibração e conta. Códigos de resgate podem ser digitados na loja e no perfil (precisa de conta).</p>
+       <p>Os dois jogadores online precisam estar na <b>v19</b>.</div>
+    <div class="upd"><b>v18.3 — Destaque honesto e blefe respeitado</b>
        <p><strong>Só brilha quem pode jogar:</strong> Especial e Lendária só ficam douradas na mão quando você tem tributo válido em campo. Sem tributo, elas ficam apagadas, sem fingir que dá para invocar.</p>
        <p><strong>Blefe fica blefe:</strong> Unidade colocada virada pra baixo neste turno não é oferecida para revelar na fase de Revelação do mesmo turno. Ela só pode ser revelada a partir do seu próximo turno.</p>
-       <p>Os dois jogadores online precisam estar na <b>v18.3</b>.</p></div>
+       <p>Os dois jogadores online precisam estar na mesma versão.</p></div>
     </section>
    </div>
   </section>
@@ -1965,7 +2019,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
     <li><b>Revelação</b> — revele suas Unidades ocultas, se quiser.</li>
     <li><b>Ataque</b> — ataque com suas Unidades prontas.</li>
    </ol>
-   <p>Cada turno tem <b>cronômetro de 75 segundos</b> (dá para mudar para 60s, 90s ou desligar no menu da partida): estourou, passa a vez. O relógio pausa durante animações, carta em destaque e escolha de tributo.</p>
+   <p>Cada turno tem <b>cronômetro fixo de 75 segundos</b> (não é configurável): estourou, passa a vez. O relógio pausa durante animações, carta em destaque e escolha de tributo. <b>AFK:</b> estourar o tempo <b>3 turnos seguidos sem agir</b> é derrota automática, como render-se (sem créditos e, no Ranqueado, perdendo pontos); qualquer ação válida ou encerrar o turno a tempo zera a contagem. A fase de Efeitos só espera se houver efeito realmente usável; sem alvo ou sem espaço, ela avança sozinha.</p>
    <h3>✦ Invocação, tributo e cartas ocultas</h3>
    <ul>
     <li><b>1 invocação por turno</b> para todo mundo: você, o robô e o adversário online. <b>Quem joga em segundo invoca 2 Unidades só no primeiro turno dele</b>; depois disso, 1 por turno como todo mundo.</li>
@@ -1993,7 +2047,8 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
     <li><b>Treino</b> (contra o robô): para aprender e testar. <b>Não rende créditos de partida nem progresso de missão</b>; recompensas de evento e bônus resgatáveis continuam valendo normalmente.</li>
     <li><b>Casual</b> (fila casual, sala com código ou convite a amigo): rende <b>+150</b> vitória / <b>+75</b> empate / <b>+40</b> derrota em créditos para cosméticos. <b>Casual nunca vale pontos nem elo.</b></li>
     <li><b>Ranqueado</b> (fila própria contra desconhecidos, precisa de conta, sem limite de partidas): mesmos créditos do Casual e é <b>o único modo que vale elo</b>. Você começa <b>Sem elo</b> e sobe para <b>Escama</b> (100 pontos), <b>Garra</b> (200) e <b>Dragão</b> (350). Sem elo, derrota não tira ponto; do Escama pra cima tira, e zerar derruba de elo. Vitória e derrota mexem de 15 a 25 pontos, e <b>só entram quando os dois jogadores confirmam o mesmo resultado</b>.</li>
-    <li><b>Render-se não rende créditos</b> em nenhum modo.</li>
+    <li><b>Render-se não rende créditos</b> em nenhum modo e, no Ranqueado, <b>perde pontos como uma derrota</b> (quem fica recebe a vitória normal). Derrota automática por AFK (3 timeouts seguidos sem agir) conta do mesmo jeito, no Casual e no Ranqueado.</li>
+    <li><b>Cosméticos da partida:</b> no modo padrão (sorteados), o verso das cartas é o equipado pelo <b>dono do deck sorteado</b> e o tapete é o equipado por <b>quem começa</b>, para os dois jogadores; sem item equipado, vale o padrão. Em Configurações, &quot;Jogar sempre com os meus cosméticos&quot; mostra só os seus para você.</li>
     <li>Missões do dia contam em partidas Casual e Ranqueado.</li>
    </ul>
    <h3>👁 Espectador e informações públicas</h3>
@@ -2005,7 +2060,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
    <ul>
     <li>Invocar: toque/clique na carta e escolha o estilo. No celular a carta abre grande com os botões de ação; depois os espaços válidos brilham e você toca onde ela entra. Se pedir tributo, as Unidades sacrificáveis brilham para você escolher; toque fora para cancelar sem custo.</li>
     <li>No PC, arrastar carta é com o botão direito do mouse; o esquerdo seleciona e invoca. No celular é tudo no toque, sem arrastar: tocar na carta abre ela grande para ler e agir.</li>
-    <li>Em partida não há menu de navegação: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida (☰), onde também ficam registro, regras, tutorial, som, animações e cronômetro.</li>
+    <li>Em partida não há menu de navegação: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida (☰), onde também ficam registro, regras, tutorial e as Configurações (som, música, animações e mais). O cronômetro é fixo em 75s.</li>
    </ul>
   </div>
   </section>
@@ -2015,7 +2070,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
  <section class="view" id="view-online">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>🌐 Jogar online</h2><p><b>Ranqueado</b> logo abaixo: só pela fila, só contra desconhecidos, quantas partidas quiser. Depois vêm o <b>Casual</b> (sala com código, fila casual e amigos, sem valer pontos nem elo). Os dois jogadores precisam estar na mesma versão (v18.3).</p></div>
+   <div><h2>🌐 Jogar online</h2><p><b>Ranqueado</b> logo abaixo: só pela fila, só contra desconhecidos, quantas partidas quiser. Depois vêm o <b>Casual</b> (sala com código, fila casual e amigos, sem valer pontos nem elo). Os dois jogadores precisam estar na mesma versão (v19).</p></div>
   </div>
    <section class="panel rankedcard">
     <div class="rankedme">
@@ -2159,10 +2214,18 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
    <button data-shoptab="cartas" onclick="setShopTab('cartas')">🂠 Cartas</button>
    <button data-shoptab="emotes" onclick="setShopTab('emotes')">😂 Emotes</button>
    <button data-shoptab="avatares" onclick="setShopTab('avatares')">🧙 Avatares</button>
-   <button data-shoptab="tabuleiros" onclick="setShopTab('tabuleiros')">🌌 Tabuleiros</button>
+   <button data-shoptab="tabuleiros" onclick="setShopTab('tabuleiros')">🌌 Tapetes</button>
    <button data-shoptab="versos" onclick="setShopTab('versos')">🎴 Versos de cartas</button>
   </div>
   <div class="shoptabpanel on" data-shoppanel="novidades">
+   <section class="panel" style="margin-bottom:14px">
+    <h3 class="ptitle">🎟 Código de resgate</h3>
+    <p class="note">Tem um código promocional? Digite aqui para ganhar o item ou os créditos. Precisa estar com a conta conectada; cada código só pode ser resgatado uma vez por conta.</p>
+    <div class="redeemrow">
+     <input id="redeemCodeShop" type="text" placeholder="Digite o código…" autocomplete="off" onkeydown="if(event.key==='Enter')redeemCodeUI('shop')">
+     <button class="gold" onclick="redeemCodeUI('shop')">Resgatar código</button>
+    </div>
+   </section>
    <p class="note">Os itens mais recentes da loja. Tudo continua disponível nas outras abas também.</p>
    <div class="novgrid" id="shopNovidadesGrid"></div>
   </div>
@@ -2191,13 +2254,24 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
    <div class="cosgrid" id="shopAvataresGrid"></div>
   </div>
   <div class="shoptabpanel" data-shoppanel="tabuleiros">
-   <p class="note">Tabuleiros e molduras das cartas.</p>
+   <p class="note">Tapetes (a imagem preenche o tabuleiro da partida) e molduras das cartas.</p>
    <div class="cosgrid" id="shopTabuleirosGrid"></div>
   </div>
   <div class="shoptabpanel" data-shoppanel="versos">
    <p class="note">O verso muda o design das suas cartas viradas (mão do adversário, Unidades ocultas e Armadilhas).</p>
    <div class="cosgrid" id="shopVersosGrid"></div>
   </div>
+ </section>
+
+ <!-- ===== CONFIGURAÇÕES (v19) ===== -->
+ <section class="view" id="view-settings">
+  <div class="viewhead">
+   <button class="backbtn" onclick="showView('home')">← Início</button>
+   <div><h2>⚙ Configurações</h2><p>Som, música, animações, gráficos, cosméticos da partida e conta. Salva neste aparelho e, com conta, também na nuvem. O cronômetro do turno é fixo em 75 segundos.</p></div>
+  </div>
+  <section class="panel" style="max-width:820px;margin:8px auto">
+   <div class="js-settings" data-settings-prefix="view"></div>
+  </section>
  </section>
 
  <!-- ===== PERFIL ===== -->
@@ -2223,7 +2297,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
      <button data-proftab="nome" class="on" onclick="setProfileTab('nome')">Nome do jogador</button>
      <button data-proftab="avatar" onclick="setProfileTab('avatar')">Avatar</button>
      <button data-proftab="moldura" onclick="setProfileTab('moldura')">Moldura das cartas</button>
-     <button data-proftab="tabuleiro" onclick="setProfileTab('tabuleiro')">Tabuleiro</button>
+     <button data-proftab="tabuleiro" onclick="setProfileTab('tabuleiro')">Tapete</button>
      <button data-proftab="emotes" onclick="setProfileTab('emotes')">Emotes</button>
      <button data-proftab="verso" onclick="setProfileTab('verso')">Verso de cartas</button>
     </div>
@@ -2249,7 +2323,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
      <div class="profgrid" id="profileFrames"></div>
     </div>
     <div class="profpanel" data-profpanel="tabuleiro">
-     <p class="note">O tabuleiro é a sua arena durante a partida.</p>
+     <p class="note">O tapete é a imagem que preenche o tabuleiro durante a partida.</p>
      <div class="profgrid" id="profileBoards"></div>
     </div>
     <div class="profpanel" data-profpanel="emotes">
@@ -2277,6 +2351,12 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
      <button class="primary" onclick="showView('history')">📜 Ver histórico de partidas</button>
      <button onclick="showView('online')">👥 Amigos e online</button>
     </div>
+    <h3 class="ptitle" style="margin-top:16px">🎟 Código de resgate</h3>
+    <p class="note">Código promocional de item ou créditos. Precisa de conta conectada; uma vez por conta.</p>
+    <div class="redeemrow">
+     <input id="redeemCodeProfile" type="text" placeholder="Digite o código…" autocomplete="off" onkeydown="if(event.key==='Enter')redeemCodeUI('profile')">
+     <button class="gold" onclick="redeemCodeUI('profile')">Resgatar código</button>
+    </div>
     <h3 class="ptitle" style="margin-top:16px">💾 Salvamento (exportar / importar)</h3>
     <p class="note">Gere um código com todo o seu progresso (créditos, cartas, deck, cosméticos, foto, amigos) e guarde. Em outro aparelho ou navegador, cole o código e importe.</p>
     <textarea class="savecode" id="saveCodeBox" placeholder="Seu código de salvamento aparece aqui (começa com MITORYA1.)"></textarea>
@@ -2294,7 +2374,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
 </div>
 <div id="screenMatch" class="screen">
 <header class="topbar">
- <div class="logo">MITORYA<small>JOGO DE CARTAS · v18.3</small></div>
+ <div class="logo">MITORYA<small>JOGO DE CARTAS · v19</small></div>
  <div class="topright">
   <span id="turnTimer" title="Tempo do turno">⏱ 75</span>
   <span class="chip credits" id="matchCredits" title="Seus créditos">● 0</span><span class="chip collection" id="matchCollection" title="Sua coleção">◆ 0/60</span>
@@ -2352,10 +2432,11 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
   <button id="logBtn" title="Registro da partida">🕐 Registro da partida</button>
   <button id="rulesBtn" title="Regras da partida">📜 Regras / resumo</button>
   <button title="Tutorial" onclick="toggleSettings(false);startTutorial()">🎓 Tutorial</button>
-  <button id="speedBtn" title="Velocidade das animações" onclick="toggleSpeed()">⏩ Animações: normal</button>
-  <button id="soundBtn" title="Sons do jogo" onclick="toggleSound()">🔊 Som ligado</button>
-  <button id="timerBtn" title="Cronômetro do turno" onclick="toggleTimerMode()">⏱ Cronômetro: 75s</button>
   <button class="danger" onclick="surrenderMatch()">🏳 Render-se</button>
+ </div>
+ <h3>⚙ Configurações</h3>
+ <div class="js-settings" data-settings-prefix="match"></div>
+ <div class="settings-btns" style="margin-top:14px">
   <button class="primary" onclick="toggleSettings(false)">Fechar</button>
  </div></div></div></div>
 <div id="summonPop" role="dialog" aria-modal="true" aria-label="Estilo de invocação"><div class="summon-box">
@@ -2479,7 +2560,8 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
 <svg id="targetArrow"><defs><marker id="arrHead" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#ffdf7e"/></marker></defs><line id="targetLine" stroke="#ffdf7e" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8" marker-end="url(#arrHead)"/></svg>
 <div id="coinToss" role="dialog" aria-modal="true" aria-live="polite"><div class="coin-box">
  <div class="setbadge">SORTEIO DA PARTIDA</div><h1>🪙 Jogando a moeda…</h1>
- <div class="coinflip" id="coinEl"><div class="coin-face"><div class="dragonmini dragonArt"></div><small>MITORYA</small></div><div class="coin-face back"><div class="dragonmini dragonArt"></div><small>MITORYA</small></div></div>
+ <div class="coinflip" id="coinEl"><div class="coin-face me" id="coinFaceFront"><div class="dragonmini dragonArt"></div><div class="coinwho" id="coinWhoFront">…</div><small>MITORYA</small></div><div class="coin-face back opp" id="coinFaceBack"><div class="dragonmini dragonArt"></div><div class="coinwho" id="coinWhoBack">…</div><small>MITORYA</small></div></div>
+ <div class="coin-legend" id="coinLegend"></div>
  <div class="coin-result" id="coinResult"><div>Deck sorteado: <b>…</b></div><div>Quem começa: <b>…</b></div></div>
  <p class="note">Os dois jogadores compram cartas do deck sorteado durante esta partida.</p>
  <button class="gold" id="coinContinue" disabled onclick="continueAfterCoin()">Continuar</button>
@@ -2823,7 +2905,7 @@ function newGame(mode,rng,opts){
   const cfg={life:opts.life||10,lifeCap:opts.lifeCap||12,unitSlots:opts.unitSlots||4,trapSlots:opts.trapSlots||3,
     dragonHp:opts.dragonHp||3,blessing:opts.blessing!==false,drawPerTurn:opts.drawPerTurn||1,pierce:opts.pierce||0,haste:!!opts.haste,extraCommon:opts.extraCommon!==undefined?opts.extraCommon:true};
   const dragon={...DRAGONS[Math.floor(rng()*3)],hp:cfg.dragonHp,maxHp:cfg.dragonHp,alive:true};
-  G={mode,rng,matchId:opts.matchId||(mode+"-"+Date.now().toString(36)+"-"+Math.floor(rng()*1e12).toString(36)),surrenderedBy:null,deck,deckNames,playerDeck,opponentDeck,deckOwner,starter,dragon,cfg,turn:1,current:starter,phase:0,over:false,winner:null,
+  G={mode,rng,matchId:opts.matchId||(mode+"-"+Date.now().toString(36)+"-"+Math.floor(rng()*1e12).toString(36)),surrenderedBy:null,afk:[0,0],afkLossBy:null,actedThisTurn:false,matchCosmetics:null,deck,deckNames,playerDeck,opponentDeck,deckOwner,starter,dragon,cfg,turn:1,current:starter,phase:0,over:false,winner:null,
      summoned:false,effectUsed:false,firstTurnDone:false,log:[],minDeck:deck.length,deckEmpty:0,
      pendingDragonStrikes:[],strikeSeq:0,
      players:[0,1].map(i=>({name:mode==="bot"?(i===0?"Você":"Robô"):("Jogador "+(i+1)),hp:cfg.life,hand:[],heldGolpes:[],dragonBlessing:false,
@@ -2913,7 +2995,7 @@ function resolveHeldGolpes(p){
 function beginTurn(first){
   const p=G.current;
   resolveHeldGolpes(p);
-  G.phase=0;G.summoned=false;G.summonCount=0;G.summonedNonCommon=false;G.effectUsed=false;
+  G.phase=0;G.summoned=false;G.summonCount=0;G.summonedNonCommon=false;G.effectUsed=false;G.actedThisTurn=false;
   P(p).units.forEach(u=>{if(u){u.attacked=false;u.justSummoned=false;u.revealedVoluntary=false;}});
   log("— Turno de "+P(p).name+" —");
   if(first&&!G.firstTurnDone){log(P(p).name+" não compra no primeiríssimo turno.");}
@@ -2952,6 +3034,7 @@ function summon(p,handIdx,faceUp,sacIdxs,targetSlot){
   P(p).units[slot]=u;G.summoned=true;G.summonCount=(G.summonCount||0)+1;if(card.r!=="comum")G.summonedNonCommon=true;
   if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode==="online"&&p===viewer()){missionProgress("invocar5");missionProgress("invocar10");}
   log(P(p).name+" invocou "+(faceUp?u.n:"uma Unidade oculta")+".");
+  markActed(p);
   if(faceUp){
     const t=triggerTrap(opp(p),"rede");
     if(t){u.faceUp=false;u.lockReveal=true;log("Rede de Caça! "+u.n+" entrou oculta e não pode ser revelada no próximo turno.");}
@@ -3037,12 +3120,15 @@ function triggerTrap(owner,fx){
 function playEffect(p,handIdx,target){
   const card=P(p).hand[handIdx];
   if(!card||G.phase!==2)return false;
+  /* v19: efeito sem alvo útil/espaço não é jogável (nem pelo robô/online) */
+  if(typeof effectPlayable==="function"&&!effectPlayable(p,card))return false;
+  if((card.fx==="golpe"||card.fx==="golpe3")&&!(target&&target.side===p&&eligibleAttacker(P(p).units[target.slot])))return false;
   if(card.t==="armadilha"){
     const slot=(target&&target.kind==="trapSlot"&&typeof target.slot==="number"&&!P(p).traps[target.slot])?target.slot:P(p).traps.findIndex(t=>!t);
     if(slot<0)return false;
     P(p).hand.splice(handIdx,1);
     P(p).traps[slot]={...card,revealed:false};
-    G.effectUsed=true;log(P(p).name+" colocou uma Armadilha virada pra baixo.");
+    G.effectUsed=true;markActed(p);log(P(p).name+" colocou uma Armadilha virada pra baixo.");
     return true;
   }
   if(card.t!=="magia")return false;
@@ -3060,7 +3146,7 @@ function playEffect(p,handIdx,target){
     const ok=target&&target.side===opp(p)&&((target.kind==="unit"&&P(opp(p)).units[target.slot]&&!P(opp(p)).units[target.slot].faceUp)||(target.kind==="trap"&&P(opp(p)).traps[target.slot]&&!P(opp(p)).traps[target.slot].revealed));
     if(!ok)return false;
   }
-  P(p).hand.splice(handIdx,1);G.effectUsed=true;
+  P(p).hand.splice(handIdx,1);G.effectUsed=true;markActed(p);
   log(P(p).name+" usou "+card.n+".");
   if(triggerTrap(opp(p),"contramagia")){
     log("Contramagia anulou "+card.n+"!");
@@ -3117,7 +3203,7 @@ function revealUnit(p,slot,voluntary){
   if(!u||u.faceUp)return false;
   if(voluntary&&u.justSummoned){log(u.n+" entrou oculta neste turno e só pode ser revelada a partir do próximo turno.");return false;}
   if(voluntary&&u.lockReveal){log(u.n+" está presa pela Rede de Caça e não pode ser revelada neste turno.");return false;}
-  u.faceUp=true;
+  u.faceUp=true;markActed(p);
   if(voluntary)u.revealedVoluntary=true;
   log(P(p).name+" revelou "+u.n+".");
   entryEffect(p,slot);
@@ -3130,7 +3216,7 @@ function attack(p,slot,targetSlot){
   const o=opp(p);
   if(targetSlot==="direct"){
     if(P(o).units.some(Boolean))return false;
-    u.attacked=true;
+    u.attacked=true;markActed(p);
     if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fossoProfundo")){u.permAtk=(u.permAtk||0)-3;log("Fosso Profundo anulou o ataque de "+u.n+", que perdeu 3 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
     if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fosso")){u.permAtk=(u.permAtk||0)-2;log("Fosso de Espinhos anulou o ataque de "+u.n+", que perdeu 2 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
     if(triggerTrap(o,"gelo")){u.permAtk=(u.permAtk||0)-1;log("Armadilha de Gelo anulou o ataque de "+u.n+", que perdeu 1 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
@@ -3144,7 +3230,7 @@ function attack(p,slot,targetSlot){
   }
   const d=P(o).units[targetSlot];
   if(!d)return false;
-  u.attacked=true;
+  u.attacked=true;markActed(p);
   if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fossoProfundo")){u.permAtk=(u.permAtk||0)-3;log("Fosso Profundo anulou o ataque de "+u.n+", que perdeu 3 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
   if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fosso")){u.permAtk=(u.permAtk||0)-2;log("Fosso de Espinhos anulou o ataque de "+u.n+", que perdeu 2 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
   if(triggerTrap(o,"gelo")){u.permAtk=(u.permAtk||0)-1;log("Armadilha de Gelo anulou o ataque de "+u.n+", que perdeu 1 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
@@ -3198,7 +3284,7 @@ function endTurn(discardIdxs){
 
 function botEffectPlan(p,c){
   const o=opp(p);
-  if(c.t==="armadilha")return {doIt:true,target:null};
+  if(c.t==="armadilha")return P(p).traps.some(t=>!t)?{doIt:true,target:null}:{doIt:false};
   if(c.fx==="sopro"&&P(p).hp<=9)return {doIt:true};
   if(c.fx==="brisa"&&P(p).hp<=10)return {doIt:true};
   if(c.fx==="renascimento"&&(P(p).hp<=8||P(p).hand.length<=3))return {doIt:true};
@@ -3345,7 +3431,7 @@ function unitSlot(p,s,v){
   const flipCls=(window._flipUnit&&window._flipUnit.p===p&&window._flipUnit.s===s)?"flip-in":"";
   if(!u.faceUp)
     return `<div class="slot">${cardBack(mine?"Sua oculta":"Unidade oculta",`clickUnit(${p},${s})`,
-      {playable:isPlayableUnit(p,s),targetable:isTargetableUnit(p,s),extraCls:flipCls,data:`data-unit="${p}-${s}"`})}</div>`;
+      {playable:isPlayableUnit(p,s),targetable:isTargetableUnit(p,s),extraCls:flipCls,owner:p,data:`data-unit="${p}-${s}"`})}</div>`;
   const extra=[u.justSummoned?"chegou agora":"",u.attacked?"já atacou":"",u.noAttack>0?"congelada":""].filter(Boolean).join(" · ");
   const tributable=!!(typeof tributeFlow!=="undefined"&&tributeFlow&&mine&&tributeFlow.eligible.includes(s));
   return `<div class="slot">${cardFace(u,{atk:atkOf(u),def:defOf(u),
@@ -3361,7 +3447,7 @@ function trapSlot(p,s,v){
   const mine=p===v;
   if(!t.revealed)
     return `<div class="slot">${cardBack("",`clickTrap(${p},${s})`,
-      {targetable:isTargetableTrap(p,s),data:`data-trap="${p}-${s}"`})}</div>`;
+      {targetable:isTargetableTrap(p,s),owner:p,data:`data-trap="${p}-${s}"`})}</div>`;
   return `<div class="slot">${cardFace(t,{data:`data-trap="${p}-${s}"`,onclick:`clickTrap(${p},${s})`})}</div>`;
 }
 function fanHTML(cards,renderFn){
@@ -3416,7 +3502,7 @@ function render(){
     `${i?'<span class="arr">›</span>':""}<span class="phase ${i===G.phase&&!G.over?"on":i<G.phase?"done":""}"><span class="ic">${icons[i]}</span>${ph}</span>`).join("");
   $("oppPanel").innerHTML=lifePanel(o,"Nome adversário");
   $("mePanel").innerHTML=lifePanel(v,"Meu nome");
-  $("oppHand").innerHTML=fanHTML(P(o).hand,()=>cardBack(""));
+  $("oppHand").innerHTML=fanHTML(P(o).hand,()=>cardBack("",null,{owner:o}));
   const unitRow=p=>[0,1].map(s=>unitSlot(p,s,v)).join("")+'<div class="dragon-gap" aria-hidden="true"></div>'+[2,3].map(s=>unitSlot(p,s,v)).join("");
   $("oppTraps").innerHTML=[0,1,2].map(s=>trapSlot(o,s,v)).join("");
   $("oppUnits").innerHTML=unitRow(o);
@@ -3426,7 +3512,7 @@ function render(){
   $("deckInfo").innerHTML=`<span class="chip" title="Cartas no deck sorteado">🂠 Deck <b>${G.deck.length}</b> · <span class="owner-full">${G.deckOwner===viewer()?"seu":"adversário"}</span><span class="owner-short">${G.deckOwner===viewer()?"seu":"adv."}</span></span><span class="chip turn">▶ Vez de <b>${P(G.current).name}</b></span>`;
   const la=$("lastAction");if(la)la.textContent=G.log.length?"Última ação: "+G.log[G.log.length-1]:"";
   const hand=P(v).hand;
-  $("hand").innerHTML=G.spectator?fanHTML(hand,()=>cardBack("")):hand.length
+  $("hand").innerHTML=G.spectator?fanHTML(hand,()=>cardBack("",null,{owner:v})):hand.length
     ?fanHTML(hand,(c,i)=>{const _play=isPlayableHand(i);return cardFace(c,{sel:sel&&sel.kind==="hand"&&sel.idx===i,playable:_play,dim:isHumanTurn()&&(G.phase===1||G.phase===2)&&!_play,data:`data-hand="${i}"`,onclick:`clickHand(${i})`});})
     :'<div style="color:var(--mut);font-weight:700;padding:18px">Mão vazia.</div>';
   $("log").innerHTML=G.log.slice().reverse().map((l,idx)=>{
@@ -3494,14 +3580,23 @@ const OWN_TARGET_FX=["golpe","muralha","troca","golpe3","muralha3"];
 const FOE_TARGET_FX=["oraculo","correntes","congela"];
 const TARGET_FX=[...OWN_TARGET_FX,...FOE_TARGET_FX];
 function effectPlayable(p,c){
-  if(!c||G.phase!==2)return false;
+  /* v19: só é "usável" (brilha e segura a fase) se tiver alvo/espaço
+     e efeito de verdade agora. Cura com vida no teto, chuva sem alvo
+     face pra cima, golpe sem atacante pronto etc. NÃO seguram a fase. */
+  if(!c||!G||G.phase!==2)return false;
   if(c.t==="armadilha")return P(p).traps.some(t=>!t);
   if(c.t!=="magia")return false;
-  if(OWN_TARGET_FX.includes(c.fx))return P(p).units.some(Boolean);
-  if(c.fx==="oraculo")return P(opp(p)).units.some(u=>u&&!u.faceUp)||P(opp(p)).traps.some(t=>t&&!t.revealed);
-  if(c.fx==="correntes")return P(opp(p)).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
-  if(c.fx==="congela")return P(opp(p)).units.some(u=>u&&u.faceUp);
-  return true;
+  const o=opp(p),cap=(G.cfg&&G.cfg.lifeCap)||12;
+  if(c.fx==="golpe"||c.fx==="golpe3")return P(p).units.some(u=>eligibleAttacker(u));
+  if(c.fx==="muralha"||c.fx==="muralha3"||c.fx==="troca")return P(p).units.some(Boolean);
+  if(c.fx==="oraculo")return P(o).units.some(u=>u&&!u.faceUp)||P(o).traps.some(t=>t&&!t.revealed);
+  if(c.fx==="correntes")return P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
+  if(c.fx==="congela")return P(o).units.some(u=>u&&u.faceUp&&!(u.noAttack>0));
+  if(c.fx==="sopro"||c.fx==="brisa")return P(p).hp<cap;
+  if(c.fx==="chuva"||c.fx==="chuvaFogo")return P(o).units.some(u=>u&&u.faceUp);
+  if(c.fx==="quebraBencao")return !!P(o).dragonBlessing||P(o).units.some(u=>u&&u.faceUp);
+  if(c.fx==="pacto")return P(p).hp>2;
+  return true; /* virada, chamado, renascimento: sempre rendem carta/dano */
 }
 function isPlayableHand(i){
   if(!isHumanTurn()||animLock)return false;
@@ -3523,10 +3618,11 @@ function isTargetableUnit(p,s){
   const cur=G.current,u=P(p).units[s];if(!u)return false;
   if(G.phase===4&&sel&&sel.kind==="attacker"&&p!==cur)return true;
   if(G.phase===2&&sel&&sel.kind==="hand"){const c=P(cur).hand[sel.idx];
+    if(c&&(c.fx==="golpe"||c.fx==="golpe3"))return p===cur&&eligibleAttacker(u);
     if(c&&OWN_TARGET_FX.includes(c.fx))return p===cur;
     if(c&&c.fx==="oraculo")return p!==cur&&!u.faceUp;
     if(c&&c.fx==="correntes")return p!==cur&&u.faceUp&&(u.r==="especial"||u.r==="lendaria");
-    if(c&&c.fx==="congela")return p!==cur&&u.faceUp;}
+    if(c&&c.fx==="congela")return p!==cur&&u.faceUp&&!(u.noAttack>0);}
   return false;
 }
 function isTargetableTrap(p,s){
@@ -3675,6 +3771,9 @@ async function enterPhase(ph,skipBanner){
 }
 function scheduleAutoCheck(delay){
   if(typeof ON!=="undefined"&&ON.optimistic)return;
+  /* v19 online: quem avança fase vazia é o host (autoridade, conhece
+     a mão do convidado); o convidado recebe a fase pelo estado. */
+  if(G&&G.mode==="online"&&typeof ON!=="undefined"&&ON.role!=="host")return;
   const tok=++autoToken;
   const onlineHost=!!G&&G.mode==="online"&&typeof ON!=="undefined"&&ON.role==="host";
   if(animLock||(!isHumanTurn()&&!onlineHost))return;
@@ -3766,7 +3865,7 @@ async function performAttack(p,slot,target){
   const atkRect=rectOf(unitEl(p,slot));
   const tgtRect=target==="direct"?rectOf(panelEl(o)):rectOf(unitEl(o,target));
   const tgtCard=target==="direct"?null:P(o).units[target];
-  const tgtHTML=tgtCard?(tgtCard.faceUp?cardFace(tgtCard,{atk:atkOf(tgtCard),def:defOf(tgtCard)}):cardBack("Unidade oculta")):"";
+  const tgtHTML=tgtCard?(tgtCard.faceUp?cardFace(tgtCard,{atk:atkOf(tgtCard),def:defOf(tgtCard)}):cardBack("Unidade oculta",null,{owner:o})):"";
   animLock=true;autoToken++;
   const ok=attack(p,slot,target);
   sel=null;render();
@@ -3807,15 +3906,14 @@ async function performAttack(p,slot,target){
 /* ===== v8: vitrine grande, fim de partida, inspeção, seta, velocidade/som ===== */
 let showcaseChain=Promise.resolve(),pendingShowcase=null,endShownFor=-1,endShownForMatchId=null;
 function toggleSpeed(){
-  speedFactor=speedFactor===1?0.55:speedFactor===0.55?1.5:1;
-  try{localStorage.setItem("dragon-duel-speed",String(speedFactor));}catch(e){}
-  const b=$("speedBtn");if(b)b.textContent="⏩ Animações: "+(speedFactor===1?"normal":speedFactor<1?"rápidas":"lentas");
+  const next=speedFactor===1?0.55:speedFactor===0.55?1.5:1;
+  if(typeof setSetting==="function")setSetting("animSpeed",next);
+  else speedFactor=next;
   toast("Velocidade das animações: "+(speedFactor===1?"normal":speedFactor<1?"rápidas":"lentas"));
 }
 function toggleSound(){
+  if(typeof setSetting==="function"){const st=getSettings();setSetting("sfx",!(st.sfx&&!st.muted));if(getSettings().sfx&&!getSettings().muted)beep(660,.07);return;}
   soundOn=!soundOn;
-  try{localStorage.setItem("dragon-duel-sound",soundOn?"1":"0");}catch(e){}
-  const b=$("soundBtn");if(b)b.textContent=soundOn?"🔊 Som ligado":"🔇 Som desligado";
   if(soundOn)beep(660,.07);
 }
 let _audioCtx=null;
@@ -3874,7 +3972,7 @@ function showcaseLabel(ev){
   return "Carta em destaque";
 }
 function showcaseHTML(ev){
-  if(ev.secret)return cardBack(ev.kind==="draw"?"Compra":ev.kind==="setTrap"?"Armadilha":"Unidade oculta");
+  if(ev.secret)return cardBack(ev.kind==="draw"?"Compra":ev.kind==="setTrap"?"Armadilha":"Unidade oculta",null,{owner:ev.owner});
   const c=ev.card;
   return cardFace(c,c.t==="unidade"?{atk:ev.atk!==undefined?ev.atk:c.atk,def:ev.def!==undefined?ev.def:c.def}:{});
 }
@@ -4078,6 +4176,7 @@ function advanceBtn(){
   }
   if(G.mode==="bot"&&G.current!==0)return;
   if(G.mode==="online"&&G.current!==viewer())return;
+  markActed(G.current);
   if(G.phase===4)finishTurn();else advance();
 }
 async function advance(){if(animLock)return;animLock=true;await enterPhase(G.phase+1);animLock=false;render();scheduleAutoCheck();}
@@ -4469,6 +4568,7 @@ function confirmDiscard(){
   document.querySelectorAll("#hand .card").forEach((el,i)=>{if(el.dataset.discard)idxs.push(i);});
   const excess=P(G.current).hand.length-7;
   if(idxs.length<excess){hint("Escolha pelo menos "+excess+" carta(s) para devolver.");return;}
+  markActed(G.current);
   if(G.mode==="online"&&ON.role==="guest"&&!ON.optimistic){sendOnlineAction({kind:"discard",idxs});ON.optimistic=true;endTurnFlow(idxs).finally(()=>{ON.optimistic=false;});return;}
   endTurnFlow(idxs);
 }
@@ -4495,6 +4595,7 @@ function startUI(mode){
   const es=$("endScreen");if(es)es.classList.remove("on");
   sel=null;sacSel=[];descCard=null;
   newGame(mode,Math.random,{playerDeck:myDeckNames(),opponentDeck:opponentDeckNames()});G._startedAt=Date.now();
+  G.matchCosmetics=[myEquippedCosmetics(),{cardback:"",board:""}]; /* robô: padrão */
   if(mode==="bot"&&S)G.players[0].name=S.name;
   if(S)renderApp();
   render();
@@ -4503,19 +4604,34 @@ function startUI(mode){
 function showCoinToss(){
   const box=$("coinToss"),coin=$("coinEl"),res=$("coinResult"),btn=$("coinContinue");
   if(!box){continueAfterCoin();return;}
-  const deckTxt=G.deckOwner===viewer()?"seu deck":"deck do adversário";
-  const startTxt=G.starter===viewer()?"você":(G.mode==="online"?P(G.starter).name:"o adversário (robô)");
+  const v=viewer();
+  const nameOf=p=>p===v?"Você":(G.mode==="online"?P(p).name:"Robô");
+  const deckTxt=G.deckOwner===v?"seu deck":"deck do adversário";
+  const startTxt=G.starter===v?"você":(G.mode==="online"?P(G.starter).name:"o adversário (robô)");
   coinPending={deckTxt,startTxt};
-  res.innerHTML=`<div>Deck sorteado: <b>…</b></div><div>Quem começa: <b>…</b></div>`;
+  /* v19: face da frente (dourada se sou eu, roxa se é o adversário)
+     é quem COMEÇA; a outra face é o outro jogador. */
+  const front=$("coinFaceFront"),back=$("coinFaceBack");
+  const setFace=(el,p,isBack)=>{
+    if(!el)return;
+    el.className="coin-face"+(isBack?" back":"")+(p===v?" me":" opp");
+    const who=el.querySelector(".coinwho");if(who)who.textContent=nameOf(p);
+  };
+  setFace(front,G.starter,false);setFace(back,opp(G.starter),true);
+  const legend=$("coinLegend");
+  if(legend)legend.innerHTML=`<span class="lg-me">🟡 Dourada: você</span><span class="lg-opp">🟣 Roxa: ${esc(G.mode==="online"?P(opp(v)).name:"robô")}</span>`;
+  res.innerHTML=`<div>🪙 Quem começa: <b>…</b></div><div>🂠 Deck sorteado: <b>…</b></div>`;
   btn.disabled=true;btn.textContent="Girando a moeda…";
   box.classList.add("on");
   coin.classList.remove("spin");void coin.offsetWidth;coin.classList.add("spin");
   const tok=gameToken;
   setTimeout(()=>{
     if(tok!==gameToken||!coinPending)return;
-    res.innerHTML=`<div>Deck sorteado: <b>${deckTxt}</b> (${G.deckNames.length} cartas)</div><div>Quem começa: <b>${startTxt}</b></div>`;
+    res.innerHTML=`<div>🪙 Quem começa: <b>${esc(startTxt)}</b> <span class="note">(face ${G.starter===v?"dourada":"roxa"} da moeda)</span></div>`+
+      `<div>🂠 Deck sorteado: <b>${deckTxt}</b> — deck de <b>${esc(nameOf(G.deckOwner))}</b> (${G.deckNames.length} cartas, os dois compram dele)</div>`;
     btn.disabled=false;btn.textContent="Continuar para a partida ▶";
     beep(880,.16,"triangle");
+    if(typeof applyMatchCosmetics==="function")applyMatchCosmetics();
   },reducedMotion()?250:1650);
 }
 async function continueAfterCoin(){
@@ -4627,7 +4743,7 @@ function renderApp(){
   renderCollection();renderShop();renderDeck();renderMissions();renderCosmetics();renderArtHelp();applyCosmetics();
   if(typeof renderOnline==="function")renderOnline();if(typeof renderHistory==="function")renderHistory();
 }
-function pickAvatar(a){S.avatar=a;S.avatarPhoto="";saveState();renderApp();}
+function pickAvatar(a){S.avatar=a;S.avatarPhoto="";ensureV14State();if(S.cosmetics.equipped)S.cosmetics.equipped.avatar="";saveState();renderApp();}
 function saveProfile(){
   const v=$("profileName").value.trim().slice(0,24);
   if(v)S.name=v;
@@ -4922,7 +5038,7 @@ function toggleSettings(force){
 }
 function surrenderMatch(){
   if(!G||G.over){toggleSettings(false);return;}
-  if(!confirm("Render-se? Você perde a partida e não ganha créditos por ela."))return;
+  if(getSettings().confirmSurrender&&!confirm("Render-se? Você perde a partida, não ganha créditos por ela"+(typeof ON!=="undefined"&&ON.matchMode==="ranked"?" e perde pontos de elo como numa derrota":"")+"."))return;
   abortTribute(true);closeSummonChoice(false);
   toggleSettings(false);
   if(G.mode==="online"&&ON.role==="guest"){
@@ -4961,7 +5077,9 @@ function peerOpts(){const c=(typeof window!=="undefined"&&window.DD_PEER_CONFIG)
 const roomPeerId=code=>"mitorya-room-"+String(code||"").replace(/\D/g,"");
 function onlineStatus(msg){const e=$("onlineStatus");if(e)e.textContent=msg;}
 function myIdentity(){ensureV14State();const rp=typeof rankedStateFromProfile==="function"?rankedStateFromProfile(typeof CLOUD!=="undefined"?CLOUD.profile:null):{elo:0,pontos:0};
-  return {id:S.playerId,name:S.name,avatar:S.avatar,avatarPhoto:S.avatarPhoto||"",deck:myDeckNames(),deckName:typeof activeDeckName==="function"?activeDeckName():"Deck padrão",elo:rp.elo,eloPontos:rp.pontos};}
+  const eq=(S.cosmetics&&S.cosmetics.equipped)||{};
+  return {id:S.playerId,name:S.name,avatar:S.avatar,avatarPhoto:S.avatarPhoto||"",deck:myDeckNames(),deckName:typeof activeDeckName==="function"?activeDeckName():"Deck padrão",elo:rp.elo,eloPontos:rp.pontos,
+    cosmetics:{cardback:eq.cardback||"",board:eq.board||""}};}
 function initOnline(){
   const code=$("myPlayerCode");if(code&&S)code.textContent=S.playerId;
   renderOnline();renderHistory();
@@ -5058,7 +5176,7 @@ function hostReceiveHello(conn,data){
   if(ON.invitedFriendId&&guest.id===ON.invitedFriendId){
     ON.invitedFriendId=null;ON.conn=conn;ON.oppId=guest.id;ON.oppName=guest.name||"Amigo";
     ON.oppAvatar=guest.avatar||"👹";ON.oppAvatarPhoto=guest.avatarPhoto||"";ON.oppDeck=Array.isArray(guest.deck)&&guest.deck.length?guest.deck:BASE_DECK.slice();
-    ON.oppDeckName=guest.deckName||"Deck do adversário";ON.oppUsername=guest.username||"";ON.oppElo=guest.elo;ON.oppEloPontos=guest.eloPontos;
+    ON.oppDeckName=guest.deckName||"Deck do adversário";ON.oppUsername=guest.username||"";ON.oppElo=guest.elo;ON.oppEloPontos=guest.eloPontos;ON.oppCosmetics=guest.cosmetics||{cardback:"",board:""};
     /* v17: amigo NÃO entra sozinho — só manual (código/busca/histórico) */
     try{conn.send({type:"accepted",from:myIdentity()});}catch(e){}
     startOnlineMatchHost();return;
@@ -5073,7 +5191,7 @@ function hostReceiveHello(conn,data){
     closeAppModal();
     ON.conn=conn;ON.oppId=guest.id||"";ON.oppName=guest.name||"Amigo";
     ON.oppAvatar=guest.avatar||"👹";ON.oppAvatarPhoto=guest.avatarPhoto||"";ON.oppDeck=Array.isArray(guest.deck)&&guest.deck.length?guest.deck:BASE_DECK.slice();
-    ON.oppDeckName=guest.deckName||"Deck do adversário";ON.oppUsername=guest.username||"";ON.oppElo=guest.elo;ON.oppEloPontos=guest.eloPontos;
+    ON.oppDeckName=guest.deckName||"Deck do adversário";ON.oppUsername=guest.username||"";ON.oppElo=guest.elo;ON.oppEloPontos=guest.eloPontos;ON.oppCosmetics=guest.cosmetics||{cardback:"",board:""};
     try{conn.send({type:"accepted",from:myIdentity()});}catch(e){}
     startOnlineMatchHost();
   };
@@ -5116,7 +5234,7 @@ function guestReceiveMessage(data){
   if(data.type==="accepted"){
     const host=data.from||{};
     ON.oppId=host.id||ON.oppId;ON.oppName=host.name||"Amigo";ON.oppAvatar=host.avatar||"👹";ON.oppAvatarPhoto=host.avatarPhoto||"";
-    ON.oppDeckName=host.deckName||"Deck do adversário";ON.oppUsername=host.username||"";ON.oppElo=host.elo;ON.oppEloPontos=host.eloPontos;
+    ON.oppDeckName=host.deckName||"Deck do adversário";ON.oppUsername=host.username||"";ON.oppElo=host.elo;ON.oppEloPontos=host.eloPontos;ON.oppCosmetics=host.cosmetics||{cardback:"",board:""};
     ON.inMatch=true;ON.leaving=false;
     $("screenApp").classList.remove("on");$("screenMatch").classList.add("on");
     onlineStatus("Conectado com "+ON.oppName+"!");
@@ -5167,7 +5285,7 @@ async function hostExecuteAction(a){
   else if(a.kind==="attack"){await performAttack(1,a.slot,a.target);}
   else if(a.kind==="advance"){if(G.phase===4)finishTurn();else await advance();}
   else if(a.kind==="discard"){await endTurnFlow(a.idxs);}
-  else if(a.kind==="timeout"){log("⏱ O tempo acabou — o convidado passa a vez.");await endTurnFlow();}
+  else if(a.kind==="timeout"){await applyTimeout(1);}
   broadcastOnlineState();
   ON.originId=null;
 }
@@ -5210,6 +5328,7 @@ function startOnlineMatchHost(){
   ON.inMatch=true;ON.leaving=false;ON.rematchPendingFor=null;ON.startedAt=Date.now();ON.seq=0;ON.lastSeq=0;ON.seenEvents=new Set();ON.originId=null;ON.pendingAnim=null;ON.optimistic=false;
   newGame("online",Math.random,{playerDeck:myDeckNames(),opponentDeck:ON.oppDeck||opponentDeckNames()});
   G.players[0].name=S.name;G.players[1].name=ON.oppName;G._startedAt=ON.startedAt;
+  G.matchCosmetics=[myEquippedCosmetics(),ON.oppCosmetics||{cardback:"",board:""}];
   {const rp=typeof rankedStateFromProfile==="function"?rankedStateFromProfile(typeof CLOUD!=="undefined"?CLOUD.profile:null):{elo:0,pontos:0};
    G.players[0].elo=rp.elo;G.players[0].eloPontos=rp.pontos;G.players[1].elo=ON.oppElo;G.players[1].eloPontos=ON.oppEloPontos;}
   $("screenApp").classList.remove("on");$("screenMatch").classList.add("on");
@@ -5237,6 +5356,8 @@ function filteredStateFor(idx){
     phase:G.phase,over:G.over,winner:G.winner,summoned:G.summoned,summonCount:G.summonCount||0,summonedNonCommon:!!G.summonedNonCommon,effectUsed:G.effectUsed,
     firstTurnDone:G.firstTurnDone,log:G.log.map(sanitize),_startedAt:G._startedAt||ON.startedAt,
     matchId:G.matchId||null,surrenderedBy:G.surrenderedBy===undefined?null:G.surrenderedBy,
+    afk:Array.isArray(G.afk)?G.afk.slice():[0,0],afkLossBy:G.afkLossBy===undefined?null:G.afkLossBy,
+    actedThisTurn:!!G.actedThisTurn,matchCosmetics:G.matchCosmetics?JSON.parse(JSON.stringify(G.matchCosmetics)):null,
     pendingDragonStrikes:JSON.parse(JSON.stringify(G.pendingDragonStrikes||[])),strikeSeq:G.strikeSeq||0,
     _seq:ON.seq,_originEventId:ON.originId||null,
     _anim:ON.pendingAnim?(()=>{const a=JSON.parse(JSON.stringify(ON.pendingAnim));
@@ -5753,7 +5874,10 @@ function equipCosmetic(id){
   if(c.kind==="emote"){
     if(eq.emotes.includes(id))eq.emotes=eq.emotes.filter(x=>x!==id);
     else{eq.emotes.push(id);if(eq.emotes.length>4)eq.emotes.shift();}
-  }else if(c.kind==="avatar"){eq.avatar=id;S.avatar=c.icon;S.avatarPhoto="";}
+  }else if(c.kind==="avatar"){
+    if(eq.avatar===id){eq.avatar="";S.avatar="🧙";S.avatarPhoto="";}
+    else{eq.avatar=id;S.avatar=c.icon;S.avatarPhoto=c.img||"";}
+  }
   else eq[c.kind]=eq[c.kind]===id?"":id;
   saveState();applyCosmetics();renderApp();
   return true;
@@ -5770,7 +5894,7 @@ function applyCosmetics(){
 function renderCosmetics(){
   const grid=$("cosmeticsGrid");if(!grid||!S)return;
   ensureV14State();const eq=S.cosmetics.equipped;
-  const kindName={emote:"Emote (equipe até 4)",avatar:"Avatar",frame:"Moldura das cartas",board:"Tabuleiro",victory:"Efeito de vitória"};
+  const kindName={emote:"Emote (equipe até 4)",avatar:"Avatar",frame:"Moldura das cartas",board:"Tapete",victory:"Efeito de vitória"};
   grid.innerHTML=COSMETICS.map(c=>{
     const owned=ownsCosmetic(c.id);
     const equipped=c.kind==="emote"?eq.emotes.includes(c.id):eq[c.kind]===c.id;
@@ -5801,7 +5925,7 @@ function sendEmote(id){
 /* ---- foto de perfil: 100 créditos por troca ---- */
 const PHOTO_COST=100;
 function avatarInnerHTML(photo,emoji){
-  return photo?`<img src="${photo}" alt="Foto de perfil">`:esc(emoji||"🧙");
+  return photo?`<img referrerpolicy="no-referrer" src="${esc(photo)}" alt="Foto de perfil" onerror="this.remove()">`:esc(emoji||"🧙");
 }
 function applyAvatarPhoto(dataUrl){
   ensureV14State();
@@ -6065,6 +6189,8 @@ function _tryAudio(base,onOk,onFail){
   return a;
 }
 function playSfx(name,vol){
+  const st=typeof getSettings==="function"?getSettings():null;
+  if(st&&(st.muted||!st.sfx))return;
   if(typeof soundOn!=="undefined"&&!soundOn)return;
   if(_sfxMissing.has(name))return;
   const cached=_sfxCache[name];
@@ -6073,7 +6199,8 @@ function playSfx(name,vol){
     ()=>{_sfxMissing.add(name);});
 }
 function playMusic(name){
-  if(typeof soundOn!=="undefined"&&!soundOn){stopMusic();return;}
+  const st=typeof getSettings==="function"?getSettings():null;
+  if(st&&(st.muted||!st.music)){stopMusic();return;}
   if(_musicName===name&&_musicEl&&!_musicEl.paused)return;
   if(_sfxMissing.has("musica:"+name))return;
   stopMusic();_musicName=name;
@@ -6102,26 +6229,23 @@ document.addEventListener("pointerdown",()=>{_audioUnlocked=true;},{once:false})
   if(typeof _toggleSound==="function")window.toggleSound=function(){_toggleSound();if(!soundOn)stopMusic();};
 })();
 
-/* ================= cronômetro de turno (padrão 75s) =================
-   Pequeno na barra de cima da partida; últimos 5s piscando em vermelho;
-   animação "o tempo acabou"; estourou, passa a vez sem punição extra.
-   Conta só decisão: pausa em animação/showcase/tributo guiado/popups.
-   Tutorial sem relógio. Online: cada um conta o próprio turno e o host
-   executa o timeout (tolerância natural da sincronização). */
-let timerMode=75;try{const _tm=parseInt(localStorage.getItem("mitorya-timer")||"75",10);if([0,60,75,90].includes(_tm))timerMode=_tm;}catch(e){}
-let _timerLeft=75,_timerKey="",_timerLastTick=0,_timerWarned={};
-function toggleTimerMode(){
-  timerMode=timerMode===75?90:timerMode===90?60:timerMode===60?0:75;
-  try{localStorage.setItem("mitorya-timer",String(timerMode));}catch(e){}
-  const b=document.getElementById("timerBtn");if(b)b.textContent="⏱ Cronômetro: "+(timerMode?timerMode+"s":"desligado");
-  _timerKey="";toast(timerMode?("Cronômetro de turno: "+timerMode+" segundos"):"Cronômetro desligado");
-}
-document.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("timerBtn");
-  if(b)b.textContent="⏱ Cronômetro: "+(timerMode?timerMode+"s":"desligado");});
+/* ================= cronômetro de turno FIXO 75s + AFK (v19) =================
+   Não é configurável (sem opção em nenhum menu). Estourou, passa a vez.
+   AFK: 3 turnos SEGUIDOS estourando sem nenhuma ação válida = derrota
+   automática como rendição (Casual e Ranqueado; sem créditos para o AFK,
+   vitória normal para o outro, elo de derrota no Ranqueado). Agir a
+   tempo (invocar, efeito, revelar, atacar, avançar/encerrar na mão)
+   zera a contagem. Pausa em animação/showcase/tributo/popups — o menu
+   de configurações NÃO pausa (senão dava para travar a partida).
+   Online: cada um conta o próprio turno; o host também conta o turno
+   do convidado com 5s de tolerância, para o AFK valer mesmo se a aba
+   do convidado fechar. Tutorial sem relógio. */
+const TURN_SECONDS=75,AFK_LIMIT=3,HOST_GUEST_GRACE_SECONDS=5;
+let _timerLeft=TURN_SECONDS,_timerKey="",_timerLastTick=0,_timerWarned={};
 function _timerPaused(){
   if(typeof animLock!=="undefined"&&animLock)return true;
   if(typeof tributeFlow!=="undefined"&&tributeFlow)return true;
-  for(const id of ["showcase","summonPop","coinToss","endScreen","overlay","settingsMenu","bigCardOv","actionPop"]){
+  for(const id of ["showcase","summonPop","coinToss","endScreen","overlay","bigCardOv","actionPop"]){
     const el=document.getElementById(id);if(el&&el.classList.contains("on"))return true;
   }
   return false;
@@ -6131,34 +6255,42 @@ function _timerExpire(){
   const anim=document.getElementById("timeUpAnim");
   if(anim){anim.classList.remove("on");void anim.offsetWidth;anim.classList.add("on");
     setTimeout(()=>anim.classList.remove("on"),1500);}
-  if(typeof log==="function")log("⏱ O tempo acabou — "+P(G.current).name+" passa a vez.");
   if(G.mode==="online"&&typeof ON!=="undefined"&&ON.role==="guest"&&!ON.optimistic){
     sendOnlineAction({kind:"timeout"});ON.optimistic=true;
-    endTurnFlow().finally(()=>{ON.optimistic=false;});
+    Promise.resolve(applyTimeout(viewer())).finally(()=>{ON.optimistic=false;});
   }else{
-    endTurnFlow();
+    applyTimeout(G.current);
   }
 }
 setInterval(()=>{
   const el=document.getElementById("turnTimer");if(!el)return;
   const inMatch=document.getElementById("screenMatch")&&document.getElementById("screenMatch").classList.contains("on");
-  const active=inMatch&&typeof G!=="undefined"&&G&&!G.over&&!G.tutorial&&timerMode>0&&
-    ((G.mode==="online"?G.current===viewer():G.current===0));
-  if(!active){el.classList.remove("on","warn","danger");_timerKey="";return;}
+  const spectating=typeof SPEC!=="undefined"&&SPEC.active;
+  const myTurn=typeof G!=="undefined"&&G&&(G.mode==="online"?G.current===viewer():G.current===0);
+  const hostWatchingGuest=typeof G!=="undefined"&&G&&G.mode==="online"&&typeof ON!=="undefined"&&ON.role==="host"&&G.current===1;
+  const active=inMatch&&typeof G!=="undefined"&&G&&!G.over&&!G.tutorial&&!spectating&&(myTurn||hostWatchingGuest);
+  if(!active){el.classList.remove("on","warn","danger");_timerKey="";_timerLastTick=0;return;}
   const key=G.matchId+"|"+G.turn+"|"+G.current;
-  if(key!==_timerKey){_timerKey=key;_timerLeft=timerMode;_timerWarned={};playSfx("turno-comecar",0.5);}
+  if(key!==_timerKey){
+    _timerKey=key;_timerWarned={};
+    _timerLeft=TURN_SECONDS+(hostWatchingGuest?HOST_GUEST_GRACE_SECONDS:0);
+    if(myTurn)playSfx("turno-comecar",0.5);
+  }
   const now=Date.now();
   if(_timerLastTick&&!_timerPaused())_timerLeft-=Math.min(1,(now-_timerLastTick)/1000);
   _timerLastTick=now;
-  const secs=Math.max(0,Math.ceil(_timerLeft));
+  const displayLeft=hostWatchingGuest?Math.max(0,_timerLeft-HOST_GUEST_GRACE_SECONDS):_timerLeft;
+  const secs=Math.max(0,Math.ceil(displayLeft));
   el.classList.add("on");
-  el.textContent="⏱ "+secs;
+  el.textContent="⏱ "+secs+(hostWatchingGuest?" (adversário)":"");
   el.classList.toggle("warn",secs<=15&&secs>5);
   el.classList.toggle("danger",secs<=5);
-  if(secs===15&&!_timerWarned[15]){_timerWarned[15]=1;playSfx("cronometro-aviso",0.6);}
-  if(secs===10&&!_timerWarned[10]){_timerWarned[10]=1;playSfx("cronometro-aviso",0.7);}
-  if(secs<=5&&secs>0&&!_timerWarned[secs]){_timerWarned[secs]=1;playSfx("cronometro-contagem",0.7);}
-  if(_timerLeft<=0&&!_timerPaused()){_timerLeft=timerMode;_timerKey="";_timerExpire();}
+  if(myTurn){
+    if(secs===15&&!_timerWarned[15]){_timerWarned[15]=1;playSfx("cronometro-aviso",0.6);}
+    if(secs===10&&!_timerWarned[10]){_timerWarned[10]=1;playSfx("cronometro-aviso",0.7);}
+    if(secs<=5&&secs>0&&!_timerWarned[secs]){_timerWarned[secs]=1;playSfx("cronometro-contagem",0.7);}
+  }
+  if(_timerLeft<=0&&!_timerPaused()){_timerLeft=TURN_SECONDS;_timerKey="";_timerExpire();}
 },200);
 /* música por tela (só depois de gesto do usuário, por causa do navegador) */
 setInterval(()=>{
@@ -6233,7 +6365,7 @@ function _tutCheck(){
       if(S&&!S.tutorialDone){S.tutorialDone=true;saveState();}
       clearInterval(_spotTick);_spotHide();
       const tip=document.getElementById("tutTip");
-      if(tip){tip.innerHTML="<h3>🎓 Tutorial concluído!</h3><p>Você invocou, blefou, revelou, atacou, sacrificou tributo e tomou a Bênção do Dragão. Agora é pra valer: vida 10, cronômetro de 75s por turno e o robô sem roteiro.</p><div class=\"tbtns\"><span></span><button class=\"gold\" onclick=\"skipTutorialMatch()\">Voltar ao início</button></div>";
+      if(tip){tip.innerHTML="<h3>🎓 Tutorial concluído!</h3><p>Você invocou, blefou, revelou, atacou, sacrificou tributo e tomou a Bênção do Dragão. Agora é pra valer: vida 10, cronômetro fixo de 75s por turno e o robô sem roteiro.</p><div class=\"tbtns\"><span></span><button class=\"gold\" onclick=\"skipTutorialMatch()\">Voltar ao início</button></div>";
         tip.classList.add("on");tip.style.left=Math.max(8,(innerWidth-tip.offsetWidth)/2)+"px";tip.style.top="90px";}
       playSfx("vitoria");
       return;
@@ -6570,7 +6702,8 @@ function cloudPrivateState(){
   ensureDecks();return {credits:S.credits,owned:{...S.owned},deckActive:S.deckActive,decks:JSON.parse(JSON.stringify(S.decks)),activeDeckId:S.activeDeckId,cosmetics:JSON.parse(JSON.stringify(S.cosmetics)),
     missions:JSON.parse(JSON.stringify(S.missions)),lastDaily:S.lastDaily||"",eventClaimed:!!S.eventClaimed,
     historySummary:(S.history||[]).slice(0,30),recordedMatches:(S.recordedMatches||[]).slice(-200),
-    rewardedMatches:S.rewardedMatches||{},rankedDaily:S.rankedDaily||{date:"",count:0,byOpponent:{}},tutorialDone:!!S.tutorialDone,onboarded:!!S.onboarded,recoveryEmail:S.recoveryEmail||""};
+    rewardedMatches:S.rewardedMatches||{},rankedDaily:S.rankedDaily||{date:"",count:0,byOpponent:{}},tutorialDone:!!S.tutorialDone,onboarded:!!S.onboarded,recoveryEmail:S.recoveryEmail||"",
+    settings:JSON.parse(JSON.stringify(getSettings()))};
 }
 function cloudApplyPrivate(d){
   if(!d)return;
@@ -6583,6 +6716,7 @@ function cloudApplyPrivate(d){
   if(Array.isArray(d.recordedMatches))S.recordedMatches=d.recordedMatches;
   S.rewardedMatches=d.rewardedMatches||{};S.rankedDaily=d.rankedDaily||{date:"",count:0,byOpponent:{}};
   if(d.tutorialDone)S.tutorialDone=true;if(d.onboarded)S.onboarded=true;if(d.recoveryEmail)S.recoveryEmail=d.recoveryEmail;
+  if(d.settings&&typeof d.settings==="object"){S.settings={...defaultSettings(),...d.settings};if(typeof applySettings==="function")applySettings();}
   deckDraft=null;ensureV14State();saveState();
 }
 async function cloudEnsureAccount(){
@@ -6977,6 +7111,7 @@ function cloudValidateGuestAction(a){
     if(G.phase!==2)return "efeito fora da fase";
     if(c.t==="armadilha"&&!P(1).traps.some(t=>!t))return "sem espaço para armadilha";
     if(c.t==="armadilha"&&a.target&&a.target.kind==="trapSlot"&&P(1).traps[a.target.slot])return "espaço de armadilha ocupado";
+    if(typeof effectPlayable==="function"&&!effectPlayable(1,c))return "efeito sem alvo útil ou sem espaço";
     return "";
   }
   if(a.kind==="reveal"){
@@ -7115,7 +7250,7 @@ awardMatch=function(){
     if(credits>0)cloudClaimOnce("match-reward:"+matchId,credits).then(r=>{
       if(r.ok)renderApp();
     }).catch(()=>{});
-    if(G.mode==="online"&&ON.matchMode==="ranked"&&!surrendered){
+    if(G.mode==="online"&&ON.matchMode==="ranked"){ /* v19: rendição/AFK também relata: derrota vale elo */
       cloudReportRanked(result).then(r=>{
         if(r.ok)toast("🏆 Ranqueado confirmado pelos dois: "+(r.eloLabel||(r.points+" pontos"))+(r.promoted?" — você subiu de elo! 🎉":r.demoted?" — você caiu de elo.":""));
         else if(r.reason==="aguardando-oponente")toast("🏆 Resultado enviado. Os pontos entram quando o oponente confirmar também.");
@@ -7533,7 +7668,7 @@ if(typeof document!=="undefined"){
    Construído sobre os hooks da Parte 1 (views, ON.matchMode,
    cloudMode, bandas responsivas) sem tocar neles.
    ============================================================ */
-const CURRENT_BUILD="v17";
+const CURRENT_BUILD="v19";
 const SPEC_DELAY_RANKED_MS=10000; /* ranqueado: espectador vê com ~10s de atraso */
 
 /* ---------- cosméticos novos da v17 (novidade) + versos ---------- */
@@ -7967,6 +8102,8 @@ function publicStateSnapshot(){
     firstTurnDone:!!G.firstTurnDone,log:(G.log||[]).map(sanitize),
     _startedAt:G._startedAt||ON.startedAt||0,matchId:G.matchId||null,
     surrenderedBy:G.surrenderedBy===undefined?null:G.surrenderedBy,
+    afk:Array.isArray(G.afk)?G.afk.slice():[0,0],afkLossBy:G.afkLossBy===undefined?null:G.afkLossBy,
+    matchCosmetics:G.matchCosmetics?JSON.parse(JSON.stringify(G.matchCosmetics)):null,
     pendingDragonStrikes:JSON.parse(JSON.stringify(G.pendingDragonStrikes||[])),strikeSeq:G.strikeSeq||0,
     players:G.players.map((pl,p)=>({
       name:pl.name,hp:pl.hp,dragonBlessing:!!pl.dragonBlessing,
@@ -8230,7 +8367,7 @@ function novidadesItems(build){
   return items;
 }
 function itemImgHTML(img,icon,cls){
-  return `${img?`<img class="${cls||"cosimg"}" src="${esc(img)}" alt="" onerror="this.remove()">`:""}<div class="big">${icon||"✨"}</div>`;
+  return `${img?`<img class="${cls||"cosimg"}" referrerpolicy="no-referrer" src="${esc(img)}" alt="" onerror="this.remove()">`:""}<div class="big">${icon||"✨"}</div>`;
 }
 function renderHomeNovidades(){
   const box=typeof document!=="undefined"&&$("homeNovidades");if(!box)return;
@@ -8259,9 +8396,9 @@ function cosmeticCardHTML(c){
   const eq=S.cosmetics.equipped;
   const owned=ownsCosmetic(c.id);
   const equipped=c.kind==="emote"?eq.emotes.includes(c.id):eq[c.kind]===c.id;
-  const kindName={emote:"Emote (equipe até 4)",avatar:"Avatar",frame:"Moldura das cartas",board:"Tabuleiro",victory:"Efeito de vitória",cardback:"Verso de carta"};
+  const kindName={emote:"Emote (equipe até 4)",avatar:"Avatar",frame:"Moldura das cartas",board:"Tapete",victory:"Efeito de vitória",cardback:"Verso de carta"};
   return `<div class="coscards" onclick="openShopPreviewCosmetic('${c.id}')">
-    ${c.img?`<img class="cosimg" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}
+    ${c.img?`<img class="cosimg" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}
     <div class="big">${c.icon}</div><b>${esc(c.n)}</b>
     ${c.novidade&&c.build===CURRENT_BUILD?'<span class="novbadge">NOVIDADE '+CURRENT_BUILD+'</span>':""}
     <div class="note">${kindName[c.kind]||c.kind}${equipped?" · equipado ✓":owned?" · seu":""}</div>
@@ -8303,12 +8440,12 @@ function openShopPreviewCosmetic(id){
   const eq=S.cosmetics.equipped;
   const equipped=c.kind==="emote"?eq.emotes.includes(id):eq[c.kind]===id;
   let demo="";
-  if(c.kind==="avatar")demo=`<div class="demoava">${c.img?`<img src="${esc(c.img)}" alt="" style="width:min(200px,60vw);border-radius:50%" onerror="this.remove()">`:""}${c.icon}</div>`;
-  else if(c.kind==="board")demo=`<div class="demoboard ${c.id}">${c.img?`<img src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}<span>${c.icon}</span></div>`;
-  else if(c.kind==="cardback")demo=`<div class="demoverso"><div class="card back ${c.id}" style="width:100%;height:100%"><div class="inner">${c.img?`<img class="versoimg" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}<div class="ring">${DRAGON_SVG}</div><div class="blbl">Mitorya</div></div></div></div>`;
-  else if(c.kind==="emote"||c.kind==="victory")demo=`<div class="demoemote">${c.img?`<img src="${esc(c.img)}" alt="" style="width:min(180px,55vw)" onerror="this.remove()">`:""}${c.icon}</div>`;
+  if(c.kind==="avatar")demo=`<div class="demoava">${c.img?`<img referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" style="width:min(200px,60vw);border-radius:50%" onerror="this.remove()">`:""}${c.icon}</div>`;
+  else if(c.kind==="board")demo=`<div class="demoboard ${c.id}">${c.img?`<img referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}<span>${c.icon}</span></div>`;
+  else if(c.kind==="cardback")demo=`<div class="demoverso"><div class="card back ${c.id}" style="width:100%;height:100%"><div class="inner">${c.img?`<img class="versoimg" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}<div class="ring">${DRAGON_SVG}</div><div class="blbl">Mitorya</div></div></div></div>`;
+  else if(c.kind==="emote"||c.kind==="victory")demo=`<div class="demoemote">${c.img?`<img referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" style="width:min(180px,55vw)" onerror="this.remove()">`:""}${c.icon}</div>`;
   else demo=`<div class="demoava">${c.icon}</div>`;
-  const kindName={emote:"Emote",avatar:"Avatar",frame:"Moldura das cartas",board:"Tabuleiro",victory:"Efeito de vitória",cardback:"Verso de carta"};
+  const kindName={emote:"Emote",avatar:"Avatar",frame:"Moldura das cartas",board:"Tapete",victory:"Efeito de vitória",cardback:"Verso de carta"};
   shopPreviewModal(
     `<h2>${esc(c.n)}</h2><div class="bigdemo">${demo}</div>
      <p class="note">${kindName[c.kind]||c.kind}${c.novidade&&c.build===CURRENT_BUILD?" · novidade da "+CURRENT_BUILD:""}</p>
@@ -8434,21 +8571,20 @@ buyPack=function(packId){
 const _cardBackP2=cardBack;
 cardBack=function(label,onclick,opts){
   opts=opts||{};
-  const eq=S&&S.cosmetics&&S.cosmetics.equipped?S.cosmetics.equipped.cardback:"";
+  /* v19: verso resolvido pelo modo de cosméticos da partida */
+  const eq=typeof resolveMatchBackId==="function"?resolveMatchBackId(opts.owner)
+    :(S&&S.cosmetics&&S.cosmetics.equipped?S.cosmetics.equipped.cardback:"");
   const item=eq?cosmeticById(eq):null;
   const extra=(opts.extraCls||"")+(eq?" "+eq:"");
   let html=_cardBackP2(label,onclick,{...opts,extraCls:extra});
   if(item&&item.img)html=html.replace('<div class="inner">',
-    `<div class="inner"><img class="versoimg" src="${esc(item.img)}" alt="" onerror="this.remove()">`);
+    `<div class="inner"><img class="versoimg" referrerpolicy="no-referrer" src="${esc(item.img)}" alt="" onerror="this.remove()">`);
   return html;
 };
 const _applyCosmeticsP2=applyCosmetics;
 applyCosmetics=function(){
   _applyCosmeticsP2();
-  if(!S||typeof document==="undefined")return;
-  const eq=S.cosmetics.equipped;
-  const board=$("board");
-  if(board){board.classList.remove("board-nebulosa");if(eq.board==="board-nebulosa")board.classList.add("board-nebulosa");}
+  if(typeof applyMatchCosmetics==="function")applyMatchCosmetics();
 };
 const _renderAppP2=renderApp;
 renderApp=function(){
@@ -8544,8 +8680,11 @@ function profileItemHTML(c){
   const label=equipped?(c.kind==="emote"?"Na barra ✓ tirar":"Equipado ✓ tirar")
     :(c.kind==="emote"?"Pôr na barra":"Equipar");
   const demo=c.kind==="cardback"
-    ?`<div class="card back ${c.id}" style="width:74px;height:104px;margin:0 auto"><div class="inner"><div class="ring">${DRAGON_SVG}</div><div class="blbl">Mitorya</div></div></div>`
-    :`<div class="big">${c.img?`<img src="${esc(c.img)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%" onerror="this.remove()">`:""}${c.icon}</div>`;
+    ?(c.img?`<img class="profback" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" onerror="this.outerHTML='<div class=big>${c.icon}</div>'">`
+      :`<div class="card back ${c.id}" style="width:74px;height:104px;margin:0 auto"><div class="inner"><div class="ring">${DRAGON_SVG}</div><div class="blbl">Mitorya</div></div></div>`)
+    :c.kind==="board"&&c.img
+    ?`<img class="profboard" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" onerror="this.outerHTML='<div class=big>${c.icon}</div>'">`
+    :`<div class="big">${c.img?`<img referrerpolicy="no-referrer" src="${esc(c.img)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%" onerror="this.remove()">`:""}${c.icon}</div>`;
   return `<div class="profitem${equipped?" equipped":""}">${demo}<b>${esc(c.n)}</b>
     <div class="note">seu ✓</div>
     <button class="primary" onclick="equipCosmetic('${c.id}')">${label}</button></div>`;
@@ -9093,6 +9232,444 @@ if(typeof module!=="undefined"&&module.exports){
     cloudApplyRankedIfAgreed,cloudReportRanked,cloudLoadLeaderboard,renderLeaderboard,
     get onlineCountValue(){return onlineCountValue;},
     set onlineCountValue(v){onlineCountValue=v;}
+  });
+}
+
+
+/* ============================================================
+   v19 — efeitos honestos, cosméticos sorteados/meus, tapetes
+   com imagem, moeda clara, rendição/AFK valendo elo, menu de
+   Configurações, cronômetro fixo 75s e códigos de resgate.
+   ============================================================ */
+
+/* ---------- itens novos da v19 (novidades desta build) ---------- */
+[
+ {id:"verso-espiral-carmesim",kind:"cardback",icon:"🌀",n:"Verso Espiral Carmesim",price:280,img:"https://i.pinimg.com/736x/49/07/53/490753826ded32c0160a9039f5d38f15.jpg",novidade:true,build:"v19"},
+ {id:"verso-portal-galactico",kind:"cardback",icon:"🌌",n:"Verso Portal Galáctico",price:300,img:"https://i.pinimg.com/736x/7b/ba/7d/7bba7d2942905280e5e35f65eaf5bbd9.jpg",novidade:true,build:"v19"},
+ {id:"verso-mare-tempestuosa",kind:"cardback",icon:"🌊",n:"Verso Maré Tempestuosa",price:230,img:"https://i.pinimg.com/736x/b2/72/da/b272dacad3d358103734f94d10dc5839.jpg",novidade:true,build:"v19"},
+ {id:"board-grimorio-dourado",kind:"board",icon:"📖",n:"Tapete Grimório Dourado",price:450,img:"https://i.pinimg.com/1200x/1c/02/17/1c02175bb2791f0d9226e37a2ca11d0f.jpg",novidade:true,build:"v19"},
+ {id:"board-quarto-neon",kind:"board",icon:"🌃",n:"Tapete Quarto Neon",price:380,img:"https://i.pinimg.com/1200x/6c/12/69/6c1269afc479c6324f1942d7e9300897.jpg",novidade:true,build:"v19"},
+ {id:"board-verao-neon",kind:"board",icon:"🌅",n:"Tapete Verão Neon",price:420,img:"https://i.pinimg.com/736x/98/25/ac/9825ac7210b95c687deb33c2daabf92c.jpg",novidade:true,build:"v19"},
+ {id:"board-dragao-roxo-veloz",kind:"board",icon:"🏎️",n:"Tapete Dragão Roxo Veloz",price:460,img:"https://i.pinimg.com/736x/1a/4a/c4/1a4ac403e5b5a6a35bffda4f9ac30bc2.jpg",novidade:true,build:"v19"},
+ {id:"board-dragao-carmesim",kind:"board",icon:"🐉",n:"Tapete Dragão Carmesim",price:480,img:"https://i.pinimg.com/736x/cb/e8/24/cbe8241baae3457f884c41fb5924bdbf.jpg",novidade:true,build:"v19"},
+ {id:"board-sombra-sorridente",kind:"board",icon:"🌑",n:"Tapete Sombra Sorridente",price:360,img:"https://i.pinimg.com/736x/d8/c3/0b/d8c30be095d096ac0c608e903db84b1f.jpg",novidade:true,build:"v19"},
+ {id:"avatar-chama-oculta",kind:"avatar",icon:"🔥",n:"Avatar Chama Oculta",price:320,img:"https://i.pinimg.com/736x/47/a1/bb/47a1bb607893da1787611bab3b59a86f.jpg",novidade:true,build:"v19"},
+ {id:"avatar-caveira-neon",kind:"avatar",icon:"💀",n:"Avatar Caveira Neon",price:300,img:"https://i.pinimg.com/736x/f2/2c/d5/f22cd5deadb65f1f2efa94907a2542df.jpg",novidade:true,build:"v19"},
+ {id:"avatar-oculos-escuros",kind:"avatar",icon:"😎",n:"Avatar Óculos Escuros",price:260,img:"https://i.pinimg.com/736x/94/c5/72/94c572f97060ae6211cbffb188e19833.jpg",novidade:true,build:"v19"},
+ {id:"avatar-rainha-entediada",kind:"avatar",icon:"👑",n:"Avatar Rainha Entediada",price:340,img:"https://i.pinimg.com/1200x/88/b9/93/88b9938c6bfc4c7c422341b1ad1ded3c.jpg",novidade:true,build:"v19"},
+ {id:"avatar-vampira-gotica",kind:"avatar",icon:"🧛",n:"Avatar Vampira Gótica",price:320,img:"https://i.pinimg.com/736x/71/56/38/715638b6f7035b5d177173d66a94168f.jpg",novidade:true,build:"v19"},
+].forEach(c=>{if(!cosmeticById(c.id))COSMETICS.push(c);});
+
+/* ---------- configurações (local + nuvem) ---------- */
+const DEFAULT_SETTINGS={sfx:true,music:true,muted:false,animSpeed:1,graphics:"alta",
+  cardText:"normal",confirmSurrender:true,vibrate:true,cosmeticsMode:"sorteados"};
+function defaultSettings(){return {...DEFAULT_SETTINGS};}
+function ensureSettings(){
+  if(!S)return defaultSettings();
+  if(!S.settings||typeof S.settings!=="object"){
+    S.settings=defaultSettings();
+    /* migra preferências antigas (velocidade/som locais) */
+    try{
+      const sp=parseFloat(localStorage.getItem("dragon-duel-speed"));
+      if([0.55,1,1.5].includes(sp))S.settings.animSpeed=sp;
+      if(localStorage.getItem("dragon-duel-sound")==="0")S.settings.sfx=false;
+    }catch(e){}
+  }
+  S.settings={...defaultSettings(),...S.settings};
+  if(!["sorteados","meus"].includes(S.settings.cosmeticsMode))S.settings.cosmeticsMode="sorteados";
+  if(!["alta","media","baixa"].includes(S.settings.graphics))S.settings.graphics="alta";
+  if(!["pequeno","normal","grande"].includes(S.settings.cardText))S.settings.cardText="normal";
+  if(![0.55,1,1.5].includes(S.settings.animSpeed))S.settings.animSpeed=1;
+  return S.settings;
+}
+function getSettings(){return S?ensureSettings():defaultSettings();}
+let _settingsCloudTimer=null;
+function setSetting(key,value){
+  if(!S)return false;
+  const st=ensureSettings();
+  if(!(key in DEFAULT_SETTINGS))return false;
+  if(key==="animSpeed")value=parseFloat(value);
+  if(["sfx","music","muted","confirmSurrender","vibrate"].includes(key))value=!!value;
+  st[key]=value;
+  saveState();applySettings();renderSettings();
+  if(typeof cloudLogged==="function"&&cloudLogged()){
+    clearTimeout(_settingsCloudTimer);
+    _settingsCloudTimer=setTimeout(()=>{
+      cloudTransact(priv=>{priv.settings=JSON.parse(JSON.stringify(getSettings()));return {ok:true};}).catch(()=>{});
+    },400);
+  }
+  return true;
+}
+function applySettings(){
+  const st=getSettings();
+  soundOn=!!(st.sfx&&!st.muted);
+  speedFactor=st.animSpeed;
+  if(typeof document!=="undefined"&&document.body){
+    document.body.classList.toggle("gfx-baixa",st.graphics==="baixa");
+    document.body.classList.toggle("gfx-media",st.graphics==="media");
+    document.body.classList.toggle("cardtext-grande",st.cardText==="grande");
+    document.body.classList.toggle("cardtext-pequeno",st.cardText==="pequeno");
+  }
+  if((st.muted||!st.music)&&typeof stopMusic==="function")stopMusic();
+  if(typeof applyMatchCosmetics==="function")applyMatchCosmetics();
+  if(typeof G!=="undefined"&&G&&typeof document!=="undefined"&&$("screenMatch")&&$("screenMatch").classList.contains("on"))render();
+}
+function _setSwitch(prefix,key,label,note){
+  const on=!!getSettings()[key];
+  return `<div class="setrow"><div><span class="setlbl">${label}</span>${note?`<span class="setnote">${note}</span>`:""}</div>
+    <button type="button" class="setswitch ${on?"on":""}" role="switch" aria-checked="${on}" aria-label="${label}"
+      onclick="setSetting('${key}',${on?"false":"true"})"></button></div>`;
+}
+function _setSelect(key,label,note,options){
+  const cur=String(getSettings()[key]);
+  return `<div class="setrow"><div><span class="setlbl">${label}</span>${note?`<span class="setnote">${note}</span>`:""}</div>
+    <select aria-label="${label}" onchange="setSetting('${key}',this.value)">
+    ${options.map(([v,t])=>`<option value="${v}" ${String(v)===cur?"selected":""}>${t}</option>`).join("")}</select></div>`;
+}
+function settingsHTML(prefix){
+  const st=getSettings();
+  const logged=typeof cloudLogged==="function"&&cloudLogged();
+  const inMatch=typeof document!=="undefined"&&$("screenMatch")&&$("screenMatch").classList.contains("on");
+  const account=logged
+    ?`<div class="setrow"><div><span class="setlbl">Conta: ${esc((typeof CLOUD!=="undefined"&&CLOUD.username)||S.name)}</span>
+       <span class="setnote">Código de amigo: <b>${esc(myFriendCode())}</b></span></div>
+       <button onclick="copyOwnCode()">Copiar código</button></div>
+      <div class="settings-btns">
+       <button onclick="settingsAvatar()">🧙 Trocar avatar</button>
+       <button onclick="settingsChangePassword()">🔑 Trocar senha</button>
+       <button class="danger" onclick="settingsLogout()">Sair da conta</button>
+      </div>`
+    :`<div class="setrow"><div><span class="setlbl">Você está como convidado</span>
+       <span class="setnote">Código de amigo local: <b>${esc(myFriendCode())}</b>. Com conta, configurações, códigos de resgate e progresso moram na nuvem.</span></div>
+       <button class="primary" onclick="settingsLogin()">Entrar / Criar conta</button></div>`;
+  return `
+  <h3>🔊 Som</h3>
+  ${_setSwitch(prefix,"sfx","Efeitos sonoros","Sons de cartas, ataques e avisos.")}
+  ${_setSwitch(prefix,"music","Música","Trilha do menu e da partida.")}
+  ${_setSwitch(prefix,"muted","Silenciar tudo","Desliga efeitos e música de uma vez.")}
+  <h3>🎴 Partida</h3>
+  <div class="setrow" style="display:block">
+    <span class="setlbl">Cosméticos da partida</span>
+    <span class="setnote" style="margin-bottom:10px">Vale para o verso das cartas e para o tapete.</span>
+    <div class="setradio" role="radiogroup" aria-label="Cosméticos da partida">
+     <label class="${st.cosmeticsMode==="sorteados"?"on":""}">
+       <input type="radio" name="cosmode-${prefix}" value="sorteados" ${st.cosmeticsMode==="sorteados"?"checked":""} onchange="setSetting('cosmeticsMode','sorteados')">
+       <span>Jogar com cosméticos sorteados<small>Padrão: o verso é o do dono do deck sorteado e o tapete é o de quem começa — igual para os dois. Sem item equipado, vale o padrão.</small></span>
+     </label>
+     <label class="${st.cosmeticsMode==="meus"?"on":""}">
+       <input type="radio" name="cosmode-${prefix}" value="meus" ${st.cosmeticsMode==="meus"?"checked":""} onchange="setSetting('cosmeticsMode','meus')">
+       <span>Jogar sempre com os meus cosméticos<small>Só para você: seu verso e seu tapete equipados aparecem a partida toda, independente do sorteio.</small></span>
+     </label>
+    </div>
+  </div>
+  ${_setSwitch(prefix,"confirmSurrender","Confirmar antes de render-se","Pede confirmação ao tocar em Render-se.")}
+  ${_setSwitch(prefix,"vibrate","Vibrar na sua vez","Vibração curta no celular quando começa o seu turno.")}
+  <div class="setrow"><div><span class="setlbl">⏱ Cronômetro do turno: 75 segundos</span>
+    <span class="setnote">Fixo para todo mundo, não dá para mudar. 3 turnos seguidos estourando sem agir = derrota automática (AFK).</span></div></div>
+  <h3>🖥 Tela</h3>
+  ${_setSelect("animSpeed","Velocidade das animações","",[[0.55,"Rápidas"],[1,"Normal"],[1.5,"Lentas"]])}
+  ${_setSelect("graphics","Qualidade gráfica","Baixa desliga brilhos e sombras para aparelhos fracos.",[["alta","Alta"],["media","Média"],["baixa","Baixa"]])}
+  ${_setSelect("cardText","Tamanho do texto das cartas","Nome e efeito das cartas.",[["pequeno","Pequeno"],["normal","Normal"],["grande","Grande"]])}
+  <h3>👤 Conta</h3>
+  ${account}
+  <h3>ℹ️ Jogo</h3>
+  <div class="setrow"><div><span class="setlbl">Versão v${BUILD_VERSION}</span>
+    <span class="setnote">Os dois jogadores online precisam estar na mesma versão.</span></div></div>
+  <div class="settings-btns">
+   <button onclick="settingsRules()">📜 Regras</button>
+   <button onclick="settingsTutorial()">🎓 Tutorial</button>
+   <button onclick="openDiscord()">💬 Comunidade no Discord</button>
+  </div>`;
+}
+function renderSettings(){
+  if(typeof document==="undefined"||!S)return;
+  document.querySelectorAll(".js-settings").forEach(el=>{
+    el.innerHTML=settingsHTML(el.dataset.settingsPrefix||"view");
+  });
+}
+function _inMatchScreen(){return typeof document!=="undefined"&&$("screenMatch")&&$("screenMatch").classList.contains("on");}
+function settingsLogin(){if(_inMatchScreen())toggleSettings(false);showWelcome();}
+function settingsAvatar(){
+  if(_inMatchScreen()){toast("Termine ou saia da partida para trocar o avatar no Perfil.");return;}
+  showView("profile");setProfileTab("avatar");
+}
+function settingsRules(){
+  if(_inMatchScreen()){toggleSettings(false);renderRulesOverlay();$("rulesOv").classList.add("on");return;}
+  showView("rules");
+}
+function settingsTutorial(){if(_inMatchScreen())toggleSettings(false);startTutorial();}
+async function settingsChangePassword(){
+  if(!(typeof cloudLogged==="function"&&cloudLogged())){toast("Entre na sua conta para trocar a senha.");settingsLogin();return;}
+  const nova=prompt("Nova senha (mínimo 6 caracteres):");
+  if(nova===null)return;
+  if(!nova||nova.length<6){toast("A senha precisa de pelo menos 6 caracteres.");return;}
+  const conf=prompt("Repita a nova senha:");
+  if(conf!==nova){toast("As senhas não conferem. Nada foi alterado.");return;}
+  try{
+    await CLOUD.auth.currentUser.updatePassword(nova);
+    toast("🔑 Senha trocada com sucesso!");
+  }catch(e){
+    if(e&&e.code==="auth/requires-recent-login"){
+      if(confirm("Por segurança, o Firebase pede login recente para trocar a senha. Enviar link de redefinição para o seu e-mail?")){
+        const r=await cloudForgotPassword(CLOUD.user.email||"");
+        toast(r&&r.msg?r.msg:"Link enviado. Confira seu e-mail.");
+      }
+    }else toast("Não consegui trocar a senha agora. Tente de novo em instantes.");
+  }
+}
+async function settingsLogout(){
+  if(_inMatchScreen()){toast("Termine ou saia da partida antes de sair da conta.");return;}
+  if(!confirm("Sair da conta? Seu progresso continua salvo na nuvem."))return;
+  await cloudLogout();renderSettings();
+}
+
+/* ---------- cosméticos da partida (sorteados / sempre meus) ---------- */
+function myEquippedCosmetics(){
+  ensureV14State();
+  const eq=(S&&S.cosmetics&&S.cosmetics.equipped)||{};
+  return {cardback:eq.cardback||"",board:eq.board||""};
+}
+function matchCosmeticsFor(p){
+  if(typeof G!=="undefined"&&G&&Array.isArray(G.matchCosmetics)&&G.matchCosmetics[p])
+    return {cardback:G.matchCosmetics[p].cardback||"",board:G.matchCosmetics[p].board||""};
+  if(typeof G!=="undefined"&&G&&p===viewer())return myEquippedCosmetics();
+  if(typeof ON!=="undefined"&&ON.oppCosmetics)return {cardback:ON.oppCosmetics.cardback||"",board:ON.oppCosmetics.board||""};
+  return {cardback:"",board:""};
+}
+function cosmeticsModeEffective(){
+  if(typeof SPEC!=="undefined"&&SPEC.active)return "sorteados"; /* espectador vê a partida como ela é */
+  return getSettings().cosmeticsMode;
+}
+function resolveMatchBackId(owner){
+  if(typeof G==="undefined"||!G)return myEquippedCosmetics().cardback;
+  if(cosmeticsModeEffective()==="meus")return myEquippedCosmetics().cardback;
+  const deckOwner=(G.deckOwner===0||G.deckOwner===1)?G.deckOwner:(owner===0||owner===1?owner:viewer());
+  return matchCosmeticsFor(deckOwner).cardback||"";
+}
+function resolveMatchBoardId(){
+  if(typeof G==="undefined"||!G)return myEquippedCosmetics().board;
+  if(cosmeticsModeEffective()==="meus")return myEquippedCosmetics().board;
+  const starter=(G.starter===0||G.starter===1)?G.starter:viewer();
+  return matchCosmeticsFor(starter).board||"";
+}
+function applyMatchCosmetics(){
+  if(typeof document==="undefined")return;
+  const board=$("board");if(!board)return;
+  const id=resolveMatchBoardId();
+  const item=id?cosmeticById(id):null;
+  COSMETICS.filter(c=>c.kind==="board").forEach(c=>board.classList.remove(c.id));
+  if(id)board.classList.add(id);
+  if(item&&item.img){
+    board.classList.add("board-img");
+    board.style.backgroundImage=`linear-gradient(rgba(5,8,24,.34),rgba(5,8,24,.52)),url("${item.img}")`;
+    board.style.backgroundSize="cover";
+    board.style.backgroundPosition="center";
+    board.style.backgroundRepeat="no-repeat";
+    board.dataset.cosBoard=id;
+  }else{
+    board.classList.remove("board-img");
+    if(board.dataset.cosBoard){board.style.backgroundImage="";delete board.dataset.cosBoard;}
+  }
+}
+
+/* ---------- AFK: 3 timeouts seguidos sem agir = derrota ---------- */
+function markActed(p){
+  if(typeof G==="undefined"||!G||G.over)return;
+  if(p===G.current)G.actedThisTurn=true;
+  if(Array.isArray(G.afk))G.afk[p]=0;
+}
+function afkLose(p){
+  if(!G||G.over)return false;
+  if(!Array.isArray(G.afk))G.afk=[0,0];
+  G.afkLossBy=p;G.surrenderedBy=p;G.winner=opp(p);G.over=true;
+  P(p).hp=0;
+  log("⏱ "+P(p).name+" estourou o tempo "+AFK_LIMIT+" turnos seguidos sem agir — derrota automática por AFK, como rendição.");
+  render();
+  if(G.mode==="online"&&typeof ON!=="undefined"&&ON.role==="host")broadcastOnlineState();
+  maybeEndScreen();
+  setTimeout(()=>{if(G&&G.over)maybeEndScreen();},450);
+  return true;
+}
+async function applyTimeout(p){
+  if(!G||G.over||p!==G.current)return false;
+  if(!Array.isArray(G.afk))G.afk=[0,0];
+  if(G.actedThisTurn){
+    G.afk[p]=0;
+    log("⏱ O tempo acabou — "+P(p).name+" passa a vez (agiu neste turno, contagem de AFK zerada).");
+    await endTurnFlow();
+    return true;
+  }
+  G.afk[p]=(G.afk[p]||0)+1;
+  log("⏱ O tempo acabou — "+P(p).name+" passa a vez sem agir ("+G.afk[p]+"/"+AFK_LIMIT+" timeouts seguidos).");
+  if(G.afk[p]>=AFK_LIMIT){
+    if(G.mode==="online"&&typeof ON!=="undefined"&&ON.role==="host")hostBroadcastEvent({kind:"afk",actor:p});
+    afkLose(p);
+    return true;
+  }
+  if(p===viewer()||G.mode==="bot")toast("⏱ Você estourou o tempo sem agir: "+G.afk[p]+"/"+AFK_LIMIT+". Na terceira seguida é derrota automática!");
+  await endTurnFlow();
+  return true;
+}
+const _awardMatchV19=awardMatch;
+awardMatch=function(){
+  const msg=_awardMatchV19();
+  if(typeof G!=="undefined"&&G&&G.afkLossBy!==null&&G.afkLossBy!==undefined&&!(typeof SPEC!=="undefined"&&SPEC.active)){
+    const me=G.mode==="online"?viewer():0;
+    if(me===G.afkLossBy)return "⏱ Derrota automática por AFK (3 turnos sem agir): sem créditos nesta partida"+(typeof ON!=="undefined"&&ON.matchMode==="ranked"?", e perde pontos de elo como derrota":"")+".";
+    if(msg&&!msg.includes("AFK"))return msg+" (adversário perdeu por AFK)";
+  }
+  return msg;
+};
+
+/* ---------- códigos de resgate (Firestore codes/{code}) ----------
+   Documento esperado (admin cria):
+   codes/{CODIGO} = {itemId?, credits?, cardName?, maxUses?, uses,
+                     expiresAt? (Timestamp/data), active?}
+   Resgate grava codes/{CODIGO}/redemptions/{uid} e incrementa uses
+   na MESMA transação que credita users/{uid}. */
+function redeemNormalize(code){return String(code||"").trim().toUpperCase().replace(/\s+/g,"");}
+function redeemExpiryMs(v){
+  if(v===null||v===undefined||v==="")return null;
+  if(typeof v==="number")return v<1e12?v*1000:v;
+  if(typeof v==="string"){const t=Date.parse(v);return isNaN(t)?null:t;}
+  if(typeof v.toMillis==="function")return v.toMillis();
+  if(typeof v.toDate==="function")return v.toDate().getTime();
+  if(typeof v.seconds==="number")return v.seconds*1000;
+  return null;
+}
+function redeemValidate(data,now,alreadyRedeemed,ownedCosmetics){
+  if(!data||typeof data!=="object")return {ok:false,reason:"nao-existe",msg:"Código não encontrado. Confira se digitou certinho."};
+  if(data.active===false)return {ok:false,reason:"inativo",msg:"Este código não está mais ativo."};
+  const exp=redeemExpiryMs(data.expiresAt!==undefined?data.expiresAt:(data.expiraEm!==undefined?data.expiraEm:(data.validUntil!==undefined?data.validUntil:data.validade)));
+  if(exp!==null&&now>exp)return {ok:false,reason:"expirado",msg:"Este código já expirou."};
+  if(alreadyRedeemed)return {ok:false,reason:"ja-resgatado",msg:"Você já resgatou este código nesta conta."};
+  const uses=Number(data.uses!==undefined?data.uses:(data.usedCount!==undefined?data.usedCount:(data.usos!==undefined?data.usos:(data.redeemedCount||0))))||0;
+  const maxRaw=data.maxUses!==undefined?data.maxUses:(data.usesLimit!==undefined?data.usesLimit:(data.limiteUsos!==undefined?data.limiteUsos:data.maxUsos));
+  const maxUses=maxRaw===undefined||maxRaw===null?null:Number(maxRaw);
+  if(maxUses!==null&&uses>=maxUses)return {ok:false,reason:"esgotado",msg:"Este código já atingiu o limite de resgates."};
+  const itemId=data.itemId||data.cosmeticId||data.item||data.cosmeticoId||"";
+  const credits=Math.max(0,Math.floor(Number(data.credits!==undefined?data.credits:(data.creditos!==undefined?data.creditos:(data.amount||0))))||0);
+  const cardName=data.cardName||data.carta||"";
+  const item=itemId?cosmeticById(itemId):null;
+  if(itemId&&!item&&!credits&&!cardName)return {ok:false,reason:"item-invalido",msg:"Este código está com um item inválido. Avise a administração do jogo."};
+  if(cardName&&!cardByName(cardName)&&!credits&&!item)return {ok:false,reason:"item-invalido",msg:"Este código está com uma carta inválida. Avise a administração do jogo."};
+  if(item&&Array.isArray(ownedCosmetics)&&ownedCosmetics.includes(item.id)&&!credits&&!cardName)
+    return {ok:false,reason:"ja-tem",msg:"Você já tem "+item.n+" — o código não foi consumido."};
+  if(!item&&!credits&&!cardName)return {ok:false,reason:"sem-recompensa",msg:"Este código não tem recompensa configurada. Avise a administração do jogo."};
+  return {ok:true,itemId:item?item.id:"",itemName:item?item.n:"",credits,cardName,uses,maxUses};
+}
+async function redeemCodeWithDb(db,uid,rawCode,now){
+  const code=redeemNormalize(rawCode);
+  if(!code)return {ok:false,reason:"vazio",msg:"Digite um código para resgatar."};
+  if(!db||!uid)return {ok:false,reason:"sem-conta",msg:"Entre na sua conta para resgatar códigos."};
+  const codeRef=db.collection("codes").doc(code);
+  const redemptionRef=codeRef.collection("redemptions").doc(uid);
+  const userRef=db.collection("users").doc(uid);
+  let outcome={ok:false,reason:"falha",msg:"Não consegui resgatar agora. Tente de novo."};
+  await db.runTransaction(async tx=>{
+    const codeSnap=await tx.get(codeRef);
+    const redSnap=await tx.get(redemptionRef);
+    const userSnap=await tx.get(userRef);
+    const priv=userSnap.exists?JSON.parse(JSON.stringify(userSnap.data()))
+      :{credits:0,owned:{},cosmetics:{owned:[],equipped:{emotes:[]}}};
+    priv.cosmetics=priv.cosmetics||{owned:[],equipped:{emotes:[]}};
+    priv.cosmetics.owned=Array.isArray(priv.cosmetics.owned)?priv.cosmetics.owned:[];
+    priv.owned=priv.owned||{};
+    const v=redeemValidate(codeSnap.exists?codeSnap.data():null,now||Date.now(),redSnap.exists,priv.cosmetics.owned);
+    if(!v.ok){outcome=v;return;}
+    if(v.itemId&&!priv.cosmetics.owned.includes(v.itemId))priv.cosmetics.owned.push(v.itemId);
+    if(v.cardName)priv.owned[v.cardName]=(priv.owned[v.cardName]||0)+1;
+    if(v.credits)priv.credits=(priv.credits||0)+v.credits;
+    const stamp=(typeof CLOUD!=="undefined"&&CLOUD.fb&&CLOUD.fb.firestore&&CLOUD.fb.firestore.FieldValue)
+      ?CLOUD.fb.firestore.FieldValue.serverTimestamp():(now||Date.now());
+    tx.set(userRef,priv);
+    tx.update(codeRef,{uses:v.uses+1,lastRedeemedAt:stamp});
+    tx.set(redemptionRef,{uid,code,itemId:v.itemId||"",credits:v.credits||0,cardName:v.cardName||"",redeemedAt:stamp});
+    outcome={ok:true,code,itemId:v.itemId,itemName:v.itemName,credits:v.credits,cardName:v.cardName,
+      balance:priv.credits||0,uses:v.uses+1};
+  });
+  return outcome;
+}
+async function redeemCodeUI(where){
+  const input=$(where==="profile"?"redeemCodeProfile":"redeemCodeShop");
+  const code=redeemNormalize(input?input.value:"");
+  if(!code){toast("Digite um código para resgatar. 🎟");if(input)input.focus();return;}
+  if(!(typeof cloudLogged==="function"&&cloudLogged())){
+    appModal(`<h2>🎟 Resgatar código</h2>
+      <p>Códigos de resgate ficam presos à sua conta (um resgate por conta), então precisa entrar ou criar uma conta primeiro.</p>
+      <div class="modalbtns"><button class="gold" onclick="closeAppModal();showWelcome()">Entrar / Criar conta</button>
+      <button onclick="closeAppModal()">Agora não</button></div>`);
+    return;
+  }
+  if(!(await cloudInit())||!CLOUD.db){toast("Não consegui ligar na nuvem agora. Confira a internet e tente de novo.");return;}
+  await cloudEnsureAccount();
+  toast("Conferindo o código… 🎟");
+  try{
+    const r=await redeemCodeWithDb(CLOUD.db,CLOUD.user.uid,code,Date.now());
+    if(!r.ok){toast(r.msg||"Não deu para resgatar esse código.");return;}
+    if(input)input.value="";
+    await cloudLoadAccount(false);
+    const parts=[];
+    if(r.itemName)parts.push("<b>"+esc(r.itemName)+"</b> entrou na sua coleção (equipe no Perfil)");
+    if(r.cardName)parts.push("carta <b>"+esc(r.cardName)+"</b> entrou na sua coleção");
+    if(r.credits)parts.push("<b>● "+r.credits+"</b> créditos");
+    appModal(`<h2>🎉 Código resgatado!</h2>
+      <p>${parts.join(" · ")}.</p>
+      <p class="note">Saldo: ● ${(r.balance||0).toLocaleString("pt-BR")} créditos.</p>
+      <div class="modalbtns"><button class="gold" onclick="closeAppModal();showView('profile')">Ver no Perfil</button>
+      <button class="primary" onclick="closeAppModal()">Continuar</button></div>`);
+    renderApp();
+  }catch(e){
+    if(e&&e.code==="permission-denied")
+      toast("Resgate bloqueado pelas regras do servidor. Avise a administração do jogo (código: "+code+").");
+    else toast("Não consegui resgatar agora. Confira a internet e tente de novo.");
+  }
+}
+
+/* ---------- ligações v19 ---------- */
+const _ensureV14StateV19=ensureV14State;
+ensureV14State=function(){_ensureV14StateV19();ensureSettings();};
+const _renderV19=render;
+let _lastTurnVibrateKey="";
+render=function(){
+  const r=_renderV19();
+  applyMatchCosmetics();
+  /* vibrar na sua vez (transição de turno para mim) */
+  try{
+    if(typeof G!=="undefined"&&G&&!G.over&&!G.tutorial&&!(typeof SPEC!=="undefined"&&SPEC.active)
+       &&_inMatchScreen()&&G.current===viewer()){
+      const key=G.matchId+"|"+G.turn+"|"+G.current;
+      if(key!==_lastTurnVibrateKey){
+        const first=_lastTurnVibrateKey==="";
+        _lastTurnVibrateKey=key;
+        if(!first&&getSettings().vibrate&&typeof navigator!=="undefined"&&navigator.vibrate)navigator.vibrate(120);
+      }
+    }
+  }catch(e){}
+  return r;
+};
+const _renderAppV19=renderApp;
+renderApp=function(){const r=_renderAppV19();renderSettings();return r;};
+const _toggleSettingsV19=toggleSettings;
+toggleSettings=function(force){renderSettings();return _toggleSettingsV19(force);};
+const _showViewV19=showView;
+showView=function(name){const r=_showViewV19(name);if(name==="settings")renderSettings();return r;};
+const _cloudRenderV19=cloudRender;
+cloudRender=function(){_cloudRenderV19();renderSettings();};
+if(typeof document!=="undefined"){
+  document.addEventListener("DOMContentLoaded",()=>{
+    if(S){ensureSettings();applySettings();}
+    renderSettings();
+  });
+}
+if(typeof module!=="undefined"&&module.exports){
+  Object.assign(module.exports,{
+    DEFAULT_SETTINGS,defaultSettings,ensureSettings,getSettings,setSetting,applySettings,
+    settingsHTML,renderSettings,myEquippedCosmetics,matchCosmeticsFor,cosmeticsModeEffective,
+    resolveMatchBackId,resolveMatchBoardId,applyMatchCosmetics,
+    markActed,applyTimeout,afkLose,TURN_SECONDS,AFK_LIMIT,
+    redeemNormalize,redeemExpiryMs,redeemValidate,redeemCodeWithDb,redeemCodeUI,
+    settingsChangePassword,settingsLogout,settingsAvatar,settingsRules
   });
 }
 

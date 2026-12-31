@@ -1,0 +1,102 @@
+MITORYA v14 — LEIA-ME
+=====================
+
+COMO JOGAR
+- Abra o arquivo jogo-cartas-v14.html no navegador (PC ou celular).
+- Online: os DOIS jogadores precisam desta v14. Um cria a sala e manda
+  o código MITORYA-0000; o outro entra com o código.
+- Na primeira abertura roda o tutorial (dá para pular). Botão 🎓 Tutorial
+  na tela inicial, no perfil e no menu da partida refaz quando quiser.
+
+ARTES DAS CARTAS — PASTA cards/
+1. Crie uma pasta chamada  cards  AO LADO do arquivo do jogo:
+     Mitorya/
+       jogo-cartas-v14.html
+       cards/
+         soldada-da-guarda.jpg
+         escudeiro.png
+         ...
+2. O nome do arquivo é o id da carta (lista completa abaixo).
+3. Formato livre entre os comuns: .jpg .jpeg .png .webp .avif .gif
+   .svg .bmp — o jogo procura nessa ordem e lembra qual funcionou.
+   Se nenhum arquivo existir, a carta usa o ícone atual, sem quebrar.
+4. Só a ilustração entra na janelinha da carta. Nome, classe, ATK e DEF
+   continuam desenhados pelo jogo (vetor), então não coloque texto nem
+   números na imagem.
+5. Os links de artes placeholder estão em mitorya-links-artes.md.
+   São ilustrações de terceiros só para jogo privado entre amigos:
+   troque por arte própria/gerada antes de qualquer lançamento
+   público/comercial e confira os termos de cada origem.
+
+LISTA COMPLETA DE ids (51)
+Soldada da Guarda: cards/soldada-da-guarda.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Escudeiro: cards/escudeiro.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Espadachim: cards/espadachim.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Lanceira: cards/lanceira.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Arqueira da Floresta: cards/arqueira-da-floresta.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Caçador: cards/cacador.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Batedora: cards/batedora.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Aprendiz Arcana: cards/aprendiz-arcana.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Ilusionista: cards/ilusionista.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Iria, a Curandeira: cards/iria-a-curandeira.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Mercenária: cards/mercenaria.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Ladrão: cards/ladrao.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Filhote de Dragão: cards/filhote-de-dragao.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Lobo Gigante: cards/lobo-gigante.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Capitã da Guarda: cards/capita-da-guarda.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Cavaleiro Real: cards/cavaleiro-real.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Arqueira Élfica: cards/arqueira-elfica.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Feiticeira: cards/feiticeira.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Assassino das Sombras: cards/assassino-das-sombras.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Grifo Imperial: cards/grifo-imperial.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Hidra Jovem: cards/hidra-jovem.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Rainha Leonora de Aço: cards/rainha-leonora-de-aco.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Azrael, Arquimago Supremo: cards/azrael-arquimago-supremo.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Bahamut, Dragão Primordial: cards/bahamut-dragao-primordial.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Golpe Certeiro: cards/golpe-certeiro.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Muralha Viva: cards/muralha-viva.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Olho do Oráculo: cards/olho-do-oraculo.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Sopro de Vida: cards/sopro-de-vida.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Troca de Destino: cards/troca-de-destino.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Chamado do Dragão: cards/chamado-do-dragao.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Emboscada: cards/emboscada.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Espinhos: cards/espinhos.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Rede de Caça: cards/rede-de-caca.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Escudo Partido: cards/escudo-partido.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Último Suspiro: cards/ultimo-suspiro.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Caçadora de Titãs: cards/cacadora-de-titas.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Correntes do Abismo: cards/correntes-do-abismo.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Virada do Destino: cards/virada-do-destino.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Fosso de Espinhos: cards/fosso-de-espinhos.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Sentinela de Bronze: cards/sentinela-de-bronze.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Bruxa das Cinzas: cards/bruxa-das-cinzas.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Duelista Veloz: cards/duelista-veloz.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Golem de Obsidiana: cards/golem-de-obsidiana.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Fênix Renascida: cards/fenix-renascida.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Chuva de Flechas: cards/chuva-de-flechas.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Pacto de Sangue: cards/pacto-de-sangue.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Manto de Sombras: cards/manto-de-sombras.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Golpe no Dragão: cards/golpe-no-dragao.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Dragão Carmesim: cards/dragao-carmesim.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Dragão Esmeralda: cards/dragao-esmeralda.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+Dragão Celeste: cards/dragao-celeste.jpg  (ou .jpeg .png .webp .avif .gif .svg .bmp)
+
+NOVIDADES v14
+- Nome Mitorya em tudo (sala MITORYA-0000). Salvamento antigo é mantido.
+- Meu deck = montador de deck: deck ativo mínimo 30 cartas das que você
+  tem; o resto fica sobressalente. Minhas cartas = coleção inteira.
+- Arrastar carta da mão para o campo (clique continua funcionando) e
+  arrastar Unidade para atacar.
+- Botões só de ícone: olho aberto/fechado, setinhas (avançar fase),
+  bandeirinha (encerrar turno), espadas (ataque direto). Segure o botão
+  ou passe o mouse para ver o nome.
+- Bolinhas no canto da carta = tributo (1 ou 2 sacrifícios), com o texto
+  "Necessário N sacrifício(s)" na carta grande da esquerda.
+- Missões diárias rendendo créditos.
+- Loja de cosméticos: emotes usáveis na partida (equipe até 4, seu amigo
+  online vê), avatares, molduras, tabuleiros e efeitos de vitória.
+- Foto de perfil do seu computador: ● 100 créditos por troca, cortada em
+  quadrado e reduzida; aparece em tudo e seu amigo online vê a miniatura.
+  Avatares prontos continuam grátis.
+- Exportar/importar salvamento por código (Perfil), para trocar de
+  aparelho sem perder progresso.

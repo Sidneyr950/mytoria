@@ -1069,6 +1069,31 @@ img{-webkit-user-drag:none;user-select:none}
 @keyframes tuPop{0%{transform:scale(.6);opacity:0}18%{transform:scale(1.08);opacity:1}30%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.02);opacity:0}}
 #artCredits{font-size:11px;opacity:.75;text-align:center;padding:6px 10px;line-height:1.5}
 #artCredits a{color:var(--gold2,#f4d896)}
+
+/* v16.4 boas-vindas + spotlight do tutorial */
+#welcomeOv{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 50% 30%,rgba(64,52,160,.55),rgba(5,6,20,.94));padding:16px}
+#welcomeOv.on{display:flex}
+.welcome-box{width:min(94vw,520px);max-height:94dvh;overflow:auto;text-align:center;background:linear-gradient(165deg,rgba(30,28,74,.98),rgba(10,10,34,.98));border:2px solid var(--gold);border-radius:24px;padding:28px 24px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.welcome-box .wlogo{font-size:40px;letter-spacing:6px;color:var(--gold);font-weight:800}
+.welcome-box h2{margin:6px 0 4px;font-size:24px}
+.welcome-box p{color:var(--mut);line-height:1.5;margin:6px 0 16px}
+.welcome-box label{display:block;text-align:left;font-weight:700;margin:14px 0 6px}
+#welcomeName{width:100%;box-sizing:border-box;font-size:18px;padding:13px 14px;border-radius:12px;border:2px solid rgba(214,178,110,.5);background:rgba(0,0,0,.35);color:#fff}
+#welcomeAvatars{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px}
+#welcomeAvatars button{font-size:30px;width:58px;height:58px;border-radius:50%;border:3px solid transparent;background:rgba(255,255,255,.08);cursor:pointer}
+#welcomeAvatars button.sel{border-color:var(--gold);background:rgba(214,178,110,.22);transform:scale(1.08)}
+.welcome-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.welcome-btns button{font-size:17px;padding:14px;border-radius:14px;cursor:pointer}
+#tutSpot{position:fixed;z-index:300;pointer-events:none;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(2,3,12,.76),0 0 26px rgba(244,216,150,.85);display:none;transition:left .25s,top .25s,width .25s,height .25s}
+#tutSpot.on{display:block}
+#tutTip{position:fixed;z-index:310;width:min(88vw,330px);background:linear-gradient(165deg,rgba(38,32,96,.98),rgba(12,10,42,.98));border:2px solid var(--gold);border-radius:16px;padding:13px 15px;box-shadow:0 20px 60px rgba(0,0,0,.65);display:none}
+#tutTip.on{display:block}
+#tutTip h3{margin:0 0 5px;font-size:17px}
+#tutTip p{margin:0 0 10px;line-height:1.45;font-size:14.5px}
+#tutTip .tbtns{display:flex;gap:8px;justify-content:space-between;align-items:center}
+#tutTip.shake{animation:tutShake .35s}
+@keyframes tutShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#tutorialCoach{display:none!important}
 </style>
 
 </head>
@@ -1177,7 +1202,7 @@ img{-webkit-user-drag:none;user-select:none}
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
     <div class="upd"><b>v16 — Loja expandida, tributo guiado e arena nova</b> <span>· agora</span>
-      <p><strong>v16.3:</strong> quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois, 1 invocação por turno para todo mundo. Vida inicial 10, teto de cura 12, ATK +1 em todas as Unidades, cronômetro de 40 segundos por turno (estourou, passa a vez), artes em estilo consistente da mesma lore, tutorial jogável contra o robô e sons da pasta assets/sons. Os dois jogadores online precisam da v16.3.</p>
+      <p><strong>v16.4:</strong> primeira entrada com tela de boas-vindas (nome + avatar) e tutorial com spotlight que escurece a tela e ilumina só onde clicar, sem cobrir a mão. Quem já jogava não vê a tela de novo. Fase de Efeitos sem limite de Magias/Armadilhas por turno (limite é só invocação) e cronômetro padrão de 75 segundos (60/75/90/desligado no menu). </p><p><strong>v16.3:</strong> quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois, 1 invocação por turno para todo mundo. Vida inicial 10, teto de cura 12, ATK +1 em todas as Unidades, cronômetro de 40 segundos por turno (estourou, passa a vez), artes em estilo consistente da mesma lore, tutorial jogável contra o robô e sons da pasta assets/sons. Os dois jogadores online precisam da v16.4.</p>
       <p><strong>v16.1:</strong> corrigida a paridade de invocação — o humano agora usa as mesmas 2 invocações por turno do robô (a fase não avança sozinha após a primeira se ainda houver invocação legal; pelo menos uma Comum). Os dois jogadores online precisam da v16.1.</p>
       <p>Fundo de nebulosa e mesa de pedra (pasta assets/imagens ao lado do arquivo; sem ela, o jogo usa os gradientes). Em partida os menus somem: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida. Invocar agora pergunta o estilo no meio da tela e, se pedir tributo, a tela escurece e só as Unidades tributáveis piscam — clique fora para cancelar sem custo (online, o adversário só vê a invocação final). Arrastar carta no PC é com o botão direito do mouse; o esquerdo seleciona e invoca. Emotes foram para o canto inferior esquerdo do inspetor. Loja com 52 cartas novas (60 de expansão no total), pacote de ● 300 com chances por raridade, teto de 5 cópias por carta e venda de cópias por 40% do preço. Recompensas fixas por modo e histórico registrado uma única vez por partida. Na v16 os dois jogadores online precisavam da mesma versão.</p></div>
     <div class="upd"><b>v15 — Nova identidade e balanceamento</b> <span>· agora</span>
@@ -1409,7 +1434,7 @@ img{-webkit-user-drag:none;user-select:none}
 <header class="topbar">
  <div class="logo">MITORYA<small>JOGO DE CARTAS</small></div>
  <div class="topright">
-  <span id="turnTimer" title="Tempo do turno">⏱ 40</span>
+  <span id="turnTimer" title="Tempo do turno">⏱ 75</span>
   <span class="chip credits" id="matchCredits" title="Seus créditos">● 0</span><span class="chip collection" id="matchCollection" title="Sua coleção">◆ 0/60</span>
   <button id="settingsBtn" title="Menu da partida" aria-label="Menu da partida" onclick="toggleSettings()">☰</button>
  </div>
@@ -1461,7 +1486,7 @@ img{-webkit-user-drag:none;user-select:none}
   <button title="Tutorial" onclick="toggleSettings(false);startTutorial()">🎓 Tutorial</button>
   <button id="speedBtn" title="Velocidade das animações" onclick="toggleSpeed()">⏩ Animações: normal</button>
   <button id="soundBtn" title="Sons do jogo" onclick="toggleSound()">🔊 Som ligado</button>
-  <button id="timerBtn" title="Cronômetro do turno" onclick="toggleTimerMode()">⏱ Cronômetro: 40s</button>
+  <button id="timerBtn" title="Cronômetro do turno" onclick="toggleTimerMode()">⏱ Cronômetro: 75s</button>
   <button class="danger" onclick="surrenderMatch()">🏳 Render-se</button>
   <button class="primary" onclick="toggleSettings(false)">Fechar</button>
  </div></div></div></div>
@@ -1476,6 +1501,32 @@ img{-webkit-user-drag:none;user-select:none}
 <div id="toast"></div>
 <div id="emotePop"></div>
 <div id="tutorialCoach"></div>
+<div id="welcomeOv" role="dialog" aria-modal="true" aria-label="Boas-vindas ao Mitorya">
+ <div class="welcome-box">
+  <div id="welcomeStep1">
+   <div class="wlogo">MITORYA</div>
+   <h2>Bem-vindo! 🎴</h2>
+   <p>Antes de jogar, diz pra gente quem você é. Isso fica salvo neste aparelho — nas próximas entradas você vai direto pra tela inicial.</p>
+   <label for="welcomeName">Seu nome de jogador</label>
+   <input id="welcomeName" maxlength="24" placeholder="Ex.: Sidney" autocomplete="off">
+   <label>Escolha seu avatar</label>
+   <div id="welcomeAvatars"></div>
+   <div class="welcome-btns"><button class="gold" id="welcomeNext">Seguinte →</button></div>
+  </div>
+  <div id="welcomeStep2" style="display:none">
+   <div class="wlogo">MITORYA</div>
+   <h2 id="welcomeHello">Pronto!</h2>
+   <p>Quer aprender jogando? O tutorial é uma partida rapidinha guiada contra o robô, com vitória garantida. Ou pule e vá direto pra tela inicial — dá pra refazer o tutorial depois pelo botão 🎓.</p>
+   <div class="welcome-btns">
+    <button class="gold" id="welcomeTutorial">🎓 Fazer o tutorial</button>
+    <button id="welcomeSkip">Pular e ir pra tela inicial</button>
+   </div>
+  </div>
+ </div>
+</div>
+<div id="tutSpot" aria-hidden="true"></div>
+<div id="tutTip" role="status" aria-live="polite"></div>
+
 <div id="fxLayer"></div>
 <div id="showcase" role="dialog" aria-live="polite"><div class="show-label"></div><div class="show-skip">toque / clique para pular</div></div>
 <svg id="targetArrow"><defs><marker id="arrHead" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#ffdf7e"/></marker></defs><line id="targetLine" stroke="#ffdf7e" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8" marker-end="url(#arrHead)"/></svg>
@@ -1516,7 +1567,7 @@ img{-webkit-user-drag:none;user-select:none}
   <li>10 de vida cada (cura pode levar até o teto de 12). Campo de 4 Unidades + 3 Efeitos/armadilhas por jogador. Cada jogador tem seu deck (base de 32 cartas, deck ativo de 30 a 40 no montador, + expansões). A moeda sorteia de quem é o deck usado na partida — os dois compram dele — e quem começa. Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
   <li>Turno em 5 etapas: Compra, Invocação, Efeitos, Revelação, Ataque.</li>
   <li>Unidade pode entrar face pra cima ou oculta (blefe). Oculta não ataca nem é sacrificada; ao ser atacada, revela.</li>
-  <li>Quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois disso, uma invocação por turno para todo mundo: você, o robô e o adversário online. Cronômetro de 40 segundos por turno: estourou, passa a vez (pausa durante animações e tributo guiado). Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2 — quem acabou de entrar não pode ser sacrificado no mesmo turno, então tributo vem sempre de Unidade de turno anterior.</li>
+  <li>Quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois disso, uma invocação por turno para todo mundo: você, o robô e o adversário online. Na fase de Efeitos você pode usar quantas Magias e Armadilhas quiser — o limite é só de invocação de Unidade. Cronômetro de 75 segundos por turno: estourou, passa a vez (pausa durante animações, showcase e tributo guiado; dá pra mudar pra 60s, 90s ou desligar no menu da partida). Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2 — quem acabou de entrar não pode ser sacrificado no mesmo turno, então tributo vem sempre de Unidade de turno anterior.</li>
   <li>Combate: ATK &gt; DEF, defensora morre e o dono perde a diferença. ATK = DEF, as duas morrem e ninguém perde vida. ATK &lt; DEF, nada acontece.</li>
   <li>Ataque direto só se o adversário não tiver Unidade em campo.</li>
   <li>Dragão neutro com 3 de vida, no pedestal no centro da arena: ao comprar Golpe no Dragão, ele fica guardado (público, todo mundo vê) e só acerta no começo do próximo turno de quem comprou, causando 1 de dano. Com 1 de vida o Dragão fica EXPOSTO: é a janela de disputa — conteste dando o golpe final antes (Chamado do Dragão ou seu próprio Golpe). Quem der o golpe final compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o time, inclusive quem entrar depois) e o efeito do Dragão sorteado.</li>
@@ -2021,7 +2072,7 @@ function triggerTrap(owner,fx){
 }
 function playEffect(p,handIdx,target){
   const card=P(p).hand[handIdx];
-  if(!card||G.effectUsed||G.phase!==2)return false;
+  if(!card||G.phase!==2)return false;
   if(card.t==="armadilha"){
     const slot=P(p).traps.findIndex(t=>!t);
     if(slot<0)return false;
@@ -2217,11 +2268,11 @@ function botTakeTurn(){
     if(!(G.cfg&&G.cfg.extraCommon))break;
   }
   G.phase=2;
-  const eff=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="magia"||x.c.t==="armadilha");
-  for(const {c,i} of eff){
-    if(G.effectUsed)break;
-    const plan=botEffectPlan(p,c);
-    if(plan.doIt){playEffect(p,i,plan.target||undefined);break;}
+  for(let effN=0;effN<5&&!G.over;effN++){ /* v16.4: efeitos ilimitados, robô usa com critério */
+    const cand=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="magia"||x.c.t==="armadilha")
+      .map(x=>({...x,plan:botEffectPlan(p,x.c)})).find(x=>x.plan.doIt);
+    if(!cand)break;
+    if(!playEffect(p,cand.i,cand.plan.target||undefined))break;
   }
   G.phase=3;
   P(p).units.forEach((u,s)=>{if(u&&!u.faceUp&&!u.lockReveal&&G.rng()<0.6)revealUnit(p,s,true);});
@@ -2437,7 +2488,7 @@ function renderActions(){
       ?"Tributo: selecione "+tributeFlow.cost+" Unidade(s) destacada(s) ("+sacSel.length+"/"+tributeFlow.cost+"). Clique fora das destacadas para cancelar sem custo."
       :"Invocação ("+((G.summonCount||0))+"/"+summonLimitFor(G.current)+")"+(summonLimitFor(G.current)===2?" — seu primeiro turno jogando em segundo: pode invocar 2 Unidades!":" — uma por turno, o mesmo limite do robô")+": "+(((G.summonCount||0)<summonLimitFor(G.current))?"escolha bem a Unidade deste turno.":"limite do turno atingido, avance a fase.")+" Toque numa Unidade dourada da mão e escolha o estilo. Especial sacrifica 1, Lendária sacrifica 2 (tributo de turno anterior).");
   }else if(G.phase===2){
-    hint("Efeitos: use até 1 Magia ou Armadilha dourada. Se pedir alvo, toque no alvo.");
+    hint("Efeitos: use quantas Magias e Armadilhas douradas quiser — sem limite por turno. Se pedir alvo, toque no alvo. Avance a fase quando terminar.");
     if(sel&&sel.kind==="hand"){
       const c=P(p).hand[sel.idx];
       if(c&&(c.t==="magia"||c.t==="armadilha")&&!TARGET_FX.includes(c.fx))
@@ -2464,7 +2515,7 @@ const OWN_TARGET_FX=["golpe","muralha","troca","golpe3","muralha3"];
 const FOE_TARGET_FX=["oraculo","correntes","congela"];
 const TARGET_FX=[...OWN_TARGET_FX,...FOE_TARGET_FX];
 function effectPlayable(p,c){
-  if(!c||G.effectUsed||G.phase!==2)return false;
+  if(!c||G.phase!==2)return false;
   if(c.t==="armadilha")return P(p).traps.some(t=>!t);
   if(c.t!=="magia")return false;
   if(OWN_TARGET_FX.includes(c.fx))return P(p).units.some(Boolean);
@@ -2662,7 +2713,7 @@ async function afterObjective(){
      avança sozinha quando não resta invocação legal (limite atingido ou
      nenhuma carta invocável); quem não quiser invocar avança no botão. */
   if(G.phase===1){if(hasLegalAction(G.current)){render();}else await enterPhase(2);}
-  else if(G.phase===2)await enterPhase(3);
+  else if(G.phase===2){if(hasLegalAction(G.current)){render();}else await enterPhase(3);} /* v16.4: efeitos ilimitados */
   else if(G.phase===3){if(hasLegalAction(G.current)){render();}else await enterPhase(4);}
   else if(G.phase===4){if(hasLegalAction(G.current)){render();}else finishTurn();}
   else render();
@@ -3318,11 +3369,12 @@ async function botTurnAnimated(){
   if(tok!==gameToken||G.over){animLock=false;render();return;}
   // Efeitos
   G.phase=2;render();await showBanner(phaseBannerText(2),750);
-  const eff=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="magia"||x.c.t==="armadilha");
-  for(const {c,i} of eff){
-    if(G.effectUsed)break;
-    const plan=botEffectPlan(p,c),target=plan.target||null,doIt=plan.doIt;
-    if(doIt){
+  for(let effN=0;effN<5;effN++){ /* v16.4: efeitos ilimitados, robô usa com critério */
+    const cand=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="magia"||x.c.t==="armadilha")
+      .map(x=>({...x,plan:botEffectPlan(p,x.c)})).find(x=>x.plan.doIt);
+    if(!cand||G.over)break;
+    const {c,i}=cand,target=cand.plan.target||null;
+    {
       const before=snap(),zones=zonesSnapshot();
       if(playEffect(p,i,target)){
         render();
@@ -3332,7 +3384,6 @@ async function botTurnAnimated(){
           text:c.t==="armadilha"?"Uma armadilha do robô entrou virada pra baixo.":logsSince(before),dur:1500});
         await maybeDragonPop(before);
       }
-      break;
     }
   }
   if(tok!==gameToken||G.over){animLock=false;render();return;}
@@ -3514,10 +3565,11 @@ const SAVE_KEY="dragon-duel-v7";
 let S=null;
 function defaultState(){
   const owned={};STARTER.forEach(n=>owned[n]=1);
-  return {name:"Jogador",avatar:"🧙",avatarPhoto:"",credits:START_CREDITS,owned,wins:0,losses:0,draws:0,matches:0,lastDaily:"",eventClaimed:false,playerId:"",friends:[],history:[],recordedMatches:[],rewardMsgs:{},deckActive:null,missions:{date:"",progress:{},claimed:{}},cosmetics:{owned:[],equipped:{emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]}},tutorialDone:false};
+  return {name:"Jogador",avatar:"🧙",avatarPhoto:"",credits:START_CREDITS,owned,wins:0,losses:0,draws:0,matches:0,lastDaily:"",eventClaimed:false,playerId:"",friends:[],history:[],recordedMatches:[],rewardMsgs:{},deckActive:null,missions:{date:"",progress:{},claimed:{}},cosmetics:{owned:[],equipped:{emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]}},tutorialDone:false,onboarded:false};
 }
 function loadState(){
-  try{const raw=localStorage.getItem(SAVE_KEY);if(raw){S={...defaultState(),...JSON.parse(raw)};}}catch(e){}
+  try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const parsed=JSON.parse(raw);S={...defaultState(),...parsed};
+    if(!("onboarded" in parsed))S.onboarded=!!(parsed.tutorialDone||(parsed.name&&parsed.name!=="Jogador")||parsed.matches>0||(Array.isArray(parsed.history)&&parsed.history.length));}}catch(e){}
   if(!S)S=defaultState();
   if(!Array.isArray(S.friends))S.friends=[];
   if(!Array.isArray(S.history))S.history=[];
@@ -4515,6 +4567,7 @@ function ensureV14State(){
   if(!Array.isArray(S.cosmetics.equipped.emotes))S.cosmetics.equipped.emotes=["emote-boa","emote-quase","emote-riso","emote-fogo"];
   if(typeof S.avatarPhoto!=="string")S.avatarPhoto="";
   if(typeof S.tutorialDone!=="boolean")S.tutorialDone=false;
+  if(typeof S.onboarded!=="boolean")S.onboarded=!!(S.tutorialDone||(S.name&&S.name!=="Jogador")||S.matches>0);
 }
 
 /* ---- montador de deck: Meu deck ≠ Minhas cartas ---- */
@@ -5029,20 +5082,22 @@ document.addEventListener("pointerdown",()=>{_audioUnlocked=true;},{once:false})
   if(typeof _toggleSound==="function")window.toggleSound=function(){_toggleSound();if(!soundOn)stopMusic();};
 })();
 
-/* ================= v16.3: cronômetro de turno (40s) =================
+/* ================= cronômetro de turno (padrão 75s) =================
    Pequeno na barra de cima da partida; últimos 5s piscando em vermelho;
    animação "o tempo acabou"; estourou, passa a vez sem punição extra.
    Conta só decisão: pausa em animação/showcase/tributo guiado/popups.
    Tutorial sem relógio. Online: cada um conta o próprio turno e o host
    executa o timeout (tolerância natural da sincronização). */
-let timerMode=40;try{const _tm=parseInt(localStorage.getItem("mitorya-timer")||"40",10);if([0,40,60].includes(_tm))timerMode=_tm;}catch(e){}
-let _timerLeft=40,_timerKey="",_timerLastTick=0,_timerWarned={};
+let timerMode=75;try{const _tm=parseInt(localStorage.getItem("mitorya-timer")||"75",10);if([0,60,75,90].includes(_tm))timerMode=_tm;}catch(e){}
+let _timerLeft=75,_timerKey="",_timerLastTick=0,_timerWarned={};
 function toggleTimerMode(){
-  timerMode=timerMode===40?60:timerMode===60?0:40;
+  timerMode=timerMode===75?90:timerMode===90?60:timerMode===60?0:75;
   try{localStorage.setItem("mitorya-timer",String(timerMode));}catch(e){}
   const b=document.getElementById("timerBtn");if(b)b.textContent="⏱ Cronômetro: "+(timerMode?timerMode+"s":"desligado");
   _timerKey="";toast(timerMode?("Cronômetro de turno: "+timerMode+" segundos"):"Cronômetro desligado");
 }
+document.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("timerBtn");
+  if(b)b.textContent="⏱ Cronômetro: "+(timerMode?timerMode+"s":"desligado");});
 function _timerPaused(){
   if(typeof animLock!=="undefined"&&animLock)return true;
   if(typeof tributeFlow!=="undefined"&&tributeFlow)return true;
@@ -5156,8 +5211,10 @@ function _tutCheck(){
     if(_tutStep>=TUT_STEPS.length){
       clearInterval(_tutTimer);
       if(S&&!S.tutorialDone){S.tutorialDone=true;saveState();}
-      const coach=document.getElementById("tutorialCoach");
-      if(coach){coach.innerHTML="<h3>🎓 Tutorial concluído!</h3><p>Você invocou, blefou, revelou, atacou, sacrificou tributo e tomou a Bênção do Dragão. Agora é pra valer: vida 10, cronômetro de 40s por turno e o robô sem roteiro.</p><div class=\"tbtns\"><button class=\"gold\" onclick=\"skipTutorialMatch()\">Voltar ao início</button></div>";coach.classList.add("on");}
+      clearInterval(_spotTick);_spotHide();
+      const tip=document.getElementById("tutTip");
+      if(tip){tip.innerHTML="<h3>🎓 Tutorial concluído!</h3><p>Você invocou, blefou, revelou, atacou, sacrificou tributo e tomou a Bênção do Dragão. Agora é pra valer: vida 10, cronômetro de 75s por turno e o robô sem roteiro.</p><div class=\"tbtns\"><span></span><button class=\"gold\" onclick=\"skipTutorialMatch()\">Voltar ao início</button></div>";
+        tip.classList.add("on");tip.style.left=Math.max(8,(innerWidth-tip.offsetWidth)/2)+"px";tip.style.top="90px";}
       playSfx("vitoria");
       return;
     }
@@ -5188,6 +5245,183 @@ async function tutorialBotTurn(tok){
   await showActionPop({kind:"turn",title:"Sua vez",text:"Siga o cartão do tutorial embaixo.",dur:1100});
   render();scheduleAutoCheck();
 }
+
+
+/* ================= v16.4: boas-vindas + tutorial spotlight ================= */
+let _welcomeAvatar=null;
+function showWelcome(){
+  const ov=document.getElementById("welcomeOv");if(!ov)return;
+  _welcomeAvatar=(S&&S.avatar)||AVATARS[0];
+  const inp=document.getElementById("welcomeName");
+  if(inp)inp.value=(S&&S.name&&S.name!=="Jogador")?S.name:"";
+  const grid=document.getElementById("welcomeAvatars");
+  if(grid)grid.innerHTML=AVATARS.map(a=>'<button type="button" data-wav="'+a+'" class="'+(a===_welcomeAvatar?"sel":"")+'" aria-label="Avatar '+a+'">'+a+"</button>").join("");
+  if(grid)grid.querySelectorAll("[data-wav]").forEach(b=>b.onclick=()=>{_welcomeAvatar=b.dataset.wav;
+    grid.querySelectorAll("[data-wav]").forEach(x=>x.classList.toggle("sel",x===b));});
+  document.getElementById("welcomeStep1").style.display="";
+  document.getElementById("welcomeStep2").style.display="none";
+  ov.classList.add("on");
+  if(inp)setTimeout(()=>inp.focus(),60);
+}
+function welcomeContinue(){
+  const inp=document.getElementById("welcomeName");
+  const name=(inp&&inp.value.trim())||"Jogador";
+  if(S){S.name=name.slice(0,24);S.avatar=_welcomeAvatar||S.avatar;S.avatarPhoto="";S.onboarded=true;saveState();}
+  renderApp();
+  document.getElementById("welcomeHello").textContent="Pronto, "+name+"! "+(_welcomeAvatar||"");
+  document.getElementById("welcomeStep1").style.display="none";
+  document.getElementById("welcomeStep2").style.display="";
+}
+function welcomeFinish(doTutorial){
+  document.getElementById("welcomeOv").classList.remove("on");
+  if(S){S.onboarded=true;saveState();}
+  if(doTutorial)startTutorial();
+  else{if(S&&!S.tutorialDone){S.tutorialDone=true;saveState();}showView("home");}
+}
+function maybeFirstTutorial(){
+  ensureV14State();
+  if(S&&!S.onboarded)showWelcome();
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  const n=document.getElementById("welcomeNext");if(n)n.onclick=welcomeContinue;
+  const t=document.getElementById("welcomeTutorial");if(t)t.onclick=()=>welcomeFinish(true);
+  const s=document.getElementById("welcomeSkip");if(s)s.onclick=()=>welcomeFinish(false);
+  const inp=document.getElementById("welcomeName");
+  if(inp)inp.addEventListener("keydown",e=>{if(e.key==="Enter")welcomeContinue();});
+});
+
+/* ---- spotlight: escurece tudo, ilumina só o alvo, aviso ao lado ---- */
+let _spotEl=null,_spotPauseUntil=0,_spotTick=null;
+const _handElByName=n=>{const i=P(0).hand.findIndex(c=>c.n===n);return i>=0?document.querySelector('#hand [data-hand="'+i+'"]'):null;};
+const _unitEl=(p,n)=>{const i=P(p).units.findIndex(u=>u&&u.n===n);return i>=0?document.querySelector('[data-unit="'+p+"-"+i+'"]'):null;};
+const _bigBtn=()=>{const ov=document.getElementById("bigCardOv");
+  return ov&&ov.classList.contains("on")?ov.querySelector("button.primary,button.iconbtn,button.gold"):null;};
+const _actBtn=()=>document.querySelector("#actions button");
+function _tutTarget(){
+  if(!G||!G.tutorial||G.over||_tutStep<0||_tutStep>=TUT_STEPS.length)return null;
+  if(G.current!==0)return {wait:true,text:"Vez do robô — só observa o campo."};
+  const adv=document.getElementById("advBtn");
+  const pop=document.getElementById("summonPop");
+  const faceUp=document.getElementById("summonFaceUpBtn");
+  switch(_tutStep){
+    case 0:
+      if(pop&&pop.classList.contains("on"))return {el:faceUp,text:"Agora clica em <b>face pra cima</b> (olho aberto) pra Soldada entrar revelada."};
+      if(_bigBtn())return {el:_bigBtn(),text:"Toca no <b>olho aberto</b> pra invocar face pra cima."};
+      return {el:_handElByName("Soldada da Guarda"),text:"Clica na <b>Soldada da Guarda</b>, na tua mão."};
+    case 1:
+      if(G.phase<2)return {el:adv,text:"Avança pra fase de <b>Efeitos</b> neste botão."};
+      if(_bigBtn())return {el:_bigBtn(),text:"Confirma pra colocar a armadilha virada pra baixo."};
+      if(sel&&sel.kind==="hand"&&P(0).hand[sel.idx]&&P(0).hand[sel.idx].n==="Espinhos"&&_actBtn())
+        return {el:_actBtn(),text:"Clica aqui pra colocar <b>Espinhos</b> virada pra baixo — blefe!"};
+      return {el:_handElByName("Espinhos"),text:"Clica na carta <b>Espinhos</b> da mão: ela entra virada pra baixo e o robô não sabe o que é."};
+    case 2:
+      if(G.phase<3)return {el:adv,text:"Avança até a fase de <b>Revelação</b> neste botão."};
+      return {el:_unitEl(0,"Lanceira"),text:"Clica na tua <b>Lanceira oculta</b> pra revelar o blefe."};
+    case 3:
+      if(G.phase<4)return {el:adv,text:"Avança até a fase de <b>Ataque</b> neste botão."};
+      if(sel&&sel.kind==="attacker")return {el:_unitEl(1,"Ladrão"),text:"Agora clica na <b>carta oculta do robô</b> pra atacar ela."};
+      return {el:_unitEl(0,"Escudeiro"),text:"Clica no teu <b>Escudeiro</b>, que já estava em campo, pra ele atacar."};
+    case 4:
+      if(typeof tributeFlow!=="undefined"&&tributeFlow)
+        return {el:_unitEl(0,"Escudeiro"),text:"A tela escureceu: clica no <b>Escudeiro</b> pra sacrificá-lo como tributo."};
+      if(pop&&pop.classList.contains("on"))return {el:faceUp,text:"Escolhe <b>face pra cima</b>. Depois tu seleciona o tributo."};
+      if(_bigBtn())return {el:_bigBtn(),text:"Toca no <b>olho aberto</b> pra invocar face pra cima."};
+      if(G.phase!==1)return {el:adv,text:"Avança até a fase de <b>Invocação</b> neste botão."};
+      return {el:_handElByName("Cavaleiro Real"),text:"Clica no <b>Cavaleiro Real</b> da mão — ele pede <b>1 tributo</b> (a bolinha no canto)."};
+    case 5:
+      if(G.phase<2)return {el:adv,text:"Avança pra fase de <b>Efeitos</b> neste botão."};
+      if(_bigBtn())return {el:_bigBtn(),text:"Confirma pra dar o golpe final no Dragão!"};
+      if(sel&&sel.kind==="hand"&&P(0).hand[sel.idx]&&P(0).hand[sel.idx].n==="Chamado do Dragão"&&_actBtn())
+        return {el:_actBtn(),text:"Clica aqui: golpe final no Dragão <b>EXPOSTO</b> — compra 2 cartas e ganha a <b>Bênção</b> (+1 ATK pro time todo)!"};
+      return {el:_handElByName("Chamado do Dragão"),text:"O Dragão tá com 1 de vida, <b>EXPOSTO</b>! Clica em <b>Chamado do Dragão</b> na mão."};
+    case 6: {
+      if(G.phase<4)return {el:adv,text:"Avança até a fase de <b>Ataque</b> neste botão."};
+      if(sel&&sel.kind==="attacker"){
+        const t=P(1).units.findIndex(Boolean);
+        return {el:t>=0?document.querySelector('[data-unit="1-'+t+'"]'):null,
+          text:"Clica na Unidade do robô pra fechar o ataque. Com a Bênção, o dano encerra a partida! 🏆"};
+      }
+      const ai=P(0).units.findIndex(u=>eligibleAttacker(u));
+      return {el:ai>=0?document.querySelector('[data-unit="0-'+ai+'"]'):adv,
+        text:"Clica numa Unidade tua que já pode atacar (Soldada ou Lanceira)."};
+    }
+  }
+  return null;
+}
+function _spotHide(){
+  const s=document.getElementById("tutSpot"),t=document.getElementById("tutTip");
+  if(s)s.classList.remove("on");if(t)t.classList.remove("on");_spotEl=null;
+}
+function _spotPlace(){
+  const spot=document.getElementById("tutSpot"),tip=document.getElementById("tutTip");
+  if(!spot||!tip)return;
+  const busy=(typeof animLock!=="undefined"&&animLock)||["showcase","actionPop","endScreen"].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains("on");});
+  if(!G||!G.tutorial||busy||Date.now()<_spotPauseUntil){spot.classList.remove("on");tip.classList.remove("on");_spotEl=null;return;}
+  const tgt=_tutTarget();
+  const st=TUT_STEPS[_tutStep];
+  if(!tgt||!st){_spotHide();return;}
+  tip.innerHTML="<h3>🎓 "+st.t+"</h3><p>"+tgt.text+"</p>"+
+    '<div class="tbtns"><span class="note">sem cronômetro</span>'+
+    '<button onclick="skipTutorialMatch()">Pular tutorial</button></div>';
+  if(tgt.wait||!tgt.el){
+    spot.classList.remove("on");_spotEl=null;
+    tip.classList.add("on");
+    tip.style.left=Math.max(8,(innerWidth-tip.offsetWidth)/2)+"px";
+    tip.style.top="70px";
+    return;
+  }
+  const r=tgt.el.getBoundingClientRect();
+  if(r.width===0&&r.height===0){_spotHide();return;}
+  _spotEl=tgt.el;
+  const pad=8;
+  spot.style.left=(r.left-pad)+"px";spot.style.top=(r.top-pad)+"px";
+  spot.style.width=(r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px";
+  spot.classList.add("on");tip.classList.add("on");
+  /* aviso ao lado do alvo, nunca sobre a mão nem sobre o alvo */
+  const tw=tip.offsetWidth,th=tip.offsetHeight,hand=document.getElementById("handWrap");
+  const handTop=hand?hand.getBoundingClientRect().top:innerHeight;
+  let x,y;
+  if(r.right+14+tw<=innerWidth-8){x=r.right+14;y=r.top+r.height/2-th/2;}
+  else if(r.left-14-tw>=8){x=r.left-14-tw;y=r.top+r.height/2-th/2;}
+  else if(r.top-14-th>=8){x=r.left+r.width/2-tw/2;y=r.top-14-th;}
+  else{x=r.left+r.width/2-tw/2;y=Math.min(r.bottom+14,handTop-th-10);}
+  x=Math.max(8,Math.min(x,innerWidth-tw-8));
+  y=Math.max(8,Math.min(y,innerHeight-th-8));
+  /* se ainda assim cair sobre a mão, sobe o aviso pra cima dela */
+  if(y+th>handTop-6&&r.top>handTop-6)y=Math.max(8,handTop-th-10);
+  tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function _tutShow(){ /* substitui o cartão que cobria a mão */
+  _spotPauseUntil=0;_spotPlace();
+  clearInterval(_spotTick);_spotTick=setInterval(_spotPlace,320);
+}
+const _origTutCheck=_tutCheck;
+_tutCheck=function(){
+  const before=_tutStep;
+  _origTutCheck();
+  if(_tutStep!==before){ /* acertou: tela normal por um instante, depois escurece no próximo alvo */
+    _spotPauseUntil=Date.now()+750;_spotHide();
+    if(_tutStep>=0&&_tutStep<TUT_STEPS.length)setTimeout(_spotPlace,780);
+  }
+};
+const _origSkipTut=skipTutorialMatch;
+skipTutorialMatch=function(){clearInterval(_spotTick);_spotHide();_origSkipTut();};
+document.addEventListener("click",e=>{
+  if(!G||!G.tutorial||!_spotEl)return;
+  const tip=document.getElementById("tutTip");
+  if(tip&&tip.contains(e.target))return;
+  const r=_spotEl.getBoundingClientRect();
+  const inside=e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10;
+  if(!inside){
+    e.preventDefault();e.stopPropagation();
+    if(tip){tip.classList.remove("shake");void tip.offsetWidth;tip.classList.add("shake");}
+    return;
+  }
+  /* clique certo: clareia a tela um instante e re-escurece no próximo alvo */
+  _spotPauseUntil=Date.now()+650;_spotHide();
+  setTimeout(_spotPlace,680);
+},true);
+window.addEventListener("resize",()=>{if(G&&G.tutorial)_spotPlace();});
 
 </script>
 </body>

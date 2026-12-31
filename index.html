@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitorya — v16.6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mitorya — v17</title>
 <!-- Fontes do Mitorya: Cinzel (títulos/botões) + Inter (texto), via Google Fonts.
      Se o CDN não carregar, o jogo procura os arquivos locais em assets/fontes/
      (Cinzel-Regular.woff2, Cinzel-Bold.woff2, Cinzel-Black.woff2, Inter-Regular.woff2,
@@ -1125,18 +1125,462 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
 #authAvatars button,#googleAvatars button{font-size:30px;width:58px;height:58px;border-radius:50%;border:3px solid transparent;background:rgba(255,255,255,.08);cursor:pointer}
 #authAvatars button.sel,#googleAvatars button.sel{border-color:var(--gold);background:rgba(214,178,110,.22);transform:scale(1.08)}
 @media (max-width:560px){.welcome-box{padding:20px 16px}.welcome-box .wlogo{font-size:32px;letter-spacing:4px}}
+
+/* ============================================================
+   v17 PARTE 1 — responsivo autoritativo (bloco final: vence os
+   blocos anexados v11-v16.6 na cascata da partida).
+   Unidade fluida --u + faixas:
+     >=1280 original · 1024-1279 laterais estreitas ·
+     768-1023 sem laterais (inspetor/registro = folhas) ·
+     <768 retrato empilhado · paisagem baixa (altura<500).
+   Nada flutua sobre conteúdo: Dragão mora na coluna central
+   reservada da grade de Unidades (placa <= coluna), Avançar/
+   Render-se moram na faixa reservada #boardActions.
+   ============================================================ */
+:root{
+ --u:clamp(3.4px,min(.56vw,1dvh),10.8px);
+ --gapCol:clamp(214px,27dvh,252px);
+ --uw:clamp(48px,min(calc((82.5dvh - 340px)/4.256),118px,calc((62vw - 344px)/4)),118px);
+ --hw:clamp(82px,12.5dvh,118px);
+}
+html,body{height:100dvh}
+body{font-size:clamp(12.5px,calc(var(--u)*1.4),14.5px)}
+button{min-height:max(44px,calc(var(--u)*4.4));padding:calc(var(--u)*.8) calc(var(--u)*1.6);
+ font-size:clamp(12.5px,calc(var(--u)*1.4),15px)}
+.logo{font-size:clamp(15px,calc(var(--u)*1.9),20px)}
+.topbar{flex:0 0 auto;min-height:calc(var(--u)*5.6);gap:calc(var(--u)*1.2);
+ padding:max(6px,env(safe-area-inset-top)) max(calc(var(--u)*1.6),env(safe-area-inset-right)) 6px max(calc(var(--u)*1.6),env(safe-area-inset-left))}
+.chip{font-size:clamp(11.5px,calc(var(--u)*1.3),13.5px);padding:calc(var(--u)*.55) calc(var(--u)*1.2)}
+#turnTimer{font-size:clamp(12.5px,calc(var(--u)*1.5),16px)}
+#settingsBtn{min-width:44px;min-height:44px}
+
+/* ---- grade da partida ---- */
+main{flex:1;min-height:0;display:grid;gap:calc(var(--u)*.8);
+ padding:calc(var(--u)*.8) max(calc(var(--u)*.8),env(safe-area-inset-right)) max(calc(var(--u)*.8),env(safe-area-inset-bottom)) max(calc(var(--u)*.8),env(safe-area-inset-left));
+ grid-template-columns:clamp(188px,19vw,308px) minmax(0,1fr) clamp(188px,19vw,308px)}
+#dragonCol{display:flex;flex-direction:column;gap:calc(var(--u)*.8);min-height:0;min-width:0}
+#dragonCol #dragonBox{display:none}
+#centerCol{display:flex;flex-direction:column;gap:calc(var(--u)*.8);min-height:0;min-width:0;
+ width:min(100%,1040px);margin:0 auto}
+#logBox{display:flex;flex-direction:column;min-height:0;min-width:0;position:static;transform:none}
+#logClose{display:none}
+#mobileIcons{display:none!important}
+
+/* ---- painéis de vida ---- */
+#oppRow,#bottomRow{display:flex;gap:calc(var(--u)*.8);align-items:stretch;min-width:0;flex:0 0 auto}
+#oppPanel,#mePanel{display:flex;align-items:center;flex:0 1 340px;min-width:0;padding:4px calc(var(--u)*1.2)}
+.avatar{width:clamp(32px,calc(var(--u)*4),42px);height:clamp(32px,calc(var(--u)*4),42px);font-size:clamp(17px,calc(var(--u)*2.3),24px)}
+.life .name{font-size:clamp(13px,calc(var(--u)*1.6),17px)}
+.life .lbl{font-size:clamp(9.5px,calc(var(--u)*1.05),11.5px)}
+.life .lvl,.life .handcount{font-size:clamp(9.5px,calc(var(--u)*1.05),11.5px)}
+.life .hpnum{font-size:clamp(19px,calc(var(--u)*2.6),28px)}
+.life .hpnum .heart{font-size:clamp(14px,calc(var(--u)*2),21px)}
+.lifebar{width:clamp(56px,calc(var(--u)*10),108px)}
+#oppHandWrap{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*.8);
+ padding:4px calc(var(--u)*1.2)}
+.handlbl{font-size:clamp(9.5px,calc(var(--u)*1.05),11.5px)}
+#oppHand .cardwrap{width:clamp(23px,calc(var(--u)*3.1),32px);margin:0 calc(var(--u)*-.65)}
+
+/* ---- tabuleiro: grade com espaço reservado ---- */
+#board{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:space-evenly;gap:calc(var(--u)*.6);padding:calc(var(--u)*1) calc(var(--u)*1.4);border-radius:28px;overflow:hidden}
+.row{display:grid;gap:calc(var(--u)*.8);justify-content:center}
+.row.units{grid-template-columns:repeat(2,var(--uw)) var(--gapCol) repeat(2,var(--uw))}
+.row.traps{grid-template-columns:repeat(3,calc(var(--uw)*.52))}
+.trapwrap{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);width:100%}
+.zonelabel{width:calc(var(--u)*10.5);flex:0 0 calc(var(--u)*10.5);text-align:right;
+ font-size:clamp(9.5px,calc(var(--u)*1.05),11.5px);letter-spacing:.1em;line-height:1.3}
+.trapwrap::after{content:"";width:calc(var(--u)*10.5);flex:0 0 calc(var(--u)*10.5)}
+.slot{aspect-ratio:5/7;min-width:0}
+.slot.empty .shield{font-size:clamp(15px,calc(var(--u)*2.4),26px)}
+.slot.empty .slbl{font-size:clamp(8.5px,calc(var(--u)*1),11px);letter-spacing:.03em;white-space:nowrap}
+.row.traps .slot.empty .shield{font-size:clamp(12px,calc(var(--u)*1.7),18px)}
+.slot .sub{font-size:clamp(8.5px,calc(var(--u)*1),10.5px);bottom:3px;padding:1px 7px}
+.row .card .nome{font-size:clamp(9px,calc(var(--u)*1.1),11.5px)}
+.row .card .seal{font-size:clamp(9.5px,calc(var(--u)*1.15),12px);padding:1px 5px}
+.rune-ring{width:min(52dvh,440px)}
+/* Dragão: absoluto só dentro da coluna central reservada + faixa do meio;
+   placa nunca mais larga que a coluna, nunca sobre cartas/botões */
+#midRow{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.8);
+ flex-wrap:nowrap;width:100%;min-width:0;min-height:calc(var(--u)*4.6);position:relative;z-index:2}
+#dragonStrip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+ width:var(--gapCol);display:flex;justify-content:center;pointer-events:none}
+.dragonpedestal{pointer-events:auto;max-width:100%}
+.pedestal-circle{width:min(clamp(104px,20dvh,168px),calc(var(--gapCol) - 16px));margin:0 auto}
+.pedestal-plate{max-width:calc(var(--gapCol) - 8px);margin:-14px auto 0;padding:calc(var(--u)*.65) calc(var(--u)*1.2) calc(var(--u)*.75)}
+.pedestal-plate .pname{font-size:clamp(11.5px,calc(var(--u)*1.5),15.5px)}
+.pedestal-plate .psub{font-size:clamp(8px,calc(var(--u)*.92),10px)}
+.pedestal-plate .php{font-size:clamp(9px,calc(var(--u)*1.02),11px)}
+.pedestal-plate .pfx{font-size:clamp(9px,calc(var(--u)*1),10.5px)}
+.markers i{width:clamp(11px,calc(var(--u)*1.5),16px);height:clamp(11px,calc(var(--u)*1.5),16px)}
+#deckInfo{position:static;margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto;z-index:5}
+#deckInfo .chip{font-size:clamp(10.5px,calc(var(--u)*1.2),13px);padding:calc(var(--u)*.45) calc(var(--u)*.95)}
+#actions{z-index:25;max-width:96%}
+/* faixa de ações reservada na grade do tabuleiro (nunca flutua) */
+#boardActions{display:flex;align-items:center;gap:calc(var(--u)*.9);width:100%;flex:0 0 auto;
+ min-height:max(48px,calc(var(--u)*5.4));position:relative;z-index:6}
+#boardActions .ba-spacer{flex:1}
+#logSheetBtn,#descSheetBtn{display:none;min-height:44px;border-radius:999px;font-weight:800;
+ font-size:clamp(12px,calc(var(--u)*1.3),14px);padding:8px 14px}
+#surrenderBtn{position:static;min-height:max(44px,calc(var(--u)*4.6));padding:7px calc(var(--u)*1.6);
+ border-radius:999px;font-size:clamp(12px,calc(var(--u)*1.3),14px);font-weight:900;white-space:nowrap}
+#advBtn{position:static;transform:none;width:auto;min-width:calc(var(--u)*17);min-height:max(50px,calc(var(--u)*5.6));
+ padding:8px calc(var(--u)*2);border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#advBtn .adv-main{font-size:clamp(13px,calc(var(--u)*1.7),18px);line-height:1.1;white-space:nowrap}
+#advBtn small{display:block;font-size:clamp(9.5px,calc(var(--u)*1),11px);white-space:nowrap}
+#advBtn:active{transform:translateY(1px)}
+
+/* ---- barra de fases: uma linha, dica truncada, sem espremer ---- */
+#phaseBox{display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*.55) calc(var(--u)*1.4);
+ border-radius:999px;flex:0 0 auto;min-width:0;overflow:hidden}
+#phases{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.phase{width:auto;padding:calc(var(--u)*.5) calc(var(--u)*1.1);font-size:clamp(9.5px,calc(var(--u)*1.05),11.5px);
+ display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}
+.phase .ic{font-size:clamp(12px,calc(var(--u)*1.5),16px)}
+#hint{flex:1;min-width:0;font-size:clamp(11.5px,calc(var(--u)*1.32),14px);line-height:1.35;padding:4px 6px;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---- mão ---- */
+#handWrap{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;
+ padding:calc(var(--u)*.9) calc(var(--u)*.8) max(calc(var(--u)*1),env(safe-area-inset-bottom))}
+#hand{display:flex;justify-content:center;align-items:flex-end;width:100%}
+#hand .cardwrap{flex:0 1 var(--hw);min-width:0;aspect-ratio:5/7;margin:0 calc(var(--u)*-1)}
+#hand .card .nome{font-size:clamp(9.5px,calc(var(--u)*1.2),12.5px)}
+#hand .card .efeito{font-size:clamp(8.5px,calc(var(--u)*1.02),10.5px)}
+
+/* ---- inspetor e registro (laterais) ---- */
+#descBox{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative;
+ padding:calc(var(--u)*1.2) calc(var(--u)*1.4)}
+#descClose{display:none}
+#descContent{flex:1;min-height:0;overflow:auto}
+#descBox h3,.loghead h3{font-size:clamp(10.5px,calc(var(--u)*1.15),12.5px)}
+#descBox .thumb{width:min(100%,230px,26dvh);margin:0 auto}
+#descBox .dname2{font-size:clamp(14px,calc(var(--u)*1.6),17.5px)}
+#descBox .dtxt{font-size:clamp(12px,calc(var(--u)*1.32),14px)}
+#descBox .dmeta{font-size:clamp(10.5px,calc(var(--u)*1.15),12.5px)}
+#emoteBar{flex:0 0 auto;display:flex;gap:6px;justify-content:flex-start;align-items:center;
+ padding-top:8px;margin-top:8px;border-top:1px solid rgba(214,178,110,.25);flex-direction:row;order:0}
+#emoteBar button{width:max(40px,calc(var(--u)*4.2));height:max(40px,calc(var(--u)*4.2));min-height:40px;
+ border-radius:50%;font-size:clamp(17px,calc(var(--u)*2),21px);padding:0}
+#log{font-size:clamp(11px,calc(var(--u)*1.22),13px)}
+#lastAction{font-size:clamp(11px,calc(var(--u)*1.22),13px)}
+
+/* ---- telas do app (home/modos/regras) ---- */
+.appbar{gap:calc(var(--u)*1.2);padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.appnav button{font-size:clamp(12.5px,calc(var(--u)*1.35),14.5px);padding:8px calc(var(--u)*1.3);min-height:44px;white-space:nowrap}
+.appcontent{padding:calc(var(--u)*1.6) max(calc(var(--u)*1.6),env(safe-area-inset-right)) max(calc(var(--u)*1.6),env(safe-area-inset-bottom)) max(calc(var(--u)*1.6),env(safe-area-inset-left))}
+.hero h1{font-size:clamp(30px,calc(var(--u)*4.4),48px)}
+.hero p{font-size:clamp(13px,calc(var(--u)*1.45),15.5px)}
+.playbig{font-size:clamp(16px,calc(var(--u)*2.1),24px);padding:calc(var(--u)*1.3) calc(var(--u)*4.2);min-height:56px;margin:0 8px 8px 0}
+.modecard{min-height:0}
+.modecard h3{font-size:clamp(19px,calc(var(--u)*2.2),24px)}
+.modecard p{font-size:clamp(13px,calc(var(--u)*1.4),15px)}
+.modebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.modebtns button{flex:1 1 auto;min-height:48px;font-weight:800;border-radius:12px}
+.rulesdoc h3{margin:20px 0 8px;font-size:clamp(16px,calc(var(--u)*1.8),20px);color:var(--gold2)}
+.rulesdoc h3:first-child{margin-top:0}
+.rulesdoc ul,.rulesdoc ol{margin:0 0 10px;padding-left:22px}
+.rulesdoc li,.rulesdoc p{font-size:clamp(13.5px,calc(var(--u)*1.45),15.5px);line-height:1.6;color:#e6e8ff;margin-bottom:6px}
+#rulesOv .box{width:min(94vw,760px);max-height:90dvh;overflow:auto;text-align:left}
+
+/* ===== 1024-1279: laterais estreitas, inspetor sem carta gigante ===== */
+@media (min-width:1024px) and (max-width:1279px){
+ :root{--gapCol:clamp(178px,25dvh,208px);
+  --uw:clamp(46px,min(calc((82.5dvh - 340px)/4.256),104px,calc((62vw - 286px)/4)),104px);
+  --hw:clamp(76px,12dvh,104px)}
+ #centerCol{width:100%}
+ .zonelabel,.trapwrap::after{display:none}
+ #descBox .thumb{width:min(100%,150px,22dvh)}
+ #descBox .dtxt{font-size:12.5px}
+ #deckInfo .chip.turn{display:none}
+ .owner-full{display:none}.owner-short{display:inline}
+ .pedestal-plate .pfx{display:none}
+ .span4{grid-column:span 6}
+}
+/* telas baixas de PC: placa do Dragão enxuta (detalhe no toque/inspetor) */
+@media (min-width:768px) and (max-height:860px){.pedestal-plate .pfx{display:none}}
+
+/* ===== 768-1023: sem laterais; inspetor e registro = folhas ===== */
+@media (min-width:768px) and (max-width:1023px){
+ :root{--gapCol:clamp(164px,26dvh,196px);
+  --uw:clamp(46px,min(calc((100dvh - 396px)/4.032),104px,calc((100vw - 252px)/4)),104px);
+  --hw:clamp(70px,11.5dvh,96px)}
+ main{grid-template-columns:minmax(0,1fr)}
+ #dragonCol{display:contents}
+ #centerCol{width:100%;max-width:980px}
+ .zonelabel,.trapwrap::after{display:none}
+ .row.traps{grid-template-columns:repeat(3,calc(var(--uw)*.44))}
+ .slot.empty .slbl{display:none}
+ #deckInfo .chip.turn{display:none}
+ .owner-full{display:none}.owner-short{display:inline}
+ .pedestal-plate .pfx,.pedestal-plate .psub{display:none}
+ .pedestal-circle{width:min(clamp(88px,18dvh,140px),calc(var(--gapCol) - 16px))}
+ #logSheetBtn,#descSheetBtn{display:inline-flex;align-items:center}
+ #descBox,#logBox{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+  bottom:max(10px,env(safe-area-inset-bottom));z-index:85;max-height:min(52dvh,460px);
+  transform:translateY(calc(100% + 24px));transition:transform .28s ease;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+ #descBox.open,#logBox.open{transform:none}
+ #descBox{flex-direction:row;gap:14px;align-items:stretch}
+ #descContent{overflow:auto}
+ #descBox .dhead{flex-direction:row;align-items:flex-start;text-align:left;gap:14px}
+ #descBox .thumb{width:118px;flex:0 0 auto}
+ .dinfo{align-items:flex-start}
+ #descClose,#logClose{display:inline-flex;align-items:center;position:absolute;top:8px;right:8px;z-index:2;min-height:44px}
+ #emoteBar{flex-direction:column;justify-content:flex-end;border-top:0;padding:0;margin:0}
+ #logBox{display:flex}
+ .phase{padding:5px 8px}
+ .span4,.span6{grid-column:span 6}
+ .modegrid{grid-template-columns:1fr;max-width:640px}
+ .appnav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+ .appnav::-webkit-scrollbar{display:none}
+}
+
+/* ===== <768 retrato: empilhado, ações na zona do polegar ===== */
+@media (max-width:767px){
+ :root{--hw:clamp(64px,19vw,88px)}
+ .topbar{min-height:48px;gap:8px;padding:max(4px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left))}
+ .logo{font-size:15px}.logo small{display:none}
+ .chip.collection{display:none}
+ main{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  grid-template-areas:"opp" "board" "phase" "me" "hand";
+  padding:6px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ #dragonCol,#centerCol,#bottomRow{display:contents}
+ #oppRow{grid-area:opp}
+ #board{grid-area:board;container-type:size;padding:6px;border-radius:20px;
+  display:grid;grid-template-columns:1.55fr 3.4fr;
+  grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto;
+  grid-template-areas:"ot ou" "mid mid" "mt mu" "act act";gap:5px 7px;align-items:stretch}
+ #phaseBox{grid-area:phase;padding:5px 10px;border-radius:16px}
+ #mePanel{grid-area:me}
+ #handWrap{grid-area:hand;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+ .trapwrap{display:contents}
+ .zonelabel,.trapwrap::after{display:none}
+ #oppTraps{grid-area:ot}#oppUnits{grid-area:ou}#myTraps{grid-area:mt}#myUnits{grid-area:mu}
+ #midRow{grid-area:mid;min-height:0;justify-content:center;gap:8px}
+ #boardActions{grid-area:act;min-height:52px}
+ #dragonStrip{position:static;transform:none;width:auto}
+ .pedestal-circle{width:clamp(52px,15vw,68px)}
+ .pedestal-plate{max-width:min(62vw,220px);margin-top:-8px;padding:4px 10px 5px}
+ .pedestal-plate .pname{font-size:11.5px}
+ .pedestal-plate .pfx{display:none}
+ .pedestal-plate .markers i{width:10px;height:10px}
+ #deckInfo{margin-left:0}
+ #deckInfo .chip{padding:4px 7px;font-size:11px}
+ #deckInfo .chip.turn{display:none}
+ .owner-full{display:none}.owner-short{display:inline}
+ .row{gap:6px;height:100%;align-items:center}
+ .row.units{grid-template-columns:repeat(4,1fr)}
+ .row.traps{grid-template-columns:repeat(3,1fr)}
+ .dragon-gap{display:none}
+ .slot{width:min(100%,calc((50cqh - 52px)*5/7));justify-self:center}
+ .slot.empty .slbl{display:none}
+ .slot.empty .shield{font-size:18px}
+ .rune-ring{width:min(64vw,300px);opacity:.55}
+ #oppPanel,#mePanel{flex:1 1 auto;padding:5px 10px;border-radius:14px}
+ .life .lbl,.life .handcount{display:none}
+ .life .name{font-size:14px}
+ .life .hpnum{font-size:20px}
+ .lifebar{width:52px}
+ #oppHandWrap{flex:0 0 auto;padding:4px 8px;border-radius:14px}
+ .handlbl{display:none}
+ #oppHand .cardwrap{width:26px;margin:0 -6px}
+ #phases{display:flex}
+ .phase{font-size:0;padding:4px 5px;gap:0}
+ .phase .arr{display:none}
+ .phase .ic{font-size:14px}
+ #hint{font-size:12px;text-align:left;-webkit-line-clamp:2}
+ #logSheetBtn,#descSheetBtn{display:inline-flex;align-items:center;padding:8px 10px;font-size:12.5px}
+ #surrenderBtn{padding:7px 10px;font-size:12px}
+ #advBtn{min-width:118px;min-height:52px;padding:6px 12px}
+ #advBtn .adv-main{font-size:13.5px}
+ #advBtn small{font-size:9.5px}
+ #hand .cardwrap{margin:0 -7px}
+ #hand .card .nome{font-size:9.5px}
+ #hand .card .efeito{display:-webkit-box;font-size:8.5px;-webkit-line-clamp:2}
+ #descBox,#logBox{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));
+  bottom:max(8px,env(safe-area-inset-bottom));z-index:85;max-height:min(58dvh,480px);
+  transform:translateY(calc(100% + 24px));transition:transform .28s ease;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+ #descBox.open,#logBox.open{transform:none}
+ #descBox{flex-direction:row;gap:10px;align-items:stretch;padding:10px}
+ #descContent{overflow:auto}
+ #descBox h3{display:none}
+ #descBox .dhead{flex-direction:row;align-items:flex-start;text-align:left;gap:10px}
+ #descBox .thumb{width:64px;flex:0 0 auto}
+ .dinfo{align-items:flex-start}
+ #descBox .dname2{font-size:15px}
+ #descBox .dtxt{font-size:12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ #descClose,#logClose{display:inline-flex;align-items:center;position:absolute;top:8px;right:8px;z-index:2;min-height:44px}
+ #emoteBar{flex-direction:column;justify-content:flex-end;border-top:0;padding:0;margin:0;gap:4px}
+ #emoteBar button{width:38px;height:38px;min-height:38px;font-size:17px}
+ #logBox{display:flex}
+ .appbar{gap:8px}
+ .appnav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+ .appnav::-webkit-scrollbar{display:none}
+ .appnav button{flex:1 1 auto;padding:8px 6px;font-size:12.5px}
+ .creditchip{font-size:14px;padding:6px 12px}.creditchip small{display:none}
+ .profilechip b{max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .span4,.span6,.span8{grid-column:span 12}
+ .modegrid{grid-template-columns:1fr}
+ .hero{padding:20px 16px}
+ .hero p{max-width:88%}
+ .hero .dragonArt{width:150px;opacity:.4}
+ .cardgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+ .viewhead h2{font-size:25px}
+}
+@media (max-width:767px) and (max-height:700px){
+ :root{--hw:clamp(60px,18vw,72px)}
+ #hint{font-size:11.5px}
+ .pedestal-circle{width:52px}
+ .pedestal-plate .psub{display:none}
+}
+
+/* ===== paisagem baixa (celular deitado / janela baixa): tabuleiro à esquerda ===== */
+@media (max-height:500px) and (min-width:568px){
+ :root{--gapCol:clamp(140px,34dvh,176px);
+  --uw:clamp(40px,min(calc((100dvh - 214px)/4.032),84px,calc((58vw - 216px)/4)),84px);
+  --hw:clamp(56px,15dvh,72px)}
+ .topbar{min-height:44px}
+ .logo small{display:none}
+ main{display:grid;gap:6px;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"opp opp" "board phase" "board hand" "board me";
+  padding:6px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ #dragonCol,#centerCol,#bottomRow{display:contents}
+ #oppRow{grid-area:opp}
+ #board{grid-area:board;display:flex;flex-direction:column;padding:6px 10px;border-radius:20px}
+ #phaseBox{grid-area:phase;border-radius:16px;flex-wrap:wrap}
+ #handWrap{grid-area:hand;align-items:center;padding:6px}
+ #hand{flex-wrap:wrap;align-content:center;row-gap:4px}
+ #hand .cardwrap{margin:0 -6px}
+ #mePanel{grid-area:me}
+ .zonelabel,.trapwrap::after{display:none}
+ .row.traps{grid-template-columns:repeat(3,calc(var(--uw)*.44))}
+ .slot.empty .slbl{display:none}
+ #deckInfo .chip.turn{display:none}
+ .pedestal-plate .pfx,.pedestal-plate .psub{display:none}
+ .pedestal-circle{width:min(clamp(64px,19dvh,92px),calc(var(--gapCol) - 16px))}
+ #midRow{min-height:calc(var(--u)*3.6)}
+ #boardActions{min-height:48px}
+ #logSheetBtn,#descSheetBtn{display:inline-flex;align-items:center}
+ #advBtn{min-width:132px;min-height:48px}
+ #descBox,#logBox{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));
+  bottom:max(8px,env(safe-area-inset-bottom));z-index:85;max-height:min(72dvh,420px);
+  transform:translateY(calc(100% + 24px));transition:transform .28s ease;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+ #descBox.open,#logBox.open{transform:none}
+ #descBox{flex-direction:row;gap:12px;padding:10px}
+ #descContent{overflow:auto}
+ #descBox .dhead{flex-direction:row;align-items:flex-start;text-align:left;gap:12px}
+ #descBox .thumb{width:84px;flex:0 0 auto}
+ .dinfo{align-items:flex-start}
+ #descClose,#logClose{display:inline-flex;align-items:center;position:absolute;top:8px;right:8px;z-index:2;min-height:44px}
+ #emoteBar{flex-direction:column;justify-content:flex-end;border-top:0;padding:0;margin:0}
+ #logBox{display:flex}
+ .life .lbl{display:none}
+ .phase{font-size:0;padding:4px 5px;gap:0}
+ .phase .arr{display:none}
+ .phase .ic{font-size:14px}
+ #hint{-webkit-line-clamp:3;font-size:12px}
+}
+@media (max-width:1023px){#descContent{padding-right:88px}#logBox{padding-top:52px}}
+@media (prefers-reduced-motion:reduce){#descBox,#logBox{transition:none}}
+
+
+/* ============================================================
+   v17 PARTE 2 — Meus decks, espectador, amigos por código,
+   Discord, loja em abas, pacotes, novidades e versos.
+   Anexado DEPOIS do bloco responsivo da Parte 1, respeitando
+   as mesmas faixas: >=1280 · 1024-1279 · 768-1023 · <768 ·
+   paisagem baixa (altura<500). Unidade fluida --u da Parte 1.
+   ============================================================ */
+.shoptabs{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);margin:calc(var(--u)*1.2) 0}
+.shoptabs button{border-radius:999px;font-weight:800}
+.shoptabs button.on{background:linear-gradient(180deg,#ffd98a,#d6b26e);color:#241a05;border-color:#d6b26e}
+.shoptabpanel{display:none}.shoptabpanel.on{display:block}
+.packgrid,.novgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:calc(var(--u)*1.4)}
+.packcard,.novcard{cursor:pointer;text-align:left}
+.packcard .packart,.novcard .novart{font-size:calc(var(--u)*4.2);line-height:1.1;position:relative;min-height:calc(var(--u)*5)}
+.packcard img,.novcard img,.coscards img.cosimg{max-width:100%;border-radius:12px;display:block}
+.coscards{cursor:pointer;position:relative}
+.coscards img.cosimg{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:8px}
+.novbadge{position:absolute;top:6px;right:6px;background:#ff7a00;color:#fff;font-size:11px;font-weight:900;
+ padding:3px 9px;border-radius:999px;letter-spacing:.04em}
+.shoppreview{text-align:center}
+.shoppreview .bigdemo{display:flex;justify-content:center;margin:calc(var(--u)*1.2) 0}
+.shoppreview .bigdemo .mc{width:min(240px,70vw)}
+.shoppreview .demoava{font-size:min(150px,38vw);line-height:1.15}
+.shoppreview .demoboard{width:min(560px,92vw);aspect-ratio:16/10;border-radius:18px;border:2px solid var(--border);
+ display:flex;align-items:center;justify-content:center;font-size:min(110px,26vw);overflow:hidden;position:relative}
+.shoppreview .demoboard img,.shoppreview .demoverso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shoppreview .demoverso{width:min(220px,62vw);aspect-ratio:5/7;border-radius:16px;overflow:hidden;position:relative;
+ display:flex;align-items:center;justify-content:center;font-size:min(90px,24vw)}
+.shoppreview .demoemote{font-size:min(140px,36vw);line-height:1.2;animation:specEmoteBounce 1s ease-in-out infinite}
+@keyframes specEmoteBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.shoppreview .demoemote{animation:none}}
+.decklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:calc(var(--u)*1.2);margin:calc(var(--u)*1.2) 0}
+.deckcard{border:1px solid var(--border);border-radius:16px;padding:calc(var(--u)*1.4);background:rgba(255,255,255,.04)}
+.deckcard.ativo{border-color:#d6b26e;box-shadow:0 0 0 1px #d6b26e inset}
+.deckcard .deckbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ativobadge{background:#d6b26e;color:#241a05;font-weight:900;font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
+#specBanner{display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+ background:rgba(20,16,48,.92);border:1px solid #d6b26e;border-radius:999px;
+ padding:6px 14px;font-weight:800;z-index:5}
+body.spectating #specBanner{display:flex}
+body.spectating #advBtn,body.spectating #surrenderBtn,body.spectating #emoteBar{display:none!important}
+body.spectating #actions{display:none!important}
+.card.back.verso-dragao-dourado .inner{background:radial-gradient(circle at 50% 38%,#7a4d00,#2a1a05 72%);color:#ffd98a}
+.card.back.verso-abismo .inner{background:radial-gradient(circle at 50% 38%,#123a5e,#050d1f 75%);color:#7dd3fc}
+.card.back.verso-floresta .inner{background:radial-gradient(circle at 50% 38%,#14532d,#04150b 75%);color:#86efac}
+.card.back .versoimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#board.board-nebulosa{background:radial-gradient(circle at 30% 20%,rgba(124,58,237,.55),transparent 55%),
+ radial-gradient(circle at 75% 80%,rgba(14,116,233,.5),transparent 55%),linear-gradient(160deg,#12082e,#050510)}
+.owncode{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.owncode code{font-size:calc(var(--u)*1.7);font-weight:900;color:var(--gold);letter-spacing:.03em}
+.discordbtn{border-color:#5865f2}
+@media (min-width:1280px){.packgrid,.novgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1024px) and (max-width:1279px){.packgrid,.novgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:768px) and (max-width:1023px){
+ .packgrid,.novgrid{grid-template-columns:repeat(2,1fr)}
+ .shoptabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .shoptabs button{flex:0 0 auto}
+}
+@media (max-width:767px){
+ .packgrid,.novgrid,.decklist{grid-template-columns:1fr}
+ .shoptabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .shoptabs button{flex:0 0 auto}
+ .friendrow,.histrow{flex-wrap:wrap}
+ #specBanner{border-radius:16px;font-size:12.5px}
+}
+@media (max-height:500px) and (min-width:568px){
+ #specBanner{padding:2px 10px;font-size:12px}
+ .shoppreview .demoava,.shoppreview .demoemote{font-size:84px}
+}
+.card.back .inner{overflow:hidden}
+
+
+/* ===== v17.1: registro mobile escondido + botão lateral ===== */
+@media (max-width:1023px), (max-height:500px) and (min-width:568px){
+ #logBox{transition:transform .28s ease,opacity .2s ease,visibility 0s linear .28s}
+ #logBox:not(.open){visibility:hidden;opacity:0;pointer-events:none;transform:translateY(calc(100% + 48px))}
+ #logBox.open{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:transform .28s ease,opacity .2s ease,visibility 0s}
+ #logSheetBtn{position:fixed;right:max(0px,env(safe-area-inset-right));top:40%;z-index:84;
+  writing-mode:vertical-rl;padding:12px 7px;min-height:44px;font-size:12px;font-weight:800;
+  border-radius:12px 0 0 12px;box-shadow:-4px 4px 16px rgba(0,0,0,.45)}
+}
+@media (prefers-reduced-motion:reduce){#logBox{transition:none}}
 </style>
 
 </head>
 <body>
 <div id="screenApp" class="screen on">
 <header class="appbar">
- <div class="logo">MITORYA<small>JOGO DE CARTAS</small></div>
+ <div class="logo">MITORYA<small>JOGO DE CARTAS · v17</small></div>
  <nav class="appnav">
   <button data-nav="home" class="on" onclick="showView('home')">Início</button>
   <button data-nav="modes" onclick="showView('modes')">Jogar</button>
+  <button data-nav="rules" onclick="showView('rules')">Regras</button>
   <button data-nav="collection" onclick="showView('collection')">Minhas cartas</button>
-  <button data-nav="deck" onclick="showView('deck')">Meu deck</button>
+  <button data-nav="deck" onclick="showView('deck')">Meus decks</button>
   <button data-nav="shop" onclick="showView('shop')">Loja</button>
   <button data-nav="online" onclick="showView('online')">Online</button>
   <button data-nav="history" onclick="showView('history')">Histórico</button>
@@ -1159,6 +1603,8 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
    <p>Seu deck base já vem pronto para jogar. Compre cartas de expansão na loja, você monta seu deck ativo com elas, e a moeda sorteia de quem é o deck usado na partida.</p>
    <button class="primary playbig" onclick="showView('modes')">⚔ JOGAR</button>
    <button class="gold playbig" onclick="startTutorial()">🎓 Tutorial</button>
+   <button class="playbig" onclick="showView('rules')">📜 Regras</button>
+   <button class="playbig discordbtn" id="discordBtn" onclick="openDiscord()">💬 Comunidade no Discord</button>
   </div>
   <div class="homegrid">
    <section class="panel span4">
@@ -1179,7 +1625,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
    <section class="panel span4">
     <h3 class="ptitle">Créditos <button onclick="showView('shop')">Ir à loja</button></h3>
     <div class="creditbig">● <span class="js-credits">0</span> <small>créditos</small></div>
-    <p class="note">Use na loja para comprar cartas de expansão, pacotes e cosméticos. Faça as missões do dia para ganhar mais. Recompensas fixas: robô <b>+120</b> vitória / <b>+60</b> empate / <b>+30</b> derrota; online <b>+150</b> / <b>+75</b> / <b>+40</b>; 2 jogadores no mesmo aparelho <b>+60</b>. Render-se não rende créditos.</p>
+    <p class="note">Use na loja para comprar cartas de expansão, pacotes e cosméticos. Faça as missões do dia para ganhar mais. Recompensas fixas: <b>Treino</b> (contra o robô) não rende créditos de partida — só recompensas de evento/bônus resgatáveis; <b>Casual</b> e <b>Ranqueado</b> online <b>+150</b> vitória / <b>+75</b> empate / <b>+40</b> derrota; 2 jogadores no mesmo aparelho (Casual local) <b>+60</b>. Render-se não rende créditos. Pontos de ranking só valem no Ranqueado.</p>
     <button class="gold" id="dailyBtn" onclick="claimDaily()">🎁 Resgatar bônus do dia (+150)</button>
    </section>
    <section class="panel span4">
@@ -1203,7 +1649,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
     </div></div>
     <div class="event"><div class="eic">🌐</div><div>
       <b>Duelos Online <span class="tag ativo">Ativo</span></b>
-      <p>Crie uma sala, mande o código para um amigo e joguem cada um no seu aparelho. Depois da primeira partida, ele fica salvo nos seus amigos.</p>
+      <p>Crie uma sala, mande o código para um amigo e joguem cada um no seu aparelho. Amigo não entra sozinho: adicione pelo código, pela busca ou pelo histórico.</p>
       <span class="tag recomp">Código de sala · amigos · convites</span>
       <button class="gold" style="margin-left:8px;padding:5px 13px" onclick="showView('online')">Jogar online</button>
     </div></div>
@@ -1212,7 +1658,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
     <h3 class="ptitle">🛒 Loja de expansões <button onclick="showView('shop')">Abrir loja</button></h3>
     <div class="event"><div class="eic">🎴</div><div style="flex:1">
       <b>Pacote de Expansão</b>
-      <p>3 cartas de expansão aleatórias por ● 300 (pode repetir; carta com 5 cópias sai do sorteio). Carta comprada entra na sua coleção; você monta o deck ativo em Meu deck.</p>
+      <p>3 cartas de expansão aleatórias por ● 300 (pode repetir; carta com 5 cópias sai do sorteio). Carta comprada entra na sua coleção; você monta o deck ativo em Meus decks.</p>
       <button class="primary" style="padding:7px 16px" onclick="showView('shop')">Comprar pacote</button>
     </div></div>
     <div class="event"><div class="eic">⭐</div><div>
@@ -1223,76 +1669,136 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
    <section class="panel span6">
     <h3 class="ptitle">🎯 Missões do dia</h3>
     <div id="missionsList"></div>
-    <p class="note">Missões novas todo dia. Créditos servem para cartas de expansão e cosméticos (emotes, avatares, molduras, tabuleiros) na loja.</p>
+    <p class="note">Missões novas todo dia e contam em partidas Casual e Ranqueado (o Treino contra o robô não rende créditos nem progresso de missão). Créditos servem para cartas de expansão e cosméticos (emotes, avatares, molduras, tabuleiros) na loja.</p>
    </section>
-   <section class="panel span6">
-    <h3 class="ptitle">🖼 Artes das cartas (pasta cards)</h3>
-    <p class="note">Crie uma pasta chamada <b>cards</b> ao lado deste arquivo do jogo e salve cada arte com o nome do id da carta, em qualquer formato comum: <b>.jpg .jpeg .png .webp .avif .gif .svg .bmp</b>. Exemplo: <b>cards/soldada-da-guarda.jpg</b>. Sem arquivo, a carta usa o ícone atual. Só a ilustração entra na janelinha: nome, ATK e DEF continuam desenhados pelo jogo.</p>
-    <div class="artids js-artids"></div>
+
+   <section class="panel span12">
+    <h3 class="ptitle">✨ Novidades da v17 <button onclick="showView('shop');setShopTab('novidades')">Ver na loja</button></h3>
+    <p class="note">Só o que chegou nesta build. Toque num item para ver grande na loja e confirmar a compra.</p>
+    <div class="novgrid" id="homeNovidades"></div>
    </section>
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
-    <div class="upd"><b>v16 — Loja expandida, tributo guiado e arena nova</b> <span>· agora</span>
-      <p><strong>v16.6:</strong> fonte Cinzel (títulos e botões) e Inter carregadas de verdade via Google Fonts, com reserva em assets/fontes/ e Georgia/system offline. Primeira abertura agora é tela de <b>Entrar / Criar conta</b>: nome de jogador único no servidor (se já existir, o jogo avisa), senha para entrar com a mesma conta em qualquer navegador, avatar na criação e opção de jogar como convidado local. Os dois jogadores online precisam da v16.6.</p><p><strong>v16.5:</strong> conta na nuvem (Firebase gratuito), fila de partida casual e ranked, ranking global, amigos com presença e convite direto, patrimônio conferido no servidor e validação entre os dois navegadores — ação inválida encerra a partida sem ponto e sem penalidade. Sem a configuração do Firebase colada, o jogo continua local como a v16.4. Os dois jogadores online precisam da v16.5.</p><p><strong>v16.4:</strong> primeira entrada com tela de boas-vindas (nome + avatar) e tutorial com spotlight que escurece a tela e ilumina só onde clicar, sem cobrir a mão. Quem já jogava não vê a tela de novo. Fase de Efeitos sem limite de Magias/Armadilhas por turno (limite é só invocação) e cronômetro padrão de 75 segundos (60/75/90/desligado no menu). </p><p><strong>v16.3:</strong> quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois, 1 invocação por turno para todo mundo. Vida inicial 10, teto de cura 12, ATK +1 em todas as Unidades, cronômetro de 40 segundos por turno (estourou, passa a vez), artes em estilo consistente da mesma lore, tutorial jogável contra o robô e sons da pasta assets/sons. Os dois jogadores online precisam da v16.4.</p>
-      <p><strong>v16.1:</strong> corrigida a paridade de invocação — o humano agora usa as mesmas 2 invocações por turno do robô (a fase não avança sozinha após a primeira se ainda houver invocação legal; pelo menos uma Comum). Os dois jogadores online precisam da v16.1.</p>
-      <p>Fundo de nebulosa e mesa de pedra (pasta assets/imagens ao lado do arquivo; sem ela, o jogo usa os gradientes). Em partida os menus somem: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida. Invocar agora pergunta o estilo no meio da tela e, se pedir tributo, a tela escurece e só as Unidades tributáveis piscam — clique fora para cancelar sem custo (online, o adversário só vê a invocação final). Arrastar carta no PC é com o botão direito do mouse; o esquerdo seleciona e invoca. Emotes foram para o canto inferior esquerdo do inspetor. Loja com 52 cartas novas (60 de expansão no total), pacote de ● 300 com chances por raridade, teto de 5 cópias por carta e venda de cópias por 40% do preço. Recompensas fixas por modo e histórico registrado uma única vez por partida. Na v16 os dois jogadores online precisavam da mesma versão.</p></div>
-    <div class="upd"><b>v15 — Nova identidade e balanceamento</b> <span>· agora</span>
-      <p>Site inteiro na identidade azul-marinho/dourada da referência (arena com Dragão em pedestal verde e anel de runas girando, inspetor à esquerda, registro à direita, mão em leque, botão PASSAR TURNO) — design das cartas intacto. No PC, clicar/arrastar mostra a carta no inspetor, sem carta grande (carta grande só no celular). Campo maior: 4 Unidades + 3 Efeitos/armadilhas. Vida 20 → 15 e até 2 invocações por turno (pelo menos uma Comum). Deck base de 32 com 3 lendárias (Leonora, Azrael e Bahamut). Dragão com 3 de vida: golpe final compra 2, dá a Bênção do Dragão (+1 ATK permanente para todo o time) e o efeito dele; com 1 de vida ele fica EXPOSTO e o golpe final é disputado. Na v15 os dois jogadores online precisavam da mesma versão.</p></div>
-    <div class="upd"><b>v14 — Mitorya</b> <span>· agora</span>
-      <p>O jogo ganhou nome: <b>Mitorya</b> (código de sala agora é MITORYA-0000; os dois jogadores precisam da mesma versão). Montador de deck (Meu deck separado de Minhas cartas, mínimo 30, resto sobressalente), tutorial na primeira abertura com botão para refazer, arrastar carta para o campo, botões só de ícone, bolinhas de tributo no canto da carta, missões diárias, cosméticos na loja (emotes na partida, avatares, molduras, tabuleiros, vitória), foto de perfil do seu computador por ● 100, exportar/importar salvamento e artes da pasta <b>cards/</b> em qualquer formato comum.</p></div>
-    <div class="upd"><b>v13 — Animações online sincronizadas</b> <span>· agora</span>
-      <p>Online refeito como fluxo de eventos: quem joga anima na hora, sem esperar o outro navegador, e a mesma animação toca nas duas telas ao mesmo tempo. Carta virada pra baixo continua mostrando só o verso pro adversário.</p></div>
-      <div class="upd"><b>v12 — Online com amigos</b>
-      <p>Código de sala para jogar com um amigo pela internet, lista de amigos com convite direto, histórico de partidas e carta em destaque um pouco mais demorada na tela.</p></div>
-    <div class="upd"><b>v11 — Nova tela de duelo profissional</b>
-      <p>Grade limpa em três colunas: carta selecionada e Dragão à esquerda, tabuleiro maior no centro, registro à direita. Fases, dica e botão de avançar numa barra só, mão inteira visível e nada cortado ou sobreposto no PC e no celular.</p></div>
-    <div class="upd"><b>v10 — Decks próprios, moeda e Expansão I</b>
-      <p>Cada jogador tem seu deck: o base vem pronto e balanceado, cartas de expansão compradas entram na sua coleção e você monta o deck ativo (30 a 40). Ao começar, a moeda sorteia de quem é o deck da partida e quem começa.</p></div>
-    <div class="upd"><b>v9 — Respostas e nova tela de duelo</b>
-      <p>Quatro cartas novas contra o bola de neve do sacrifício (Caçadora de Titãs, Correntes do Abismo, Virada do Destino e Fosso de Espinhos), carta selecionada grande à esquerda, histórico à direita e roda de fases.</p></div>
-    <div class="upd"><b>v8 — Cartas em destaque</b>
-      <p>Toda carta que entra, sai ou é comprada aparece grande no centro e voa pro destino. Nova tela de vitória/derrota, botões maiores, inspeção por passar o mouse/segurar, seta de alvo e velocidade de animação ajustável.</p></div>
-    <div class="upd"><b>v7 — Tela inicial</b>
-      <p>Nova tela inicial com perfil, eventos, coleção, loja e créditos. A partida agora começa pela seleção de modo, e vencer o robô rende créditos.</p></div>
-    <div class="upd"><b>v5 — Correção no celular</b>
-      <p>O botão "Avançar etapa" não some mais no mobile; a partida roda até o fim nos dois tamanhos de tela.</p></div>
-    <div class="upd"><b>Balanceamento em observação</b>
-      <p>Balanceamento refeito na v15 a partir do playtest: vida 15, campo 4+3, 3 lendárias no deck base e Dragão disputável com Bênção permanente.</p></div>
+    <div class="upd"><b>v17 — Responsivo de verdade, modos claros e novidades</b> <span>· agora</span>
+      <p><strong>Responsividade:</strong> o jogo agora escala com a janela e com o celular — fontes, botões e painéis acompanham o tamanho da tela, sem uma coisa por cima da outra. Em tela cheia o visual continua o de sempre; em janela menor, tablet e celular o layout se reorganiza (inspetor e registro viram folhas ao tocar, ações na zona do polegar). Dá para jogar com a janela pela metade sem o Dragão e os botões cobrirem o tabuleiro.</p>
+      <p><strong>Modos de jogo:</strong> <b>Treino</b> contra o robô, sem créditos de partida (só recompensas de evento/bônus); <b>Casual</b> online com sala por código, amigos, fila casual e 2 jogadores no mesmo aparelho, sem pontos de ranking; <b>Ranqueado</b> com botão próprio — só nele valem os pontos do ranking.</p>
+      <p><strong>Regras:</strong> nova aba <b>Regras</b> com a referência completa e atual do jogo (vida, campo, invocação, tributo, Dragão, cronômetro, modos e recompensas), separada do tutorial. Dá para consultar também pelo menu da partida.</p>
+      <p><strong>Meus decks:</strong> monte e salve mais de um deck e escolha qual entra na partida. <strong>Espectador:</strong> assista a partidas online vendo só as informações públicas (vida, campo revelado, tamanhos de mão/deck e registro) — mãos e cartas ocultas continuam escondidas.</p>
+      <p><strong>Loja:</strong> abas Novidades, Pacotes, Cartas, Emotes, Avatares, Tabuleiros e Versos de cartas — toque num item para ver grande e confirmar. Três pacotes: Iniciante, Expansão e Colecionador. <strong>Novidades:</strong> vitrine na tela inicial só com o que chegou nesta build. <strong>Amigos:</strong> ninguém entra sozinho depois da partida; adicione pelo código (nome de usuário) ou pelo botão no histórico, e especte um amigo em partida pelo botão Espectar. <strong>Discord:</strong> botão da comunidade na tela inicial.</p>
+      <p>Os dois jogadores online precisam estar na <b>v17</b>.</p></div>
    </section>
   </div>
  </section>
 
- <!-- ===== SELEÇÃO DE MODO ===== -->
+ <!-- ===== SELEÇÃO DE MODO (v17: Treino / Casual / Ranqueado) ===== -->
  <section class="view" id="view-modes">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>Escolha o modo</h2><p>Ao escolher, a moeda sorteia o deck da partida e quem começa.</p></div>
+   <div><h2>Escolha o modo</h2><p>Ao escolher, a moeda sorteia o deck da partida e quem começa. Pontos de ranking só valem no Ranqueado.</p></div>
   </div>
   <div class="modegrid">
-   <button class="modecard" onclick="startMatch('bot')">
-    <span class="mic">🤖</span><h3>Contra o robô</h3>
-    <p>Treine e farme créditos: +120 por vitória, +60 no empate, +30 por derrota (render-se: 0). O robô joga o turno dele sozinho.</p>
-    <span class="tag ativo go">Jogar agora →</span>
-   </button>
-   <button class="modecard" onclick="startMatch('2p')">
-    <span class="mic">👥</span><h3>2 jogadores</h3>
-    <p>Dois jogadores no mesmo aparelho, passando de mão em mão. A tela de passagem esconde a mão de quem não está jogando. Recompensa fixa de +60 créditos ao terminar.</p>
-    <span class="tag ativo go">Jogar agora →</span>
-   </button>
-   <button class="modecard" onclick="showView('online')">
-    <span class="mic">🌐</span><h3>Online</h3>
-    <p>Crie uma sala e mande o código para um amigo, ou entre com o código dele. Amigos salvos podem ser convidados com um toque. Recompensa: +150 vitória, +75 empate, +40 derrota.</p>
-    <span class="tag ativo go">Criar ou entrar numa sala →</span>
-   </button>
+   <article class="modecard" id="mode-treino">
+    <span class="mic">🤖</span><h3>Treino</h3>
+    <p>Contra o robô, para aprender e testar deck sem pressão. <b>Não rende créditos de partida nem progresso de missão</b> — só recompensas de evento e bônus resgatáveis continuam valendo. O robô joga o turno dele sozinho.</p>
+    <button class="gold go" onclick="startMatch('bot')">Treinar agora →</button>
+   </article>
+   <article class="modecard" id="mode-casual">
+    <span class="mic">🌐</span><h3>Casual</h3>
+    <p>Online sem valer pontos de ranking: fila casual, sala com código para um amigo ou convite direto da lista de amigos. Recompensa: +150 vitória, +75 empate, +40 derrota. Também dá para jogar <b>2 jogadores no mesmo aparelho</b> (+60 ao terminar).</p>
+    <div class="modebtns">
+     <button class="primary" onclick="startCasualQueue()">🔎 Fila casual</button>
+     <button class="gold" onclick="showView('online')">Sala / amigos →</button>
+     <button onclick="startMatch('2p')">👥 2 jogadores (local)</button>
+    </div>
+   </article>
+   <article class="modecard" id="mode-ranqueado">
+    <span class="mic">🏆</span><h3>Ranqueado</h3>
+    <p>A fila que vale pontos: você começa com 1000, vitória e derrota mexem de 15 a 25 pontos e <b>só contam quando os dois jogadores confirmam o mesmo resultado</b>. Mesma recompensa em créditos do Casual (+150/+75/+40). Precisa de conta.</p>
+    <div class="modebtns">
+     <button class="primary" onclick="startRankedQueue()">🏆 Procurar ranqueada</button>
+     <button class="gold" onclick="showView('online')">Ver ranking →</button>
+    </div>
+   </article>
   </div>
+  <p class="note" style="max-width:1050px;margin:14px auto 0">Não sabe por onde começar? Faça o <button class="auth-link" onclick="startTutorial()">tutorial</button> ou leia a aba <button class="auth-link" onclick="showView('rules')">Regras</button>.</p>
  </section>
 
+ <!-- ===== REGRAS (v17; referência completa, separada do tutorial) ===== -->
+ <section class="view" id="view-rules">
+  <div class="viewhead">
+   <button class="backbtn" onclick="showView('home')">← Início</button>
+   <div><h2>📜 Regras do Mitorya</h2><p>A referência completa e atual do jogo. Para aprender jogando, faça o tutorial; para consultar uma regra, é aqui.</p></div>
+   <button class="gold" onclick="startTutorial()">🎓 Fazer o tutorial</button>
+  </div>
+  <section class="panel" style="max-width:1050px;margin:8px auto">
+  <div class="rulesdoc" id="rulesContent">
+   <h3>🎯 Objetivo e começo da partida</h3>
+   <ul>
+    <li>Cada jogador começa com <b>10 de vida</b>; cura pode levar até o teto de <b>12</b>. Quem zerar a vida do adversário vence (se os dois caírem ao mesmo tempo, é empate).</li>
+    <li>O campo de cada jogador tem <b>4 espaços de Unidade + 3 de Efeito/armadilha</b>.</li>
+    <li>Cada jogador tem seu deck (base de 32 cartas; deck ativo de 30 a 40 no montador, com expansões compradas). Ao começar, a <b>moeda sorteia de quem é o deck usado na partida</b> — os dois compram dele — e quem começa.</li>
+    <li>Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
+    <li>Limite de mão: <b>7 cartas</b> no fim do turno; o excesso volta ao fundo do deck da partida. Tudo que sai de campo também volta ao fundo, então o deck recicla e não acaba no meio.</li>
+   </ul>
+   <h3>🔁 O turno: 5 fases</h3>
+   <ol>
+    <li><b>Compra</b> — você compra carta(s) do deck da partida.</li>
+    <li><b>Invocação</b> — coloque <b>1 Unidade</b> em campo (veja a exceção de quem joga em segundo, abaixo).</li>
+    <li><b>Efeitos</b> — use Magias e coloque Armadilhas, <b>sem limite por turno</b>.</li>
+    <li><b>Revelação</b> — revele suas Unidades ocultas, se quiser.</li>
+    <li><b>Ataque</b> — ataque com suas Unidades prontas.</li>
+   </ol>
+   <p>Cada turno tem <b>cronômetro de 75 segundos</b> (dá para mudar para 60s, 90s ou desligar no menu da partida): estourou, passa a vez. O relógio pausa durante animações, carta em destaque e escolha de tributo.</p>
+   <h3>✦ Invocação, tributo e cartas ocultas</h3>
+   <ul>
+    <li><b>1 invocação por turno</b> para todo mundo: você, o robô e o adversário online. <b>Quem joga em segundo invoca 2 Unidades só no primeiro turno dele</b>; depois disso, 1 por turno como todo mundo.</li>
+    <li>As <b>bolinhas no canto da carta</b> são o tributo: <b>Especial pede 1 sacrifício, Lendária pede 2</b>. O sacrifício é uma Unidade sua face pra cima <b>de um turno anterior</b> — quem acabou de entrar não pode ser sacrificado no mesmo turno.</li>
+    <li>Unidade pode entrar <b>face pra cima</b> ou <b>oculta</b> (blefe). Oculta não ataca nem pode ser sacrificada; ao ser atacada, ela é revelada e o combate acontece. Revelar por vontade própria na fase de Revelação também impede atacar naquele turno.</li>
+    <li>Unidade que acabou de ser invocada não ataca no mesmo turno. Cada Unidade pronta ataca <b>uma vez por turno</b>.</li>
+    <li>Na fase de Efeitos o limite não existe: <b>quantas Magias e Armadilhas você tiver e quiser usar</b>. Armadilha fica virada pra baixo e ativa sozinha quando a condição dela acontece.</li>
+   </ul>
+   <h3>⚔ Combate</h3>
+   <ul>
+    <li><b>ATK maior que a DEF</b> da defensora: ela morre e o dono perde a diferença em vida.</li>
+    <li><b>ATK igual à DEF</b>: as duas morrem e ninguém perde vida.</li>
+    <li><b>ATK menor que a DEF</b>: nada acontece (a atacante já gastou o ataque dela).</li>
+    <li><b>Ataque direto</b> ao jogador só é permitido se o adversário <b>não tiver nenhuma Unidade em campo</b>; o dano é o ATK da atacante.</li>
+   </ul>
+   <h3>🐲 O Dragão e o Golpe guardado</h3>
+   <ul>
+    <li>No centro da arena fica um <b>Dragão neutro com 3 de vida</b>. Toque nele para ver o efeito dele.</li>
+    <li>Ao comprar <b>Golpe no Dragão</b>, ele fica <b>guardado e público</b> (todo mundo vê que você tem um) e só acerta <b>no começo do seu próximo turno</b>, causando 1 de dano ao Dragão.</li>
+    <li>Com <b>1 de vida</b>, o Dragão fica <b>EXPOSTO</b>: é a janela de disputa — conteste dando o golpe final antes do adversário.</li>
+    <li>Quem der o <b>golpe final</b> compra <b>2 cartas</b>, ganha a <b>Benção do Dragão</b> (<b>+1 ATK permanente para todo o time</b>, inclusive quem entrar depois) e o <b>efeito do Dragão</b> sorteado para a partida.</li>
+   </ul>
+   <h3>🎮 Modos e recompensas</h3>
+   <ul>
+    <li><b>Treino</b> (contra o robô): para aprender e testar. <b>Não rende créditos de partida nem progresso de missão</b>; recompensas de evento e bônus resgatáveis continuam valendo normalmente.</li>
+    <li><b>Casual</b> (fila casual, sala com código, convite a amigo ou 2 jogadores no mesmo aparelho): online rende <b>+150</b> vitória / <b>+75</b> empate / <b>+40</b> derrota; 2 jogadores no mesmo aparelho rende <b>+60</b> ao terminar. <b>Não vale pontos de ranking.</b></li>
+    <li><b>Ranqueado</b> (fila própria, precisa de conta): mesmos créditos do Casual e é <b>o único modo que vale pontos</b>. Você começa com 1000 pontos; vitória e derrota mexem de 15 a 25, e <b>os pontos só entram quando os dois jogadores confirmam o mesmo resultado</b>.</li>
+    <li><b>Render-se não rende créditos</b> em nenhum modo.</li>
+    <li>Missões do dia contam em partidas Casual e Ranqueado.</li>
+   </ul>
+   <h3>👁 Espectador e informações públicas</h3>
+   <ul>
+    <li>Quem assiste a uma partida vê só as <b>informações públicas</b>: vida dos dois, Unidades e efeitos revelados em campo, Dragão e sua vida, quantidade de cartas na mão e no deck de cada um, Golpes guardados e o registro da partida.</li>
+    <li><b>Mãos, Unidades ocultas e Armadilhas viradas pra baixo continuam escondidas</b> do espectador e do adversário — carta oculta só se revela quando a regra manda.</li>
+   </ul>
+   <h3>🖱 Controles rápidos</h3>
+   <ul>
+    <li>Invocar: toque/clique na carta e escolha o estilo no meio da tela. Se pedir tributo, a tela escurece e só as Unidades tributáveis piscam; clique fora das destacadas para cancelar sem custo.</li>
+    <li>No PC, arrastar carta é com o botão direito do mouse; o esquerdo seleciona e invoca. No celular, toque e arraste com o dedo. Segurar uma carta mostra ela grande.</li>
+    <li>Em partida não há menu de navegação: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida (☰), onde também ficam registro, regras, tutorial, som, animações e cronômetro.</li>
+   </ul>
+  </div>
+  </section>
+ </section>
 
  <!-- ===== ONLINE E AMIGOS ===== -->
  <section class="view" id="view-online">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>🌐 Jogar online</h2><p>Mande este mesmo arquivo HTML para o seu amigo. Os dois abrem o jogo com internet: um cria a sala e o outro entra com o código.</p></div>
+   <div><h2>🌐 Jogar online</h2><p>Modo <b>Casual</b>: sala com código e amigos, sem valer pontos de ranking. Os dois precisam estar na mesma versão (v17): um cria a sala e o outro entra com o código.</p></div>
   </div>
   <div class="onlinegrid">
    <section class="panel">
@@ -1318,14 +1824,14 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
   </div>
   <div class="rankgrid">
    <section class="panel">
-    <h3 class="ptitle">🔎 Procurar partida</h3>
-    <p class="note" id="queueStatus">Procure um oponente casual ou ranked. A partida roda direto entre os navegadores.</p>
+    <h3 class="ptitle">🔎 Fila Casual e Ranqueado</h3>
+    <p class="note" id="queueStatus">Casual não vale pontos; Ranqueado é o único modo que mexe no ranking. A partida roda direto entre os navegadores.</p>
     <div class="modalbtns" style="justify-content:flex-start">
-     <button class="gold" onclick="cloudQueueSearch('casual')">Procurar partida casual</button>
-     <button class="primary" onclick="cloudQueueSearch('ranked')">🏆 Procurar ranked</button>
+     <button class="gold" onclick="cloudQueueSearch('casual')">🌐 Fila casual</button>
+     <button class="primary" onclick="cloudQueueSearch('ranked')">🏆 Fila ranqueada</button>
      <button id="queueCancelBtn" style="display:none" onclick="cloudQueueCancel()">Cancelar busca</button>
     </div>
-    <p class="note">Ranked: você começa com 1000 pontos. Vitória e derrota mexem de 15 a 25 pontos, e só contam quando os dois jogadores confirmam o mesmo resultado.</p>
+    <p class="note">Ranqueado: você começa com 1000 pontos. Vitória e derrota mexem de 15 a 25 pontos, e só contam quando os dois jogadores confirmam o mesmo resultado. Sala com código, amigos e fila casual nunca mexem nos pontos.</p>
    </section>
    <section class="panel">
     <h3 class="ptitle">🏆 Ranking global <button onclick="cloudLoadLeaderboard()">Atualizar</button></h3>
@@ -1335,6 +1841,12 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
   <section class="panel" style="max-width:1050px;margin:16px auto">
    <h3 class="ptitle">👥 Amigos da conta</h3>
    <p class="note" id="cloudStatus">☁️ Nuvem não configurada ainda.</p>
+   <div class="owncode js-owncode"></div>
+   <div class="filters">
+    <input id="friendCodeInput" type="text" placeholder="Código do amigo (nome de usuário)…" autocomplete="off" onkeydown="if(event.key==='Enter')addFriendByCode()">
+    <button class="gold" onclick="addFriendByCode()">Adicionar por código</button>
+   </div>
+   <p class="note" id="friendCodeMsg">Sem sala e sem partida: digite o nome de usuário do seu amigo. Amigo nunca entra sozinho depois de jogar.</p>
    <div class="filters">
     <input id="friendSearch" type="search" placeholder="🔍 Buscar jogador pelo nome…" onkeydown="if(event.key==='Enter')cloudSearchFriends()">
     <button class="primary" onclick="cloudSearchFriends()">Buscar</button>
@@ -1344,7 +1856,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
   </section>
   <section class="panel" style="max-width:1050px;margin:16px auto">
    <h3 class="ptitle">👥 Meus amigos <button onclick="refreshPresence(true)">Atualizar presença</button></h3>
-   <p class="note">Depois da primeira partida online, seu amigo fica salvo aqui. Se ele estiver com o jogo aberto, convide direto, sem digitar código.</p>
+   <p class="note">Amigos salvos manualmente (código, busca ou histórico). Se ele estiver em partida, aparece o botão Espectar; se estiver online, convide direto, sem digitar código.</p>
    <div id="friendsList"></div>
   </section>
  </section>
@@ -1385,52 +1897,75 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
    <label style="font-weight:700;font-size:14px"><input type="checkbox" id="colOwned" onchange="renderCollection()"> Só as que tenho</label>
   </div>
   <div class="cardgrid" id="collectionGrid"></div>
-  <p class="note" style="margin-top:14px">Esta é sua coleção inteira. Quem entra na partida é o <b>deck ativo</b> que você monta em <b>Meu deck</b> (30 a 40 cartas); o resto fica sobressalente.</p>
+  <p class="note" style="margin-top:14px">Esta é sua coleção inteira. Quem entra na partida é o <b>deck ativo</b> que você monta em <b>Meus decks</b> (30 a 40 cartas); o resto fica sobressalente.</p>
  </section>
 
  <!-- ===== MEU DECK ===== -->
  <section class="view" id="view-deck">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>Meu deck</h2><p id="deckHead">Deck base pronto para jogar + expansões compradas.</p></div>
+   <div><h2>Meus decks</h2><p id="deckHead">Deck base pronto para jogar + expansões compradas.</p></div>
+   <button class="gold" onclick="addDeck()">+ Adicionar deck</button>
   </div>
+  <p class="note">Você pode salvar vários decks; só um fica <b>ATIVO</b> e é ele que entra nas partidas (a moeda sorteia se os dois compram do seu deck ativo ou do deck do adversário). A mesma carta pode estar em mais de um deck. <b>Minhas cartas</b> é sua coleção inteira.</p>
+  <div class="decklist" id="deckList"></div>
+  <h3 id="deckEditorTitle">Editando: Deck padrão</h3>
   <div id="deckSummary" class="decksummary"></div>
-  <p class="note">Na partida, a moeda sorteia se os dois jogadores compram do <b>seu deck ativo</b> ou do <b>deck do adversário</b>. <b>Minhas cartas</b> é sua coleção inteira; <b>Meu deck</b> é só o que entra na partida. Carta de expansão comprada entra na coleção e você decide se põe no deck.</p>
-  <h3>Deck ativo (30 a 40)</h3><div class="cardgrid" id="deckGrid"></div>
-  <h3 style="margin-top:22px">Sobressalentes (suas, fora do deck)</h3><div class="cardgrid" id="deckMissingGrid"></div>
+  <h3>No deck (30 a 40)</h3><div class="cardgrid" id="deckGrid"></div>
+  <h3 style="margin-top:22px">Sobressalentes (suas, fora deste deck)</h3><div class="cardgrid" id="deckMissingGrid"></div>
  </section>
 
  <!-- ===== LOJA ===== -->
  <section class="view" id="view-shop">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>Loja de expansões</h2><p>Lançamentos para o seu deck · você tem ● <b class="js-credits" style="color:var(--gold)">0</b> créditos.</p></div>
+   <div><h2>Loja</h2><p>Você tem ● <b class="js-credits" style="color:var(--gold)">0</b> créditos. Toque num item para ver grande e confirmar.</p></div>
   </div>
-  <div class="packbanner">
-   <div class="dragonArt"></div>
-   <div>
-    <h3>🎴 Pacote de Expansão — I + II</h3>
-    <p>3 cartas aleatórias das 60 de expansão, reveladas na hora (pode repetir). Chance por carta no pacote: comum ≈2,6% · especial ≈1,0% · lendária ≈0,3%. Carta com 5 cópias sai do sorteio. Compradas entram na coleção; monte o deck ativo em Meu deck (30 a 40 cartas).</p>
+  <div class="shoptabs" role="tablist">
+   <button data-shoptab="novidades" class="on" onclick="setShopTab('novidades')">✨ Novidades</button>
+   <button data-shoptab="pacotes" onclick="setShopTab('pacotes')">🎴 Pacotes</button>
+   <button data-shoptab="cartas" onclick="setShopTab('cartas')">🂠 Cartas</button>
+   <button data-shoptab="emotes" onclick="setShopTab('emotes')">😂 Emotes</button>
+   <button data-shoptab="avatares" onclick="setShopTab('avatares')">🧙 Avatares</button>
+   <button data-shoptab="tabuleiros" onclick="setShopTab('tabuleiros')">🌌 Tabuleiros</button>
+   <button data-shoptab="versos" onclick="setShopTab('versos')">🎴 Versos de cartas</button>
+  </div>
+  <div class="shoptabpanel on" data-shoppanel="novidades">
+   <p class="note">Só o que chegou na build atual (v17). Itens de builds anteriores continuam nas outras abas.</p>
+   <div class="novgrid" id="shopNovidadesGrid"></div>
+  </div>
+  <div class="shoptabpanel" data-shoppanel="pacotes">
+   <div class="packgrid" id="shopPacksGrid"></div>
+   <p class="note">Carta com 5 cópias sai do sorteio. Compradas entram na coleção; monte em Meus decks (30 a 40 cartas).</p>
+  </div>
+  <div class="shoptabpanel" data-shoppanel="cartas">
+   <div class="filters">
+    <input id="shopSearch" type="search" placeholder="🔍 Buscar carta na loja…" oninput="renderShop()">
+    <select id="shopType" onchange="renderShop()">
+     <option value="">Todos os tipos</option><option value="unidade">Unidades</option>
+     <option value="magia">Magias</option><option value="armadilha">Armadilhas</option></select>
+    <select id="shopRarity" onchange="renderShop()">
+     <option value="">Todas as raridades</option><option value="comum">Comum</option>
+     <option value="especial">Especial</option><option value="lendaria">Lendária</option>
+    </select>
    </div>
-   <div class="packbuy">
-    <div class="price">● 300</div>
-    <button class="gold" style="font-size:17px;padding:12px 26px" onclick="buyPack()">Abrir pacote</button>
-   </div>
+   <div class="cardgrid" id="shopGrid"></div>
   </div>
-  <div class="filters">
-   <input id="shopSearch" type="search" placeholder="🔍 Buscar carta na loja…" oninput="renderShop()">
-   <select id="shopType" onchange="renderShop()">
-    <option value="">Todos os tipos</option><option value="unidade">Unidades</option>
-    <option value="magia">Magias</option><option value="armadilha">Armadilhas</option></select>
-   <select id="shopRarity" onchange="renderShop()">
-    <option value="">Todas as raridades</option><option value="comum">Comum</option>
-    <option value="especial">Especial</option><option value="lendaria">Lendária</option>
-   </select>
+  <div class="shoptabpanel" data-shoppanel="emotes">
+   <p class="note">Emotes para usar durante a partida (equipe até 4) e efeitos de vitória.</p>
+   <div class="cosgrid" id="shopEmotesGrid"></div>
   </div>
-  <div class="cardgrid" id="shopGrid"></div>
-  <h3 style="margin-top:26px">✨ Cosméticos — gaste créditos além das cartas</h3>
-  <p class="note">Emotes para usar durante a partida (equipe até 4), avatares, molduras das cartas, tabuleiros e efeitos de vitória.</p>
-  <div class="cosgrid" id="cosmeticsGrid"></div>
+  <div class="shoptabpanel" data-shoppanel="avatares">
+   <div class="cosgrid" id="shopAvataresGrid"></div>
+  </div>
+  <div class="shoptabpanel" data-shoppanel="tabuleiros">
+   <p class="note">Tabuleiros e molduras das cartas.</p>
+   <div class="cosgrid" id="shopTabuleirosGrid"></div>
+  </div>
+  <div class="shoptabpanel" data-shoppanel="versos">
+   <p class="note">O verso muda o design das suas cartas viradas (mão do adversário, Unidades ocultas e Armadilhas).</p>
+   <div class="cosgrid" id="shopVersosGrid"></div>
+  </div>
  </section>
 
  <!-- ===== PERFIL ===== -->
@@ -1442,7 +1977,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
   <div class="homegrid">
    <section class="panel span12">
     <h3 class="ptitle">☁️ Conta na nuvem</h3>
-    <p class="note">Com conta, nome, foto, cartas, deck, créditos, cosméticos, missões, conquistas e pontos ranked ficam guardados na nuvem e aparecem em qualquer aparelho. Sem conta, tudo continua salvo só neste navegador, como antes.</p>
+    <p class="note">Com conta, nome, foto, cartas, deck, créditos, cosméticos, missões, conquistas e pontos do ranking ficam guardados na nuvem e aparecem em qualquer aparelho. Sem conta, tudo continua salvo só neste navegador, como antes.</p>
     <div id="cloudAccountBox"><p class="note">☁️ Nuvem não configurada ainda.</p></div>
    </section>
    <section class="panel span6">
@@ -1460,6 +1995,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
      <button class="gold" onclick="document.getElementById('photoInput').click()">📸 Escolher foto (● 100)</button>
      <p class="note">Avatares prontos acima são grátis. Foto própria custa ● 100 a cada troca, é cortada em quadrado e reduzida; seu amigo online vê a miniatura.</p>
     </div>
+    <div class="owncode js-owncode"></div>
     <button class="primary" style="font-size:16px;padding:12px 28px" onclick="saveProfile()">Salvar perfil</button>
     <button class="gold" style="font-size:16px;padding:12px 28px" onclick="startTutorial()">🎓 Refazer tutorial</button>
    </section>
@@ -1472,7 +2008,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
      <div class="stat"><b class="js-ownedcount">0/60</b><span>Coleção</span></div>
     </div>
     <p class="note" style="margin-top:14px">Créditos: <b style="color:var(--gold)">● <span class="js-credits">0</span></b>.
-    Recompensas fixas: robô +120/+60/+30 (vitória/empate/derrota), online +150/+75/+40, 2 jogadores +60. Render-se não rende créditos.</p>
+    Recompensas fixas: Treino (robô) sem créditos de partida; Casual e Ranqueado online +150/+75/+40 (vitória/empate/derrota); 2 jogadores no mesmo aparelho +60. Render-se não rende créditos. Pontos só no Ranqueado.</p>
     <div class="modalbtns" style="justify-content:flex-start">
      <button class="primary" onclick="showView('history')">📜 Ver histórico de partidas</button>
      <button onclick="showView('online')">👥 Amigos e online</button>
@@ -1494,7 +2030,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
 </div>
 <div id="screenMatch" class="screen">
 <header class="topbar">
- <div class="logo">MITORYA<small>JOGO DE CARTAS</small></div>
+ <div class="logo">MITORYA<small>JOGO DE CARTAS · v17</small></div>
  <div class="topright">
   <span id="turnTimer" title="Tempo do turno">⏱ 75</span>
   <span class="chip credits" id="matchCredits" title="Seus créditos">● 0</span><span class="chip collection" id="matchCollection" title="Sua coleção">◆ 0/60</span>
@@ -1504,7 +2040,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
 <main>
  <aside id="dragonCol">
   <section class="panel" id="dragonBox"></section>
-  <section class="panel" id="descBox"><div id="descContent"></div><div id="emoteBar" aria-label="Emotes"></div></section>
+  <section class="panel" id="descBox"><button id="descClose" onclick="toggleDescSheet(false)" aria-label="Fechar inspetor">Fechar ✕</button><div id="descContent"></div><div id="emoteBar" aria-label="Emotes"></div></section>
  </aside>
  <section id="centerCol">
   <div id="oppRow">
@@ -1519,8 +2055,14 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
    <div class="row units" id="myUnits"></div>
    <div class="trapwrap"><div class="zonelabel">Suas armadilhas</div><div class="row traps" id="myTraps"></div></div>
    <div id="actions"></div>
-   <button id="surrenderBtn" class="danger" title="Render-se e encerrar a partida" aria-label="Render-se" onclick="surrenderMatch()">🏳 Render-se</button>
+   <div id="specBanner"></div>
+   <div id="boardActions">
+    <button id="logSheetBtn" title="Registro da partida" onclick="toggleLogSheet()">🕐 Registro</button>
+    <button id="descSheetBtn" title="Carta selecionada e emotes" onclick="toggleDescSheet()">🂠 Carta</button>
+    <span class="ba-spacer"></span>
+    <button id="surrenderBtn" class="danger" title="Render-se e encerrar a partida" aria-label="Render-se" onclick="surrenderMatch()">🏳 Render-se</button>
     <button id="advBtn" class="primary" title="Avançar para a próxima fase" aria-label="Avançar para a próxima fase"></button>
+   </div>
   </section>
   <section class="panel" id="phaseBox">
    <div id="phases"></div>
@@ -1568,7 +2110,7 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
   <div id="authChoice">
    <div class="wlogo">MITORYA</div>
    <h2>Bem-vindo! 🎴</h2>
-   <p>Entre com sua conta para suas cartas, créditos e pontos ranked morarem na nuvem e aparecerem em qualquer aparelho. Ou jogue como convidado, salvo só neste navegador.</p>
+   <p>Entre com sua conta para suas cartas, créditos e pontos do ranking morarem na nuvem e aparecerem em qualquer aparelho. Ou jogue como convidado, salvo só neste navegador.</p>
    <p class="auth-note" id="authCloudNote" style="display:none">☁️ Nuvem não configurada ainda — por enquanto dá para jogar como convidado, tudo local.</p>
    <div class="welcome-btns">
     <button class="gold" id="authGoLogin">Entrar</button>
@@ -1698,24 +2240,8 @@ button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:va
 </div></div>
 
 <div class="overlay" id="rulesOv"><div class="box panel">
- <h2>Regras do protótipo</h2>
- <ul>
-  <li>10 de vida cada (cura pode levar até o teto de 12). Campo de 4 Unidades + 3 Efeitos/armadilhas por jogador. Cada jogador tem seu deck (base de 32 cartas, deck ativo de 30 a 40 no montador, + expansões). A moeda sorteia de quem é o deck usado na partida — os dois compram dele — e quem começa. Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
-  <li>Turno em 5 etapas: Compra, Invocação, Efeitos, Revelação, Ataque.</li>
-  <li>Unidade pode entrar face pra cima ou oculta (blefe). Oculta não ataca nem é sacrificada; ao ser atacada, revela.</li>
-  <li>Quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois disso, uma invocação por turno para todo mundo: você, o robô e o adversário online. Na fase de Efeitos você pode usar quantas Magias e Armadilhas quiser — o limite é só de invocação de Unidade. Cronômetro de 75 segundos por turno: estourou, passa a vez (pausa durante animações, showcase e tributo guiado; dá pra mudar pra 60s, 90s ou desligar no menu da partida). Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2 — quem acabou de entrar não pode ser sacrificado no mesmo turno, então tributo vem sempre de Unidade de turno anterior.</li>
-  <li>Combate: ATK &gt; DEF, defensora morre e o dono perde a diferença. ATK = DEF, as duas morrem e ninguém perde vida. ATK &lt; DEF, nada acontece.</li>
-  <li>Ataque direto só se o adversário não tiver Unidade em campo.</li>
-  <li>Dragão neutro com 3 de vida, no pedestal no centro da arena: ao comprar Golpe no Dragão, ele fica guardado (público, todo mundo vê) e só acerta no começo do próximo turno de quem comprou, causando 1 de dano. Com 1 de vida o Dragão fica EXPOSTO: é a janela de disputa — conteste dando o golpe final antes (Chamado do Dragão ou seu próprio Golpe). Quem der o golpe final compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o time, inclusive quem entrar depois) e o efeito do Dragão sorteado.</li>
-  <li>Limite de mão: 7 no fim do turno; o excesso volta ao fundo do deck da partida. Tudo que sai de campo volta ao fundo dele, então o deck recicla e não acaba no meio.</li>
-  <li>Loja: 60 cartas de expansão e cosméticos. Pacote de 3 cartas por ● 300 (pode repetir; chance por carta: comum ≈2,6%, especial ≈1,0%, lendária ≈0,3%). Máximo de 5 cópias por carta vindas da loja — com 5, ela sai do sorteio do pacote e a compra unitária trava. Venda cópias de volta por 40% do preço, escolhendo a quantidade. Carta comprada entra na coleção; o deck ativo (30 a 40 cartas) você monta em Meu deck, o resto fica sobressalente.</li>
-   <li>Recompensas fixas: robô +120/+60/+30, online +150/+75/+40 (vitória/empate/derrota), 2 jogadores +60. Render-se não rende créditos. Em partida não há menu de navegação: sair é pelo botão Render-se ou pela tela de fim.</li>
-   <li>Invocar: clique na carta e escolha o estilo no meio da tela. Se pedir tributo, a tela escurece e só as Unidades tributáveis piscam; selecione as necessárias ou clique fora das destacadas para cancelar sem custo. No PC, arrastar é com o botão direito do mouse; o esquerdo seleciona/invoca. No celular, toque como antes.</li>
-  <li>Botões de ícone: olho aberto = invocar face pra cima; olho fechado = invocar oculta; setinhas = avançar fase; bandeirinha = encerrar turno; espadas = ataque direto. Segure o botão (ou passe o mouse) para ver o nome.</li>
-  <li>Bolinhas no canto da carta = tributo: 1 bolinha pede 1 sacrifício, 2 bolinhas pedem 2. No PC arraste com o botão direito do mouse (o esquerdo clica/invoca); no celular arraste com o toque. Ou clique do jeito antigo.</li>
-  <li>Artes: pasta <b>cards</b> ao lado do arquivo, nome = id da carta (ex.: cards/soldada-da-guarda.jpg), formatos .jpg .jpeg .png .webp .avif .gif .svg .bmp. Lista completa de ids na tela inicial.</li>
-  <li>Cartas de resposta (v9): Caçadora de Titãs enfraquece a maior Unidade adversária; Correntes do Abismo devolve Especial/Lendária adversária à mão; Virada do Destino ajuda quem está atrás; Fosso de Espinhos anula o ataque de Especial/Lendária e reduz o ATK dela.</li>
- </ul>
+ <h2>📜 Regras do Mitorya</h2>
+ <div id="rulesOvContent"></div>
  <button class="primary" id="rulesClose">Fechar</button>
 </div></div>
 
@@ -1746,6 +2272,23 @@ const FIREBASE_CONFIG={
   messagingSenderId: "483739545018",
   appId: "1:483739545018:web:6986c553201f8b38270183"
 };
+
+/* ============================================================
+   DISCORD — Sidney: cole aqui o link de convite do servidor
+   (ex.: "https://discord.gg/xxxx"). Vazio = botão mostra
+   "Comunidade no Discord · em breve". Preenchido = abre em
+   nova aba.
+   ============================================================ */
+const DISCORD_URL="https://discord.gg/sfz9GcMy";
+/* ============================================================
+   ARTES POR LINK (GitHub raw / jsDelivr) — Sidney: mande o link
+   da imagem e diga onde ela entra. Cada item da loja aceita um
+   campo img:"https://..." (carta em DEFS, cosmético/pacote em
+   COSMETICS/PACKS, verso idem); carta também aceita o mapa
+   CARD_ART abaixo pelo id da carta. Se o link falhar, o jogo
+   volta sozinho para a arte/ícone atual (onerror), sem quebrar.
+   Exemplo jsDelivr: https://cdn.jsdelivr.net/gh/USUARIO/REPO@main/artes/item.png
+   ============================================================ */
 /* ===== ARTES DAS CARTAS (v8) =====
    Como colocar a arte de uma carta: cole a imagem (link ou data URI)
    neste mapa usando o id da carta. Ex.:
@@ -2057,7 +2600,7 @@ function damageDragon(p){
   if(G.dragon.hp>0)return;
   G.dragon.alive=false;
   log(P(p).name+" derrotou o "+G.dragon.n+"!");if(typeof playSfx==="function"){playSfx("dragao-derrotado");setTimeout(()=>playSfx("bencao-dragao"),600);}
-  if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode!=="2p"&&p===(G.mode==="online"?viewer():0))missionProgress("dragao1");
+  if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode==="online"&&p===viewer())missionProgress("dragao1");
   G.deck=G.deck.filter(c=>c.t!=="golpe");
   G.players.forEach(pl=>pl.hand=pl.hand.filter(c=>c.t!=="golpe"));
   drawCards(p,2,"recompensa do Dragão");
@@ -2136,7 +2679,7 @@ function summon(p,handIdx,faceUp,sacIdxs){
   const slot=P(p).units.findIndex(u=>!u);
   const u={...card,faceUp,justSummoned:true,attacked:false,revealedVoluntary:false,permAtk:P(p).dragonBlessing?1:0,permDef:0,tempAtk:0,tempDef:0,entryDone:false,lockReveal:false};
   P(p).units[slot]=u;G.summoned=true;G.summonCount=(G.summonCount||0)+1;if(card.r!=="comum")G.summonedNonCommon=true;
-  if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode!=="2p"&&p===(G.mode==="online"?viewer():0)){missionProgress("invocar5");missionProgress("invocar10");}
+  if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode==="online"&&p===viewer()){missionProgress("invocar5");missionProgress("invocar10");}
   log(P(p).name+" invocou "+(faceUp?u.n:"uma Unidade oculta")+".");
   if(faceUp){
     const t=triggerTrap(opp(p),"rede");
@@ -2453,6 +2996,13 @@ let sacSel=[];
 let descCard=null;
 const $=id=>typeof document!=="undefined"?document.getElementById(id):null;
 const isMobile=()=>typeof window!=="undefined"&&window.matchMedia("(max-width:640px)").matches;
+/* v17: faixas compactas (sem painéis laterais) — inspetor/registro viram folhas */
+const isCompact=()=>typeof window!=="undefined"&&window.matchMedia("(max-width:1023px)").matches;
+function toggleDescSheet(force){const b=$("descBox");if(!b)return;b.classList.toggle("open",force!==undefined?force:!b.classList.contains("open"));}
+function toggleLogSheet(force){const b=$("logBox");if(!b)return;b.classList.toggle("open",force!==undefined?force:!b.classList.contains("open"));}
+function renderRulesOverlay(){const src=$("rulesContent"),dst=$("rulesOvContent");if(src&&dst&&!dst.innerHTML)dst.innerHTML=src.innerHTML;}
+function startCasualQueue(){showView("online");cloudQueueSearch("casual");}
+function startRankedQueue(){showView("online");cloudQueueSearch("ranked");}
 const CLASS_STYLE={
  "Guerreiro":{cor:"#e5484d",bg:"linear-gradient(160deg,#7f1d2d,#3b0f2e)"},
  "Arqueiro":{cor:"#30a46c",bg:"linear-gradient(160deg,#14532d,#0b2e2a)"},
@@ -2487,7 +3037,7 @@ function cardFace(c,opts){
   const cost=isUnit?sacrificeCost(c):0;
   const pips=cost?`<div class="pips" title="Necessário ${cost} sacrifício${cost>1?"s":""}">${"<i></i>".repeat(cost)}</div>`:"";
   return `<div class="card ${cls} ${opts.sel?"sel":""} ${opts.sac?"sac":""} ${opts.playable?"playable":""} ${opts.targetable?"targetable":""} ${opts.extraCls||""}" ${opts.data||""} ${opts.onclick?`onclick="${opts.onclick}"`:""}>
-    <div class="art" style="background:${st.bg}">${iconSVG(isUnit?c.c:c.t,st.cor)}${typeof artImgHTML==="function"?artImgHTML(artId,"Arte de "+c.n):""}${pips}
+    <div class="art" style="background:${st.bg}">${iconSVG(isUnit?c.c:c.t,st.cor)}${c.img?`<img class="cardart" referrerpolicy="no-referrer" src="${c.img}" alt="" onerror="this.remove()">`:(typeof artImgHTML==="function"?artImgHTML(artId,"Arte de "+c.n):"")}${pips}
       <div class="cls"><span style="color:${st.cor}">${clsLbl}</span></div>${seals}</div>
     <div class="foot"><div class="nome">${c.n}</div><div class="rar">${rar}</div>
     <div class="efeito">${c.txt||"Sem efeito."}</div></div></div>`;
@@ -2502,7 +3052,7 @@ function viewer(){return G.mode==="online"?(typeof ON!=="undefined"?ON.myIndex:0
 function lifePanel(p,title){
   const pl=P(p),maxHp=(G.cfg&&G.cfg.life)||15,pct=Math.max(0,Math.min(100,pl.hp/maxHp*100));
   const mine=p===viewer();
-  const face=mine&&S?avatarInnerHTML(S.avatarPhoto,S.avatar)
+  const face=G.spectator?avatarInnerHTML(pl.avatarPhoto,pl.avatar):mine&&S?avatarInnerHTML(S.avatarPhoto,S.avatar)
     :(G.mode==="online"&&typeof ON!=="undefined"&&ON.oppAvatar?avatarInnerHTML(ON.oppAvatarPhoto,ON.oppAvatar):(mine?"🧙":"👹"));
   return `<div class="life" data-panel="${p}"><div class="avatar">${face}</div>
     <div class="who"><div class="lbl">${title}</div><div class="name">${pl.name}</div>
@@ -2597,7 +3147,7 @@ function render(){
   $("deckInfo").innerHTML=`<span class="chip" title="Cartas no deck sorteado">🂠 Deck <b>${G.deck.length}</b> · <span class="owner-full">${G.mode==="2p"?(G.deckOwner===0?"J1":"J2"):(G.deckOwner===viewer()?"seu":"adversário")}</span><span class="owner-short">${G.mode==="2p"?(G.deckOwner===0?"J1":"J2"):(G.deckOwner===viewer()?"seu":"adv.")}</span></span><span class="chip turn">▶ Vez de <b>${P(G.current).name}</b></span>`;
   const la=$("lastAction");if(la)la.textContent=G.log.length?"Última ação: "+G.log[G.log.length-1]:"";
   const hand=P(v).hand;
-  $("hand").innerHTML=hand.length
+  $("hand").innerHTML=G.spectator?fanHTML(hand,()=>cardBack("")):hand.length
     ?fanHTML(hand,(c,i)=>cardFace(c,{sel:sel&&sel.kind==="hand"&&sel.idx===i,playable:isPlayableHand(i),data:`data-hand="${i}"`,onclick:`clickHand(${i})`}))
     :'<div style="color:var(--mut);font-weight:700;padding:18px">Mão vazia.</div>';
   $("log").innerHTML=G.log.slice().reverse().map((l,idx)=>{
@@ -3203,7 +3753,7 @@ function initInspect(){
     if(!el)return;pressEl=el;
     pressTimer=setTimeout(()=>{
       const info=inspectEl(el);
-      if(info){suppressClick=true;setDesc(info.c,info.atk,info.def);renderDesc();if(isMobile())openBig(info.c,"",info.atk,info.def);}
+      if(info){suppressClick=true;setDesc(info.c,info.atk,info.def);renderDesc();if(isCompact())openBig(info.c,"",info.atk,info.def);}
     },480);
   });
   ["pointerup","pointercancel","pointermove"].forEach(ev=>document.addEventListener(ev,()=>{
@@ -3212,6 +3762,15 @@ function initInspect(){
   document.addEventListener("click",e=>{
     if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation();}
   },true);
+  /* v17: 768-1023px, tocar numa carta abre o inspetor como folha (sem cobrir a partida inteira) */
+  document.addEventListener("click",e=>{
+    if(typeof window==="undefined"||!window.matchMedia("(min-width:768px) and (max-width:1023px)").matches)return;
+    if(!G||animLock)return;
+    const el=e.target.closest&&e.target.closest("[data-hand],[data-unit],[data-trap]");
+    if(!el)return;
+    const info=inspectEl(el);
+    if(info){setDesc(info.c,info.atk,info.def);renderDesc();toggleDescSheet(true);}
+  });
   document.addEventListener("mousemove",e=>{
     const svg=$("targetArrow"),line=$("targetLine");
     if(!svg||!line)return;
@@ -3267,6 +3826,7 @@ function showDragon(){
   setDesc({n:d.n,t:"golpe",txt:d.txt+(d.alive?" Vida atual: "+d.hp+".":" Já foi derrotado.")});
   renderDesc();
   if(isMobile())openBig({n:d.n,t:"golpe",txt:d.txt},"");
+  else if(isCompact())toggleDescSheet(true);
 }
 
 /* ===== v16: estilo de invocação + tributo guiado =====
@@ -3692,7 +4252,8 @@ const SHOP_CAP=5; /* máximo de cópias por carta vindas da loja (pacote e compr
 const SELL_PRICE=c=>Math.max(10,Math.floor(PRICE(c)*0.4/5)*5); /* venda: 40% do preço da loja */
 const PACK_WEIGHT={comum:10,especial:4,lendaria:1.2};
 const rarityLabel=r=>r==="lendaria"?"Lendária":r==="especial"?"Especial":"Comum";
-const REWARDS={bot:{win:120,draw:60,loss:30},online:{win:150,draw:75,loss:40},"2p":{win:60,draw:60,loss:60}};
+/* v17: Treino (bot) sem créditos de partida; Casual/Ranqueado online iguais; 2p local casual */
+const REWARDS={bot:{win:0,draw:0,loss:0},online:{win:150,draw:75,loss:40},"2p":{win:60,draw:60,loss:60}};
 function rewardFor(mode,result,surrendered){
   if(surrendered)return 0;
   const t=REWARDS[mode]||REWARDS.bot;
@@ -3865,11 +4426,11 @@ function renderShop(){
   grid.innerHTML=list.length?list.map(c=>{
     const q=S.owned[c.n]||0,p=PRICE(c),capped=q>=SHOP_CAP;
     return `<div class="shopcell">
-      <div class="ccell ${q?"":"locked"}" onclick="openCardDetail('${esc(c.n)}')">
+      <div class="ccell ${q?"":"locked"}" onclick="openShopPreviewCard('${esc(c.n)}')">
         <span class="qty">${q?"×"+q+"/"+SHOP_CAP:SETS[c.set].short}</span>${cardFace(c)}</div>
       <div class="shopmeta"><span class="rar-${c.r}">${rarityLabel(c.r)}</span><span>pacote ≈${packChance(c).toFixed(2).replace(".",",")}%</span>${q?`<span>venda ● ${SELL_PRICE(c)}</span>`:""}</div>
       <button class="buybtn ${!capped&&S.credits>=p?"gold":""}" ${capped||S.credits<p?"disabled":""}
-        onclick="confirmBuy('${esc(c.n)}')">${capped?"Limite de "+SHOP_CAP+" cópias":S.credits>=p?(q?"Comprar outra · ● "+p:"Comprar · ● "+p):"Sem créditos · ● "+p}</button>
+        onclick="openShopPreviewCard('${esc(c.n)}')">${capped?"Limite de "+SHOP_CAP+" cópias":S.credits>=p?(q?"Comprar outra · ● "+p:"Comprar · ● "+p):"Sem créditos · ● "+p}</button>
       ${q?`<button class="sellbtn" onclick="confirmSell('${esc(c.n)}')">Vender cópias · ● ${SELL_PRICE(c)} cada</button>`:""}
     </div>`;
   }).join(""):'<p class="note">Nenhuma carta com esses filtros.</p>';
@@ -3886,7 +4447,7 @@ function confirmBuy(name){
   if(S.credits<p){
     appModal(`<h2>Créditos insuficientes 😢</h2>
       <p><b>${esc(c.n)}</b> custa ● ${p} e você tem ● ${S.credits.toLocaleString("pt-BR")}.</p>
-      <p class="note">Vença partidas (robô +120, online +150) ou resgate o bônus do dia e as missões na tela inicial.</p>
+      <p class="note">Vença partidas Casual ou Ranqueado (+150) ou resgate o bônus do dia, missões e eventos na tela inicial. Treino não rende créditos.</p>
       <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('modes')">⚔ Jogar e ganhar créditos</button>
       <button onclick="closeAppModal()">Voltar</button></div>`);
     return;
@@ -3906,8 +4467,8 @@ function doBuy(name){
   S.credits-=p;S.owned[c.n]=(S.owned[c.n]||0)+1;saveState();renderApp();
   appModal(`<h2>🎉 Carta nova na sua coleção!</h2>
     <div class="reveal"><div class="mc">${cardFace(c)}</div></div>
-    <p><b>${esc(c.n)}</b> entrou na sua coleção (×${S.owned[c.n]} na coleção; monte em Meu deck). Saldo: ● ${S.credits.toLocaleString("pt-BR")}.</p>
-    <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('deck')">Montar meu deck</button>
+    <p><b>${esc(c.n)}</b> entrou na sua coleção (×${S.owned[c.n]} na coleção; monte em Meus decks). Saldo: ● ${S.credits.toLocaleString("pt-BR")}.</p>
+    <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('deck')">Montar meus decks</button>
     <button onclick="closeAppModal()">Continuar na loja</button></div>`);
 }
 function drawPackCard(rng,ownedMap){
@@ -3923,7 +4484,7 @@ function buyPack(){
   if(S.credits<PACK_PRICE){
     appModal(`<h2>Créditos insuficientes 😢</h2>
       <p>O Pacote de Expansão custa ● ${PACK_PRICE} e você tem ● ${S.credits.toLocaleString("pt-BR")}.</p>
-      <p class="note">Vença partidas (robô +120, online +150) ou resgate o bônus do dia e as missões na tela inicial.</p>
+      <p class="note">Vença partidas Casual ou Ranqueado (+150) ou resgate o bônus do dia, missões e eventos na tela inicial. Treino não rende créditos.</p>
       <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('modes')">⚔ Jogar e ganhar créditos</button>
       <button onclick="closeAppModal()">Voltar</button></div>`);
     return;
@@ -3968,6 +4529,12 @@ function sellCard(name,qty){
       if(S.deckActive[i]===c.n){S.deckActive.splice(i,1);left--;}
     if(S.deckActive.length<30)S.deckActive=null;
   }
+  if(Array.isArray(S.decks))S.decks.forEach(d=>{
+    if(!Array.isArray(d.cards))return;
+    let left=qty;
+    for(let i=d.cards.length-1;i>=0&&left>0;i--)
+      if(d.cards[i]===c.n){d.cards.splice(i,1);left--;}
+  });
   if(typeof deckDraft!=="undefined")deckDraft=null;
   saveState();
   if(typeof document!=="undefined")renderApp();
@@ -4035,13 +4602,19 @@ function awardMatch(){
   if(G.mode==="2p"){
     msg=surrendered?"Partida encerrada por rendição: sem créditos."
       :"Partida de 2 jogadores concluída: +"+credits+" créditos.";
-  }else if(result==="win"){S.wins++;msg="🏆 Vitória! +"+credits+" créditos.";}
+  }else if(G.mode==="bot"){
+    /* v17 Treino: sem créditos de partida e sem progresso de missão (evento/bônus seguem resgatáveis) */
+    if(result==="win"){S.wins++;msg="🏆 Vitória no Treino! Sem créditos de partida — jogue Casual ou Ranqueado para ganhar créditos.";}
+    else if(result==="draw"){S.draws++;msg="Empate no Treino. Sem créditos de partida.";}
+    else{S.losses++;msg=surrendered?"Você se rendeu no Treino. Sem créditos de partida.":"Derrota no Treino… sem créditos de partida. A revanche é grátis!";}
+  }
+  else if(result==="win"){S.wins++;msg="🏆 Vitória! +"+credits+" créditos.";}
   else if(result==="draw"){S.draws++;msg="Empate! +"+credits+" créditos.";}
   else{S.losses++;msg=surrendered?"Você se rendeu: sem créditos nesta partida."
     :"Derrota… +"+credits+" créditos pela partida.";}
-  missionProgress("jogar2");
+  if(G.mode!=="bot")missionProgress("jogar2");
   if(G.mode==="online")missionProgress("online1");
-  if((G.mode==="bot"&&G.winner===0)||(G.mode==="online"&&G.winner===viewer())){missionProgress("vencer1");missionProgress("vencer2");}
+  if(G.mode==="online"&&G.winner===viewer()){missionProgress("vencer1");missionProgress("vencer2");}
   recordMatchHistory(credits);
   S.credits+=credits;
   S.recordedMatches.push(matchId);
@@ -4091,7 +4664,7 @@ function surrenderMatch(){
    as cartas ocultas do outro lado. */
 const ON={peer:null,peerReady:false,roomPeer:null,conn:null,role:null,myIndex:0,
   roomCode:"",oppId:"",oppName:"",oppAvatar:"👹",oppAvatarPhoto:"",oppDeck:null,inMatch:false,
-  presence:{},actionQueue:Promise.resolve(),applyQueue:Promise.resolve(),seq:0,lastSeq:0,seenEvents:new Set(),originId:null,pendingAnim:null,optimistic:false,
+  presence:{},actionQueue:Promise.resolve(),applyQueue:Promise.resolve(),seq:0,lastSeq:0,seenEvents:new Set(),originId:null,pendingAnim:null,optimistic:false,matchMode:"casual",cloudMatchId:"",oppCloudUid:"",
   reconnectTimer:null,leaving:false,pendingInvite:null,startedAt:0,rematchDismissedFor:null,rematchPendingFor:null};
 function genPlayerId(){
   const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";
@@ -4104,7 +4677,7 @@ const myPeerId=()=>"mitorya-"+(S?S.playerId:"");
 function peerOpts(){const c=(typeof window!=="undefined"&&window.DD_PEER_CONFIG)||{};return {debug:0,...c};}
 const roomPeerId=code=>"mitorya-room-"+String(code||"").replace(/\D/g,"");
 function onlineStatus(msg){const e=$("onlineStatus");if(e)e.textContent=msg;}
-function myIdentity(){ensureV14State();return {id:S.playerId,name:S.name,avatar:S.avatar,avatarPhoto:S.avatarPhoto||"",deck:myDeckNames()};}
+function myIdentity(){ensureV14State();return {id:S.playerId,name:S.name,avatar:S.avatar,avatarPhoto:S.avatarPhoto||"",deck:myDeckNames(),deckName:typeof activeDeckName==="function"?activeDeckName():"Deck padrão"};}
 function initOnline(){
   const code=$("myPlayerCode");if(code&&S)code.textContent=S.playerId;
   renderOnline();renderHistory();
@@ -4125,7 +4698,8 @@ function handleIncomingConn(conn){
   const meta=conn.metadata||{};
   conn.on("data",data=>{
     if(!data||typeof data!=="object")return;
-    if(data.type==="ping"){try{conn.send({type:"pong",from:myIdentity()});}catch(e){}setTimeout(()=>{try{conn.close();}catch(e){}},250);}
+    if(data.type==="ping"){try{conn.send({type:"pong",from:myIdentity(),presence:typeof presencePayload==="function"?presencePayload():null});}catch(e){}setTimeout(()=>{try{conn.close();}catch(e){}},250);}
+    else if(data.type==="spectate-request"){if(typeof handleSpectateRequest==="function")handleSpectateRequest(conn,data);}
     else if(data.type==="invite"){
       if(ON.inMatch){try{conn.send({type:"invite-declined",reason:"em partida"});}catch(e){}return;}
       ON.pendingInvite={code:data.roomCode,from:data.from};
@@ -4142,7 +4716,10 @@ function acceptInvite(){
   if(inv)joinRoom(inv.code);
 }
 function declineInvite(){ON.pendingInvite=null;closeAppModal();toast("Convite recusado.");}
-function createRoom(cb){
+function createRoom(cb,mode){
+  /* v17: sala por código/amigo é Casual; só a fila ranqueada passa mode="ranked" */
+  ON.matchMode=mode==="ranked"?"ranked":"casual";
+  if(ON.matchMode!=="ranked"){ON.cloudMatchId="";ON.oppCloudUid="";}
   initOnline();
   if(typeof Peer==="undefined"){toast("Online indisponível: sem biblioteca de conexão.");return;}
   cancelRoom(true);
@@ -4159,7 +4736,7 @@ function createRoom(cb){
   });
   rp.on("connection",conn=>handleRoomConn(conn));
   rp.on("error",err=>{
-    if(err&&err.type==="unavailable-id"){createRoom(cb);return;}
+    if(err&&err.type==="unavailable-id"){createRoom(cb,ON.matchMode);return;}
     onlineStatus("Não consegui criar a sala ("+(err.type||"rede")+"). Confira a internet e tente de novo.");
   });
 }
@@ -4197,7 +4774,8 @@ function hostReceiveHello(conn,data){
   if(ON.invitedFriendId&&guest.id===ON.invitedFriendId){
     ON.invitedFriendId=null;ON.conn=conn;ON.oppId=guest.id;ON.oppName=guest.name||"Amigo";
     ON.oppAvatar=guest.avatar||"👹";ON.oppAvatarPhoto=guest.avatarPhoto||"";ON.oppDeck=Array.isArray(guest.deck)&&guest.deck.length?guest.deck:BASE_DECK.slice();
-    saveFriend({id:ON.oppId,name:ON.oppName,avatar:ON.oppAvatar,avatarPhoto:ON.oppAvatarPhoto});
+    ON.oppDeckName=guest.deckName||"Deck do adversário";ON.oppUsername=guest.username||"";
+    /* v17: amigo NÃO entra sozinho — só manual (código/busca/histórico) */
     try{conn.send({type:"accepted",from:myIdentity()});}catch(e){}
     startOnlineMatchHost();return;
   }
@@ -4211,7 +4789,7 @@ function hostReceiveHello(conn,data){
     closeAppModal();
     ON.conn=conn;ON.oppId=guest.id||"";ON.oppName=guest.name||"Amigo";
     ON.oppAvatar=guest.avatar||"👹";ON.oppAvatarPhoto=guest.avatarPhoto||"";ON.oppDeck=Array.isArray(guest.deck)&&guest.deck.length?guest.deck:BASE_DECK.slice();
-    saveFriend({id:ON.oppId,name:ON.oppName,avatar:ON.oppAvatar,avatarPhoto:ON.oppAvatarPhoto});
+    ON.oppDeckName=guest.deckName||"Deck do adversário";ON.oppUsername=guest.username||"";
     try{conn.send({type:"accepted",from:myIdentity()});}catch(e){}
     startOnlineMatchHost();
   };
@@ -4227,10 +4805,12 @@ function joinRoomFromInput(){
   if(v.replace(/\D/g,"").length<4){toast("Digite o código da sala, ex.: MITORYA-4821");return;}
   joinRoom(v);
 }
-function joinRoom(code,reconnect){
+function joinRoom(code,reconnect,mode){
+  /* v17: entrar por código/convite é Casual, salvo fila ranqueada (mode) ou reconexão */
+  if(!reconnect){ON.matchMode=mode==="ranked"?"ranked":"casual";if(ON.matchMode!=="ranked"){ON.cloudMatchId="";ON.oppCloudUid="";}}
   initOnline();
   if(typeof Peer==="undefined"){toast("Online indisponível: sem biblioteca de conexão.");return;}
-  if(!ON.peerReady){onlineStatus("Conectando ao serviço online… tente de novo em alguns segundos.");setTimeout(()=>joinRoom(code,reconnect),1200);return;}
+  if(!ON.peerReady){onlineStatus("Conectando ao serviço online… tente de novo em alguns segundos.");setTimeout(()=>joinRoom(code,reconnect,ON.matchMode),1200);return;}
   const digits=String(code).replace(/\D/g,"");
   ON.roomCode="MITORYA-"+digits;ON.role="guest";ON.myIndex=1;ON.leaving=false;
   if(!ON.inMatch)showView("online");
@@ -4252,7 +4832,7 @@ function guestReceiveMessage(data){
   if(data.type==="accepted"){
     const host=data.from||{};
     ON.oppId=host.id||ON.oppId;ON.oppName=host.name||"Amigo";ON.oppAvatar=host.avatar||"👹";ON.oppAvatarPhoto=host.avatarPhoto||"";
-    saveFriend({id:ON.oppId,name:ON.oppName,avatar:ON.oppAvatar,avatarPhoto:ON.oppAvatarPhoto});
+    ON.oppDeckName=host.deckName||"Deck do adversário";ON.oppUsername=host.username||"";
     ON.inMatch=true;ON.leaving=false;
     $("screenApp").classList.remove("on");$("screenMatch").classList.add("on");
     onlineStatus("Conectado com "+ON.oppName+"!");
@@ -4546,7 +5126,7 @@ function renderOnline(){
   const box=$("friendsList");if(!box||!S)return;
   const code=$("myPlayerCode");if(code)code.textContent=S.playerId;
   if(!S.friends.length){
-    box.innerHTML='<p class="note">Nenhum amigo salvo ainda. Jogue uma partida online com código de sala e ele aparece aqui automaticamente.</p>';
+    box.innerHTML='<p class="note">Nenhum amigo salvo ainda. Amigo não entra sozinho: adicione pelo código ou pelo histórico.</p>';
     return;
   }
   box.innerHTML=S.friends.map(f=>{
@@ -4615,8 +5195,14 @@ function recordMatchHistory(credits){
   const deckOwnerTxt=G.mode==="2p"?(G.deckOwner===0?"deck do Jogador 1":"deck do Jogador 2")
     :(G.deckOwner===me?"seu deck":"deck do adversário");
   const dur=G._startedAt?Math.max(0,Math.round((Date.now()-G._startedAt)/1000)):0;
-  S.history.unshift({date:Date.now(),matchId:G.matchId||null,opponent:oppName,mode:G.mode,result,resultTxt,
-    deckOwner:deckOwnerTxt,turns:G.turn,duration:dur,credits});
+  const myDeckName=G.myDeckName||(typeof activeDeckName==="function"?activeDeckName():"Deck padrão");
+  const deckUsedName=G.deckOwner===me?myDeckName:(G.oppDeckName||(G.mode==="bot"?"Deck do robô":"Deck do adversário"));
+  S.history.unshift({date:Date.now(),matchId:G.matchId||null,opponent:oppName,mode:G.mode,cloudMode:G.mode==="online"?(typeof ON!=="undefined"&&ON.matchMode==="ranked"?"ranked":"casual"):G.mode==="bot"?"treino":"casual-local",result,resultTxt,
+    deckOwner:deckOwnerTxt,deckName:myDeckName,deckUsedName,
+    opponentId:G.mode==="online"?(ON.oppId||""):"",opponentUsername:G.mode==="online"?(ON.oppUsername||""):"",
+    opponentCloudUid:G.mode==="online"?(ON.oppCloudUid||""):"",
+    opponentAvatar:G.mode==="online"?(ON.oppAvatar||""):"",opponentAvatarPhoto:G.mode==="online"?(ON.oppAvatarPhoto||""):"",
+    turns:G.turn,duration:dur,credits});
   S.history=S.history.slice(0,100);
   if(G.mode==="online"&&ON.oppId){
     const f=S.friends.find(x=>x.id===ON.oppId);
@@ -4628,7 +5214,7 @@ function recordMatchHistory(credits){
 function renderHistory(){
   const box=$("historyList");if(!box||!S)return;
   if(!S.history.length){box.innerHTML='<p class="note">Nenhuma partida registrada ainda. Jogue contra o robô, com um amigo no mesmo aparelho ou online, e ela aparece aqui.</p>';return;}
-  const modeTxt={bot:"Contra o robô","2p":"2 jogadores",online:"Online"};
+  const modeTxt={bot:"Treino","2p":"Casual · 2 jogadores (local)",online:"Online"};
   const seenHist=new Set();
   const hist=S.history.filter(h=>{if(!h||!h.matchId)return true;if(seenHist.has(h.matchId))return false;seenHist.add(h.matchId);return true;});
   box.innerHTML=hist.map(h=>{
@@ -4636,7 +5222,7 @@ function renderHistory(){
     const dur=h.duration?Math.floor(h.duration/60)+"min "+String(h.duration%60).padStart(2,"0")+"s":"—";
     return `<div class="histrow">
       <span class="res ${h.result}">${h.result==="win"?"🏆":h.result==="loss"?"💀":"🤝"} ${esc(h.resultTxt||h.result)}</span>
-      <div style="flex:1;min-width:0"><b>vs ${esc(h.opponent)}</b> · ${modeTxt[h.mode]||h.mode}
+      <div style="flex:1;min-width:0"><b>vs ${esc(h.opponent)}</b> · ${h.mode==="online"?(h.cloudMode==="ranked"?"🏆 Ranqueado":"🌐 Casual"):(modeTxt[h.mode]||h.mode)}
         <div class="note">${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} · deck: ${esc(h.deckOwner)} · ${h.turns} turnos · duração ${dur} · +● ${h.credits}</div></div>
     </div>`;
   }).join("");
@@ -4720,7 +5306,7 @@ function ensureV14State(){
   if(typeof S.onboarded!=="boolean")S.onboarded=!!(S.tutorialDone||(S.name&&S.name!=="Jogador")||S.matches>0);
 }
 
-/* ---- montador de deck: Meu deck ≠ Minhas cartas ---- */
+/* ---- montador de deck: Meus decks ≠ Minhas cartas ---- */
 const DECK_MIN=30,DECK_MAX=40;
 function ownedPoolCounts(){
   const pool={};
@@ -5108,7 +5694,7 @@ const TUTORIAL_STEPS=[
  {t:"Bolinhas de tributo ●●",p:"Carta com 1 bolinha no canto precisa de 1 sacrifício; com 2 bolinhas, 2 sacrifícios. Comum não tem bolinha e entra de graça. No inspetor à esquerda (no celular, na carta grande) está escrito quantos sacrifícios ela pede."},
  {t:"Atacar",p:"Na fase de Ataque, arraste sua Unidade para cima da Unidade inimiga (botão direito no PC, toque no celular) ou clique nas duas. ATK maior que a DEF vence e o dono perde a diferença. ATK igual à DEF: as duas morrem. Sem Unidade inimiga em campo, ataque direto com as espadas."},
  {t:"Golpe do Dragão 🔥",p:"Ao comprar Golpe no Dragão, ele fica guardado (o adversário vê!) e acerta sozinho no começo do seu próximo turno. Três golpes derrubam o Dragão. Com 1 de vida ele fica EXPOSTO: conteste o golpe final no seu turno antes que o Golpe guardado do adversário acerte."},
- {t:"Deck, loja e missões",p:"Em Meu deck você monta seu deck ativo (30 a 40 cartas) e deixa o resto sobressalente. Missões diárias rendem créditos para cartas de expansão, emotes, avatares, molduras e tabuleiros na loja."},
+ {t:"Deck, loja e missões",p:"Em Meus decks você monta seu deck ativo (30 a 40 cartas) e deixa o resto sobressalente. Missões diárias rendem créditos para cartas de expansão, emotes, avatares, molduras e tabuleiros na loja."},
  {t:"Pronto para jogar! ⚔",p:"Comece contra o robô para treinar. Depois crie uma sala online e mande o código MITORYA para um amigo. Boa partida!"},
 ];
 let tutorialStep=-1;
@@ -5146,8 +5732,9 @@ function maybeFirstTutorial(){
 if(typeof document!=="undefined"){
   document.addEventListener("DOMContentLoaded",()=>{
     $("advBtn").onclick=advanceBtn;
-    $("logBtn").onclick=()=>$("logBox").classList.toggle("open");
-    $("rulesBtn").onclick=()=>$("rulesOv").classList.add("on");
+    $("logBtn").onclick=()=>{toggleSettings(false);toggleLogSheet();};
+    renderRulesOverlay();
+    $("rulesBtn").onclick=()=>{toggleSettings(false);renderRulesOverlay();$("rulesOv").classList.add("on");};
     $("rulesClose").onclick=()=>$("rulesOv").classList.remove("on");
     $("bigClose").onclick=closeBig;
     $("bigCardOv").addEventListener("click",e=>{if(e.target.id==="bigCardOv")closeBig();});
@@ -5162,9 +5749,7 @@ if(typeof document!=="undefined"){
     loadState();initInspect();initDrag();initIconHoldLabels();initSummonFlow();refreshSpeedSoundBtns();initOnline();
     let _rsz;window.addEventListener("resize",()=>{clearTimeout(_rsz);_rsz=setTimeout(()=>{if(G)render();},160);});
     document.querySelectorAll(".dragonArt").forEach(e=>e.innerHTML=DRAGON_SVG);
-    if(isMobile()){
-      $("logBtn").textContent="🕐";$("mobileIcons").append($("logBtn"));
-    }
+    /* v17: registro/inspetor têm botões próprios na faixa de ações da partida (folhas nas faixas compactas) */
     showView("home");
     maybeFirstTutorial();
   });
@@ -5176,8 +5761,8 @@ if(typeof module!=="undefined"&&module.exports){
     exportSaveCode,importSaveCode,dragDropAction,iconBtn,ACTION_ICONS,TUTORIAL_STEPS,startTutorial,skipTutorial,finishTutorial,maybeFirstTutorial,
     defaultState,loadState,saveState,ensureV14State,sacrificeCost,renderDesc,avatarInnerHTML,
     PRICE,SELL_PRICE,PACK_PRICE,PACK_WEIGHT,SHOP_CAP,REWARDS,rewardFor,packEligible,packChance,drawPackCard,sellCard,
-    awardMatch,recordMatchHistory,summonBlockReason,tributeToggle,botEffectPlan,DECK_MAX,
-    get G(){return G;},setPhase:v=>{G.phase=v;},get S(){return S;},set S(v){S=v;},get tutorialStep(){return tutorialStep;},get CLOUD(){return CLOUD;},cloudInit,cloudConfigured,cloudLogged,cloudEnsureAccount,cloudLoadAccount,cloudTransact,cloudClaimOnce,cloudQueueSearch,cloudQueueCancel,cloudPickOpponent,cloudReportRanked,cloudApplyRankedIfAgreed,rankedDelta,cloudLoadLeaderboard,cloudValidateGuestAction,cloudValidateHostState,cloudInvalidMatchEnd,cloudCheckPeerIdentity,mitoryaCardHash,MITORYA_RULES_VERSION,get FIREBASE_CONFIG(){return FIREBASE_CONFIG;},validateUsername,cloudCheckUsername,cloudSignupUsername,cloudLoginUsername,cloudClaimUsername,authShowChoice,authCloseOverlay,cloudForgotPassword};
+    awardMatch,recordMatchHistory,summonBlockReason,tributeToggle,botEffectPlan,DECK_MAX,claimEvent,claimDaily,isCompact,toggleDescSheet,toggleLogSheet,renderRulesOverlay,startCasualQueue,startRankedQueue,
+    get G(){return G;},set G(v){G=v;},setPhase:v=>{G.phase=v;},get S(){return S;},set S(v){S=v;},get ON(){return ON;},get tutorialStep(){return tutorialStep;},get CLOUD(){return CLOUD;},cloudInit,cloudConfigured,cloudLogged,cloudEnsureAccount,cloudLoadAccount,cloudTransact,cloudClaimOnce,cloudQueueSearch,cloudQueueCancel,cloudPickOpponent,cloudReportRanked,cloudApplyRankedIfAgreed,rankedDelta,cloudLoadLeaderboard,cloudValidateGuestAction,cloudValidateHostState,cloudInvalidMatchEnd,cloudCheckPeerIdentity,mitoryaCardHash,get MITORYA_RULES_VERSION(){return MITORYA_RULES_VERSION;},get FIREBASE_CONFIG(){return FIREBASE_CONFIG;},validateUsername,cloudCheckUsername,cloudSignupUsername,cloudLoginUsername,cloudClaimUsername,authShowChoice,authCloseOverlay,cloudForgotPassword};
 }
 
 /* ================= v16.3: sons por arquivo (assets/sons) =================
@@ -5578,7 +6163,7 @@ window.addEventListener("resize",()=>{if(G&&G.tutorial)_spotPlace();});
    A partida continua navegador x navegador (PeerJS). O Firebase guarda
    conta, patrimônio, fila, perfil público, ranking, amigos e registros.
    Sem FIREBASE_CONFIG, nada disto liga e o jogo é exatamente o local. */
-const MITORYA_RULES_VERSION="16.6";
+const MITORYA_RULES_VERSION="17";
 function mitoryaCardHash(){
   const raw=ALL_CARDS.map(c=>[c.n,c.t,c.r||"",c.c||"",c.atk||0,c.def||0,c.fx||"",c.set||""].join("|")).join(";");
   let h=5381;for(let i=0;i<raw.length;i++)h=((h<<5)+h+raw.charCodeAt(i))>>>0;
@@ -5595,7 +6180,7 @@ function cloudLogged(){return !!(CLOUD.user&&!CLOUD.user.isAnonymous);}
 function cloudStatusText(){
   if(!cloudConfigured())return "Nuvem não configurada ainda. O jogo local funciona normalmente; conta, fila e ranking ligam quando a configuração do Firebase for colada.";
   if(!CLOUD.ready)return "Conectando à nuvem…";
-  if(cloudLogged())return "Conta conectada: "+(CLOUD.username||S.name)+" · pontos ranked: "+((CLOUD.profile&&CLOUD.profile.pontosRanked)||1000);
+  if(cloudLogged())return "Conta conectada: "+(CLOUD.username||S.name)+" · pontos do ranking: "+((CLOUD.profile&&CLOUD.profile.pontosRanked)||1000);
   return "Você está jogando localmente (convidado). Entre para salvar na nuvem, procurar partida e entrar no ranking.";
 }
 function cloudRender(){
@@ -5603,7 +6188,7 @@ function cloudRender(){
   const box=$("cloudAccountBox");
   if(box){
     if(!cloudConfigured())box.innerHTML='<p class="note">☁️ Nuvem não configurada ainda.</p>';
-    else if(cloudLogged())box.innerHTML=`<p class="note">☁️ Conta: <b>${esc(CLOUD.username||S.name)}</b> · 🏆 ${esc(String((CLOUD.profile&&CLOUD.profile.pontosRanked)||1000))} pontos ranked</p>
+    else if(cloudLogged())box.innerHTML=`<p class="note">☁️ Conta: <b>${esc(CLOUD.username||S.name)}</b> · 🏆 ${esc(String((CLOUD.profile&&CLOUD.profile.pontosRanked)||1000))} pontos do ranking</p>
       <div class="modalbtns" style="justify-content:flex-start"><button onclick="cloudLogout()">Sair da conta</button>
       <button class="primary" onclick="cloudLoadAccount(true)">Atualizar da nuvem</button></div>`;
     else box.innerHTML=`<p class="note">Você está como convidado local. Entre com nome e senha, ou crie sua conta, para salvar na nuvem.</p>
@@ -5612,7 +6197,7 @@ function cloudRender(){
       <button onclick="cloudLoginGoogle()">Entrar com Google</button></div>`;
   }
   const q=$("queueStatus");
-  if(q&&!CLOUD.queueMode)q.textContent=cloudConfigured()?"Procure um oponente casual ou ranked. A partida roda direto entre os navegadores.":"☁️ Nuvem não configurada ainda — fila e ranking ligam depois da configuração do Firebase.";
+  if(q&&!CLOUD.queueMode)q.textContent=cloudConfigured()?"Fila casual não vale pontos; Ranqueado é o único modo que mexe no ranking.":"☁️ Fila e ranking indisponíveis agora; sala com código e amigos continuam funcionando.";
   renderLeaderboard();renderCloudFriends();
 }
 function cloudLoadScript(src){
@@ -5697,7 +6282,7 @@ function cloudAchievements(){
 }
 function cloudPrivateState(){
   ensureV14State();
-  return {credits:S.credits,owned:{...S.owned},deckActive:S.deckActive,cosmetics:JSON.parse(JSON.stringify(S.cosmetics)),
+  ensureDecks();return {credits:S.credits,owned:{...S.owned},deckActive:S.deckActive,decks:JSON.parse(JSON.stringify(S.decks)),activeDeckId:S.activeDeckId,cosmetics:JSON.parse(JSON.stringify(S.cosmetics)),
     missions:JSON.parse(JSON.stringify(S.missions)),lastDaily:S.lastDaily||"",eventClaimed:!!S.eventClaimed,
     historySummary:(S.history||[]).slice(0,30),recordedMatches:(S.recordedMatches||[]).slice(-200),
     rewardedMatches:S.rewardedMatches||{},rankedDaily:S.rankedDaily||{date:"",count:0,byOpponent:{}},tutorialDone:!!S.tutorialDone,onboarded:!!S.onboarded,recoveryEmail:S.recoveryEmail||""};
@@ -5705,7 +6290,7 @@ function cloudPrivateState(){
 function cloudApplyPrivate(d){
   if(!d)return;
   S.credits=typeof d.credits==="number"?d.credits:S.credits;
-  S.owned=d.owned||{};S.deckActive=d.deckActive||null;
+  S.owned=d.owned||{};S.deckActive=d.deckActive||null;if(Array.isArray(d.decks)&&d.decks.length){S.decks=d.decks;S.activeDeckId=d.activeDeckId||"padrao";}ensureDecks();
   if(d.cosmetics)S.cosmetics=d.cosmetics;
   if(d.missions)S.missions=d.missions;
   S.lastDaily=d.lastDaily||"";S.eventClaimed=!!d.eventClaimed;
@@ -5807,7 +6392,7 @@ async function cloudSyncProfile(){
 }
 async function cloudValidateDeck(){
   const names=myDeckNames();
-  if(!validDeckNames(names))return {ok:false,reason:"Deck ativo inválido: monte de 30 a 40 cartas suas em Meu deck."};
+  if(!validDeckNames(names))return {ok:false,reason:"Deck ativo inválido: monte de 30 a 40 cartas suas em Meus decks."};
   if(cloudLogged()){
     const snap=await CLOUD.db.collection("users").doc(CLOUD.user.uid).get();
     if(snap.exists){
@@ -5827,7 +6412,7 @@ function cloudPickOpponent(entries,myUid){
 async function cloudQueueSearch(mode){
   if(cloudNeedConfig())return;
   if(!(await cloudInit())){toast("Não consegui ligar na nuvem agora.");return;}
-  if(mode==="ranked"&&!cloudLogged()){toast("Ranked pede conta: entre ou crie sua conta no Perfil.");showView("profile");return;}
+  if(mode==="ranked"&&!cloudLogged()){toast("Ranqueado pede conta: entre ou crie sua conta no Perfil.");showView("profile");return;}
   if(!CLOUD.user){try{await CLOUD.auth.signInAnonymously();}catch(e){toast("Ative o login anônimo no Firebase para a fila casual.");return;}}
   const deckCheck=await cloudValidateDeck();
   if(!deckCheck.ok){toast(deckCheck.reason);return;}
@@ -5836,7 +6421,7 @@ async function cloudQueueSearch(mode){
   const uid=CLOUD.user.uid;
   const node=mode==="ranked"?"filaRanked":"filaCasual";
   CLOUD.queueRef=CLOUD.rtdb.ref(node+"/"+uid);
-  const entry={uid,nome:S.name,avatar:S.avatar,chave:S.playerId,roomCode:"",mode,
+  const entry={uid,nome:S.name,avatar:S.avatar,chave:S.playerId,deckName:activeDeckName(),roomCode:"",mode,
     pontos:(CLOUD.profile&&CLOUD.profile.pontosRanked)||1000,quando:Date.now(),matchId:""};
   /* quem já espera é o dono da sala; quem chega entra no código dele */
   const snap=await CLOUD.rtdb.ref(node).once("value");
@@ -5844,9 +6429,9 @@ async function cloudQueueSearch(mode){
   if(opp){
     entry.roomCode=opp.roomCode;entry.matchId=opp.matchId;
     ON.matchMode=mode;ON.cloudMatchId=opp.matchId;ON.oppCloudUid=opp.uid;
-    cloudQueueStatus("Oponente encontrado: "+opp.nome+"! Entrando na partida…");
+    cloudQueueStatus("Oponente encontrado: "+opp.nome+"! Entrando na partida "+(mode==="ranked"?"ranqueada":"casual")+"…");
     await CLOUD.queueRef.set(entry);CLOUD.queueRef.onDisconnect().remove();
-    setTimeout(async()=>{await cloudQueueCancel(true);joinRoom(opp.roomCode);},350);
+    setTimeout(async()=>{await cloudQueueCancel(true);joinRoom(opp.roomCode,false,mode);},350);
     return;
   }
   ON.matchMode=mode;ON.cloudMatchId="match-"+uid.slice(0,8)+"-"+Date.now().toString(36);
@@ -5854,8 +6439,8 @@ async function cloudQueueSearch(mode){
   createRoom(async code=>{
     entry.roomCode=code;
     await CLOUD.queueRef.set(entry);CLOUD.queueRef.onDisconnect().remove();
-    cloudQueueStatus("Procurando partida "+(mode==="ranked"?"ranked":"casual")+"… 0s");
-  });
+    cloudQueueStatus("Procurando partida "+(mode==="ranked"?"ranqueada":"casual")+"… 0s");
+  },mode);
   clearInterval(CLOUD.queueTimer);
   CLOUD.queueTimer=setInterval(()=>{
     const s=Math.floor((Date.now()-CLOUD.queueStartedAt)/1000);
@@ -5952,7 +6537,8 @@ async function cloudViewProfile(uid){
 function cloudInviteFriend(uid){
   const f=CLOUD.cloudFriends.find(x=>x.uid===uid);if(!f)return;
   ON.matchMode="casual";ON.cloudMatchId="match-"+CLOUD.user.uid.slice(0,8)+"-"+Date.now().toString(36);ON.oppCloudUid=uid;
-  createRoom(async code=>{
+  const _cmid=ON.cloudMatchId;
+  createRoom(async code=>{ON.cloudMatchId=_cmid;ON.oppCloudUid=uid;
     await CLOUD.rtdb.ref("invites/"+uid+"/"+CLOUD.user.uid).set({
       fromUid:CLOUD.user.uid,nome:S.name,avatar:S.avatar,roomCode:code,mode:"casual",
       matchId:ON.cloudMatchId,quando:Date.now()});
@@ -5971,7 +6557,7 @@ function cloudInvitesListen(){
       <button id="cloudInviteDecline">Recusar</button></div>`);
     beep(880,.15,"triangle");
     $("cloudInviteAccept").onclick=async()=>{closeAppModal();await snap.ref.remove();
-      ON.matchMode=inv.mode||"casual";ON.cloudMatchId=inv.matchId;ON.oppCloudUid=inv.fromUid;joinRoom(inv.roomCode);};
+      ON.matchMode=inv.mode||"casual";ON.cloudMatchId=inv.matchId;ON.oppCloudUid=inv.fromUid;joinRoom(inv.roomCode,false,ON.matchMode);};
     $("cloudInviteDecline").onclick=async()=>{closeAppModal();await snap.ref.remove();};
   });
 }
@@ -6071,7 +6657,7 @@ async function cloudApplyRankedIfAgreed(matchId){
 /* ---------- validação entre navegadores (sem penalidade) ---------- */
 function cloudIdentityExtra(){
   return {rulesVersion:MITORYA_RULES_VERSION,cardHash:MITORYA_CARD_HASH,
-    cloudUid:cloudLogged()?CLOUD.user.uid:"",matchMode:ON.matchMode||"casual",
+    cloudUid:cloudLogged()?CLOUD.user.uid:"",username:CLOUD.username||"",deckName:typeof activeDeckName==="function"?activeDeckName():"Deck padrão",matchMode:ON.matchMode||"casual",
     cloudMatchId:ON.cloudMatchId||"",pontosRanked:(CLOUD.profile&&CLOUD.profile.pontosRanked)||1000};
 }
 function cloudCheckPeerIdentity(peer){
@@ -6180,7 +6766,7 @@ hostReceiveHello=function(conn,data){
   const guest=(data&&data.from)||{};
   const problem=cloudCheckPeerIdentity(guest);
   if(problem){
-    try{conn.send({type:"refused",reason:"Não dá para começar: "+problem+". Atualizem para a mesma versão (v16.5)."});}catch(e){}
+    try{conn.send({type:"refused",reason:"Não dá para começar: "+problem+". Atualizem para a mesma versão (v17)."});}catch(e){}
     onlineStatus("Entrada recusada: "+problem+".");
     return;
   }
@@ -6195,7 +6781,7 @@ guestReceiveMessage=function(data){
   if(data&&data.type==="invalid"){cloudInvalidMatchEnd(data.player||ON.oppName,data.reason,false);return;}
   if(data&&data.type==="accepted"){
     const problem=cloudCheckPeerIdentity(data.from||data);
-    if(problem){onlineStatus("Não dá para começar: "+problem+".");toast("Versões diferentes: atualizem para a v16.5.");return;}
+    if(problem){onlineStatus("Não dá para começar: "+problem+".");toast("Versões diferentes: atualizem para a v17.");return;}
     if(data.cloudUid)ON.oppCloudUid=data.cloudUid;
     if(data.matchMode)ON.matchMode=data.matchMode;
     if(data.cloudMatchId)ON.cloudMatchId=data.cloudMatchId;
@@ -6236,7 +6822,7 @@ awardMatch=function(){
     const surrendered=G.surrenderedBy!==null&&G.surrenderedBy!==undefined&&(G.mode==="2p"||G.surrenderedBy===me);
     const credits=rewardFor(G.mode,result,surrendered);
     const matchId=G.cloudMatchId||G.matchId;
-    cloudClaimOnce("match-reward:"+matchId,credits).then(r=>{
+    if(credits>0)cloudClaimOnce("match-reward:"+matchId,credits).then(r=>{
       if(r.ok)renderApp();
     }).catch(()=>{});
     if(G.mode==="online"&&ON.matchMode==="ranked"&&!surrendered){
@@ -6297,7 +6883,7 @@ doBuy=function(name){
     if(!r.ok){toast(r.reason==="sem-creditos"?"Créditos insuficientes na conta.":"Limite de cópias atingido.");renderApp();return;}
     appModal(`<h2>🎉 Carta nova na sua coleção!</h2><div class="reveal"><div class="mc">${cardFace(c)}</div></div>
       <p><b>${esc(c.n)}</b> entrou na sua coleção (×${r.qty}). Saldo: ● ${r.credits.toLocaleString("pt-BR")}.</p>
-      <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('deck')">Montar meu deck</button>
+      <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('deck')">Montar meus decks</button>
       <button onclick="closeAppModal()">Continuar na loja</button></div>`);
   });
 };
@@ -6343,6 +6929,12 @@ sellCard=function(name,qty){
         if(priv.deckActive[i]===c.n){priv.deckActive.splice(i,1);left--;}
       if(priv.deckActive.length<30)priv.deckActive=null;
     }
+    if(Array.isArray(priv.decks))priv.decks.forEach(d=>{
+      if(!Array.isArray(d.cards))return;
+      let left=q;
+      for(let i=d.cards.length-1;i>=0&&left>0;i--)
+        if(d.cards[i]===c.n){d.cards.splice(i,1);left--;}
+    });
     return {ok:true,qty:q,total,credits:priv.credits,owned:priv.owned[c.n]||0};
   })};
 };
@@ -6399,7 +6991,7 @@ applyAvatarPhoto=function(dataUrl){
 const _origDeckSave=deckSave;
 deckSave=function(){
   const r=_origDeckSave();
-  if(r&&cloudLogged())cloudTransact(priv=>{priv.deckActive=S.deckActive;return {ok:true};}).catch(()=>{});
+  if(r&&cloudLogged())cloudTransact(priv=>{priv.deckActive=S.deckActive;priv.decks=JSON.parse(JSON.stringify(S.decks||[]));priv.activeDeckId=S.activeDeckId;return {ok:true};}).catch(()=>{});
   return r;
 };
 const _origSaveProfile=saveProfile;
@@ -6641,6 +7233,922 @@ if(typeof document!=="undefined"){
 /* arranque da nuvem depois do jogo local já estar de pé */
 if(typeof document!=="undefined"){
   document.addEventListener("DOMContentLoaded",()=>{setTimeout(()=>{cloudRender();cloudInit();},60);});
+}
+
+
+/* ============================================================
+   v17 PARTE 2 (final) — Meus decks (vários), espectador,
+   amigos só manuais + código, Discord, loja em abas com
+   prévia grande, 3 pacotes, novidades da build e versos.
+   Construído sobre os hooks da Parte 1 (views, ON.matchMode,
+   cloudMode, bandas responsivas) sem tocar neles.
+   ============================================================ */
+const CURRENT_BUILD="v17";
+const SPEC_DELAY_RANKED_MS=10000; /* ranqueado: espectador vê com ~10s de atraso */
+
+/* ---------- cosméticos novos da v17 (novidade) + versos ---------- */
+COSMETICS.forEach(c=>{if(c.img===undefined)c.img="";});
+[
+ {id:"emote-estrela",kind:"emote",icon:"⭐",n:"Estrela da partida",price:150,img:"",novidade:true,build:"v17"},
+ {id:"avatar-fenix",kind:"avatar",icon:"🦩",n:"Avatar Fênix",price:300,img:"",novidade:true,build:"v17"},
+ {id:"board-nebulosa",kind:"board",icon:"🌌",n:"Tabuleiro Nebulosa",price:400,img:"",novidade:true,build:"v17"},
+ {id:"verso-dragao-dourado",kind:"cardback",icon:"🐲",n:"Verso Dragão Dourado",price:250,img:"",novidade:true,build:"v17"},
+ {id:"verso-abismo",kind:"cardback",icon:"🌊",n:"Verso do Abismo",price:200,img:""},
+ {id:"verso-floresta",kind:"cardback",icon:"🌲",n:"Verso da Floresta",price:200,img:""},
+].forEach(c=>{if(!cosmeticById(c.id))COSMETICS.push(c);});
+
+/* ---------- pacotes (3) ----------
+   Balanceamento vs preços avulsos (comum ~●93, especial ~●240,
+   lendária ●600) e Pacote de Expansão ●300 (3 cartas, valor
+   esperado ~●429): Iniciante é a porta de entrada (barato, com
+   empurrãozinho); Colecionador cobra pelo piso especial+ e pelo
+   cosmético garantido, sem passar do retorno proporcional. */
+const PACKS=[
+ {id:"iniciante",n:"Pacote do Iniciante",icon:"🌱",price:150,img:"",novidade:true,build:"v17",
+  desc:"2 cartas (90% comum / 10% especial por carta) + 15% de chance de um cosmético comum que você ainda não tem.",
+  cards:[{weights:{comum:90,especial:10}},{weights:{comum:90,especial:10}}],
+  cosmetic:{chance:0.15,maxPrice:200}},
+ {id:"expansao",n:"Pacote de Expansão",icon:"🎴",price:PACK_PRICE,img:"",
+  desc:"3 cartas aleatórias das 60 de expansão (pode repetir; carta com 5 cópias sai do sorteio).",
+  cards:[{weights:null},{weights:null},{weights:null}],cosmetic:null},
+ {id:"colecionador",n:"Pacote do Colecionador",icon:"👑",price:750,img:"",novidade:true,build:"v17",
+  desc:"3 cartas garantidas especial ou lendária (85% especial / 15% lendária por carta) + 1 cosmético garantido que você ainda não tem.",
+  cards:[{weights:{especial:85,lendaria:15}},{weights:{especial:85,lendaria:15}},{weights:{especial:85,lendaria:15}}],
+  cosmetic:{chance:1,maxPrice:300}},
+];
+const packById=id=>PACKS.find(p=>p.id===id)||PACKS[1];
+
+/* ================= MEUS DECKS =================
+   S.decks=[{id,name,cards}] + S.activeDeckId. O deck padrão
+   (id "padrao") nasce da migração do deckActive antigo e não
+   pode ser excluído. S.deckActive continua espelhando o deck
+   ATIVO (compatibilidade com nuvem/validação existentes).
+   A mesma carta pode estar em vários decks: o limite de cópias
+   vale dentro de cada deck, contra a coleção. */
+function ensureDecks(){
+  if(!S)return;
+  if(!Array.isArray(S.decks)||!S.decks.length){
+    const legacy=Array.isArray(S.deckActive)&&S.deckActive.length?S.deckActive.slice():null;
+    S.decks=[{id:"padrao",name:"Deck padrão",cards:legacy}];
+    S.activeDeckId="padrao";
+  }
+  S.decks=S.decks.filter(d=>d&&d.id&&d.name).map(d=>({id:String(d.id),name:String(d.name).slice(0,40),
+    cards:Array.isArray(d.cards)?d.cards.filter(n=>typeof n==="string"):null}));
+  if(!S.decks.some(d=>d.id==="padrao"))S.decks.unshift({id:"padrao",name:"Deck padrão",cards:null});
+  if(!S.decks.some(d=>d.id===S.activeDeckId))S.activeDeckId="padrao";
+}
+const _ensureV14StateP2=ensureV14State;
+ensureV14State=function(){_ensureV14StateP2();ensureDecks();};
+function deckById(id){ensureDecks();return S.decks.find(d=>d.id===id)||null;}
+function deckCardsOf(d){return d&&Array.isArray(d.cards)&&d.cards.length?d.cards.slice():defaultDeckNames();}
+function activeDeckInfo(){
+  ensureDecks();
+  const d=deckById(S.activeDeckId)||S.decks[0];
+  const cards=validDeckNames(deckCardsOf(d));
+  if(cards)return {id:d.id,name:d.name,cards,valid:true};
+  /* ativo inválido (ex.: vendeu cartas): partida usa o padrão */
+  return {id:"padrao",name:"Deck padrão",cards:defaultDeckNames(),valid:false};
+}
+function activeDeckName(){return S?activeDeckInfo().name:"Deck padrão";}
+myDeckNames=function(){ensureV14State();return activeDeckInfo().cards;};
+function syncDeckActiveMirror(){if(S)S.deckActive=activeDeckInfo().cards;}
+function cloudSyncDecks(){
+  if(typeof cloudLogged!=="function"||!cloudLogged())return;
+  ensureDecks();syncDeckActiveMirror();
+  const decks=JSON.parse(JSON.stringify(S.decks)),activeDeckId=S.activeDeckId,deckActive=S.deckActive;
+  cloudTransact(priv=>{priv.decks=decks;priv.activeDeckId=activeDeckId;priv.deckActive=deckActive;return {ok:true};}).catch(()=>{});
+}
+function persistDecks(){ensureDecks();syncDeckActiveMirror();saveState();cloudSyncDecks();}
+let editingDeckId=null,editorDraft=null;
+function deckDraftNames(){
+  if(!editorDraft){
+    const d=deckById(editingDeckId||(S&&S.activeDeckId));
+    editorDraft=deckCardsOf(d);
+  }
+  return editorDraft;
+}
+deckToggle=function(name,add){
+  const draft=deckDraftNames(),pool=ownedPoolCounts();
+  const inDeck=draft.filter(n=>n===name).length;
+  if(add){
+    if(draft.length>=DECK_MAX){toast("Deck no máximo de "+DECK_MAX+" cartas. Tire alguma antes de pôr outra.");return;}
+    if(inDeck<(pool[name]||0))draft.push(name);
+    else toast("Você só tem ×"+(pool[name]||0)+" de "+name+" na coleção.");
+  }else{const i=draft.indexOf(name);if(i>=0)draft.splice(i,1);}
+  renderDeck();
+};
+deckResetDefault=function(){editorDraft=defaultDeckNames();renderDeck();};
+deckSave=function(){
+  ensureDecks();
+  const d=deckById(editingDeckId||S.activeDeckId);if(!d)return false;
+  const v=validDeckNames(deckDraftNames());
+  if(!v){toast("O deck “"+d.name+"” precisa de "+DECK_MIN+" a "+DECK_MAX+" cartas das que você tem para salvar.");return false;}
+  d.cards=v;persistDecks();renderDeck();
+  toast("Deck “"+d.name+"” salvo com "+v.length+" cartas! 🎴"+(d.id===S.activeDeckId?" Ele é o deck ATIVO.":""));
+  return true;
+};
+function addDeck(){
+  ensureDecks();
+  const name=(typeof prompt!=="undefined"?prompt("Nome do novo deck:",""):null);
+  if(name===null||name===undefined)return null;
+  const clean=String(name).trim().slice(0,40);
+  if(!clean){toast("Dê um nome ao deck para criar.");return null;}
+  if(S.decks.some(d=>d.name.toLowerCase()===clean.toLowerCase())){toast("Já existe um deck chamado “"+clean+"”.");return null;}
+  const d={id:"deck-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e6).toString(36),
+    name:clean,cards:defaultDeckNames()};
+  S.decks.push(d);editingDeckId=d.id;editorDraft=d.cards.slice();
+  persistDecks();renderDeck();
+  toast("Deck “"+clean+"” criado! Monte do seu jeito e aperte Salvar deck.");
+  return d;
+}
+function createDeckNamed(name,cards){ /* caminho testável do Adicionar deck */
+  ensureDecks();
+  const clean=String(name||"").trim().slice(0,40);
+  if(!clean||S.decks.some(d=>d.name.toLowerCase()===clean.toLowerCase()))return null;
+  const d={id:"deck-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e6).toString(36),
+    name:clean,cards:Array.isArray(cards)?cards.slice():defaultDeckNames()};
+  S.decks.push(d);persistDecks();return d;
+}
+function editDeck(id){
+  const d=deckById(id);if(!d)return;
+  editingDeckId=id;editorDraft=deckCardsOf(d);renderDeck();
+  const el=typeof document!=="undefined"&&$("deckEditorTitle");
+  if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renameDeck(id,newName){
+  const d=deckById(id);if(!d)return false;
+  if(d.id==="padrao"){toast("O Deck padrão não muda de nome.");return false;}
+  const clean=String(newName!==undefined?newName:
+    (typeof prompt!=="undefined"?prompt("Novo nome do deck:",d.name):"")||"").trim().slice(0,40);
+  if(!clean)return false;
+  if(S.decks.some(x=>x.id!==id&&x.name.toLowerCase()===clean.toLowerCase())){
+    toast("Já existe um deck chamado “"+clean+"”.");return false;}
+  d.name=clean;persistDecks();renderDeck();toast("Deck renomeado para “"+clean+"”.");
+  return true;
+}
+function deleteDeck(id){
+  ensureDecks();const d=deckById(id);if(!d)return false;
+  if(d.id==="padrao"){toast("O Deck padrão não pode ser excluído.");return false;}
+  if(typeof confirm!=="undefined"&&!confirm("Excluir o deck “"+d.name+"”? As cartas continuam na sua coleção."))return false;
+  S.decks=S.decks.filter(x=>x.id!==id);
+  if(S.activeDeckId===id)S.activeDeckId="padrao";
+  if(editingDeckId===id){editingDeckId=null;editorDraft=null;}
+  persistDecks();renderDeck();toast("Deck “"+d.name+"” excluído.");
+  return true;
+}
+function activateDeck(id){
+  const d=deckById(id);if(!d)return false;
+  if(!validDeckNames(deckCardsOf(d))){
+    toast("“"+d.name+"” ainda não pode ser o ATIVO: monte de "+DECK_MIN+" a "+DECK_MAX+" cartas suas e salve.");
+    return false;}
+  S.activeDeckId=id;persistDecks();renderDeck();
+  toast("Deck ATIVO agora é “"+d.name+"” — é ele que entra nas partidas. 🎴");
+  return true;
+}
+renderDeck=function(){
+  const grid=$("deckGrid");if(!grid||!S)return;
+  ensureV14State();
+  if(!editingDeckId||!deckById(editingDeckId))editingDeckId=S.activeDeckId;
+  const list=$("deckList");
+  if(list){
+    list.innerHTML=S.decks.map(d=>{
+      const cards=deckCardsOf(d),ok=!!validDeckNames(cards),ativo=d.id===S.activeDeckId;
+      return `<div class="deckcard ${ativo?"ativo":""}">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(d.name)}</b>
+        ${ativo?'<span class="ativobadge">ATIVO</span>':""}
+        <span class="note">${cards.length} cartas${ok?"":" · incompleto (precisa de "+DECK_MIN+"–"+DECK_MAX+" suas)"}</span></div>
+        <div class="deckbtns">
+        ${ativo?"":`<button class="gold" onclick="activateDeck('${esc(d.id)}')">Tornar ATIVO</button>`}
+        <button onclick="editDeck('${esc(d.id)}')">Editar</button>
+        ${d.id==="padrao"?"":`<button onclick="renameDeck('${esc(d.id)}')">Renomear</button>
+        <button class="danger" onclick="deleteDeck('${esc(d.id)}')">Excluir</button>`}
+        </div></div>`;
+    }).join("");
+  }
+  const editing=deckById(editingDeckId);
+  const draft=deckDraftNames(),pool=ownedPoolCounts(),comp=deckComposition(draft);
+  const ok=!!validDeckNames(draft);
+  const title=$("deckEditorTitle");
+  if(title)title.textContent="Editando: "+(editing?editing.name:"Deck padrão")+
+    (editing&&editing.id===S.activeDeckId?" (deck ATIVO)":"");
+  $("deckHead").innerHTML="Deck em edição: <span class=\"deckcount "+(ok?"ok":"bad")+"\">"+draft.length+" cartas</span>"+
+    (ok?" — válido para salvar e ativar (mínimo "+DECK_MIN+", máximo "+DECK_MAX+").":
+      draft.length<DECK_MIN?" — faltam "+(DECK_MIN-draft.length)+" para o mínimo de "+DECK_MIN+".":
+      " — confira o máximo de "+DECK_MAX+" e as cópias que você tem.")+
+    " Toque em <b>− tirar</b> para deixar sobressalente e em <b>+ pôr</b> para trazer da coleção.";
+  $("deckSummary").innerHTML=[["Total",comp.total],["Comuns",comp.comum],["Especiais",comp.especial],
+    ["Lendárias",comp.lendaria],["Magias",comp.magia],["Armadilhas",comp.armadilha],
+    ["Golpe no Dragão",comp.golpe],["Expansão",comp.expansao]]
+    .map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("")+
+    `<div class="stat"><button class="gold" ${ok?"":"disabled"} onclick="deckSave()">Salvar deck</button></div>
+     <div class="stat"><button onclick="deckResetDefault()">Restaurar padrão</button></div>`;
+  const counts={};draft.forEach(n=>counts[n]=(counts[n]||0)+1);
+  grid.innerHTML=Object.keys(counts).map(n=>{const c=ALL_CARDS.find(x=>x.n===n);if(!c)return "";
+    return `<div class="ccell"><span class="qty">NO DECK ×${counts[n]}</span>${cardFace(c)}
+      <button class="deckbtn" onclick="deckToggle('${esc(n)}',false)">− tirar do deck</button></div>`;}).join("");
+  const spare=[];
+  Object.keys(pool).forEach(n=>{const left=pool[n]-(counts[n]||0);if(left>0)spare.push([n,left]);});
+  $("deckMissingGrid").innerHTML=spare.length?spare.map(([n,left])=>{const c=ALL_CARDS.find(x=>x.n===n);
+    return `<div class="ccell"><span class="qty">SOBRESSALENTE ×${left}</span>${cardFace(c)}
+      <button class="deckbtn gold" onclick="deckToggle('${esc(n)}',true)">+ pôr no deck</button></div>`;}).join("")
+    :'<p class="note">Nenhuma carta sobressalente: tudo que você tem está neste deck. Compre expansões na loja para ter cartas de sobra.</p>';
+};
+
+/* ================= DISCORD + código de amigo ================= */
+function openDiscord(){
+  const url=(typeof DISCORD_URL!=="undefined"?DISCORD_URL:"")||"";
+  if(!url){toast("Comunidade no Discord · em breve — o convite ainda não foi publicado.");return false;}
+  if(typeof window!=="undefined"&&window.open)window.open(url,"_blank","noopener");
+  return true;
+}
+function renderDiscordBtn(){
+  const b=typeof document!=="undefined"&&$("discordBtn");if(!b)return;
+  const url=(typeof DISCORD_URL!=="undefined"?DISCORD_URL:"")||"";
+  b.textContent=url?"💬 Comunidade no Discord":"💬 Comunidade no Discord · em breve";
+  b.setAttribute("aria-disabled",url?"false":"true");
+  b.title=url?"Abrir a comunidade do Mitorya no Discord":"O convite do Discord ainda não foi publicado";
+}
+function myFriendCode(){
+  if(typeof cloudLogged==="function"&&cloudLogged()&&CLOUD.username)return CLOUD.username;
+  return S?S.playerId:"";
+}
+async function copyOwnCode(){
+  const code=myFriendCode();if(!code)return;
+  try{await navigator.clipboard.writeText(code);toast("Seu código copiado: "+code);}
+  catch(e){if(typeof prompt!=="undefined")prompt("Copie o seu código de amigo:",code);}
+}
+function renderOwnCode(){
+  if(typeof document==="undefined"||!S)return;
+  const logged=typeof cloudLogged==="function"&&cloudLogged();
+  const html=`<span>Seu código de amigo:</span> <code>${esc(myFriendCode())}</code>
+    <button onclick="copyOwnCode()">Copiar código</button>
+    <span class="note">${logged?"É o seu nome de usuário: passe para um amigo adicionar você sem sala.":
+      "Como convidado, este é o seu código local. Com conta, o código vira o seu nome de usuário."}</span>`;
+  document.querySelectorAll(".js-owncode").forEach(e=>{e.innerHTML=html;});
+}
+/* Amigo NUNCA entra sozinho: só por aqui (código), pela busca ou
+   pelo botão manual no histórico. */
+async function addFriendByCode(rawCode){
+  const code=String(rawCode!==undefined?rawCode:(($("friendCodeInput")||{}).value||"")).trim();
+  const fail=msg=>{toast(msg);const b=$("friendCodeMsg");if(b)b.textContent=msg;return {ok:false,reason:msg};};
+  if(!code)return fail("Digite o código (nome de usuário) do seu amigo.");
+  if(typeof cloudLogged!=="function"||!cloudLogged())
+    return fail("Adicionar por código pede conta: entre ou crie sua conta no Perfil. Sem conta, dá para adicionar manualmente pelo histórico depois de uma partida.");
+  const v=validateUsername(code);
+  if(!v.ok)return fail("Código inválido: confira o nome de usuário do seu amigo (3 a 16 letras, números ou _).");
+  if(CLOUD.username&&v.lower===String(CLOUD.username).toLowerCase())
+    return fail("Esse é o seu próprio código — você não pode adicionar você mesmo.");
+  if(!(await cloudInit()))return fail("Não consegui ligar na nuvem agora. Tente de novo.");
+  let doc;
+  try{doc=await CLOUD.db.collection("usernames").doc(v.lower).get();}
+  catch(e){return fail("Não consegui conferir esse código agora. Tente de novo.");}
+  if(!doc.exists||!doc.data().uid)
+    return fail("Jogador não encontrado com o código “"+code+"”. Confira como ele escreveu o nome de usuário.");
+  const uid=doc.data().uid;
+  if(uid===CLOUD.user.uid)return fail("Esse é o seu próprio código — você não pode adicionar você mesmo.");
+  if((CLOUD.cloudFriends||[]).some(f=>f.uid===uid))
+    return fail((doc.data().nome||code)+" já está na sua lista de amigos.");
+  await cloudAddFriend(uid);
+  const b=$("friendCodeMsg");if(b)b.textContent=(doc.data().nome||code)+" adicionado aos seus amigos! 👥";
+  return {ok:true,uid};
+}
+function isAlreadyFriend(h){
+  if(!h||!S)return false;
+  if(h.opponentId&&S.friends.some(f=>f.id===h.opponentId))return true;
+  if(h.opponentCloudUid&&typeof CLOUD!=="undefined"&&(CLOUD.cloudFriends||[]).some(f=>f.uid===h.opponentCloudUid))return true;
+  return false;
+}
+async function addFriendFromHistory(matchId){
+  const h=(S.history||[]).find(x=>x&&String(x.matchId)===String(matchId));
+  if(!h)return {ok:false,reason:"nao-achei"};
+  if(isAlreadyFriend(h)){toast((h.opponent||"Ele")+" já está nos seus amigos.");return {ok:false,reason:"ja-amigo"};}
+  let added=false;
+  if(h.opponentId&&h.opponentId!==S.playerId){
+    saveFriend({id:h.opponentId,name:h.opponent||"Amigo",avatar:h.opponentAvatar||"🧙",avatarPhoto:h.opponentAvatarPhoto||""});
+    added=true;
+  }
+  if(h.opponentCloudUid&&typeof cloudLogged==="function"&&cloudLogged()){
+    await cloudAddFriend(h.opponentCloudUid);added=true;
+  }
+  if(added){toast((h.opponent||"Amigo")+" adicionado aos seus amigos! 👥");renderHistory();renderOnline();}
+  else toast("Não tenho o código desse adversário para adicionar (partida antiga). Peça o nome de usuário dele e adicione por código.");
+  return {ok:added};
+}
+renderHistory=function(){
+  const box=$("historyList");if(!box||!S)return;
+  if(!S.history.length){box.innerHTML='<p class="note">Nenhuma partida registrada ainda. Jogue no Treino, Casual ou Ranqueado, e ela aparece aqui.</p>';return;}
+  const modeTxt={bot:"Treino","2p":"Casual · 2 jogadores (local)",online:"Online"};
+  const seenHist=new Set();
+  const hist=S.history.filter(h=>{if(!h||!h.matchId)return true;if(seenHist.has(h.matchId))return false;seenHist.add(h.matchId);return true;});
+  box.innerHTML=hist.map(h=>{
+    const d=new Date(h.date);
+    const dur=h.duration?Math.floor(h.duration/60)+"min "+String(h.duration%60).padStart(2,"0")+"s":"—";
+    const deckTxt=h.deckName?("meu deck: "+h.deckName):(h.deckOwner||"deck não registrado");
+    const usedTxt=h.deckUsedName&&h.deckUsedName!==h.deckName?(" · deck da partida: "+h.deckUsedName):"";
+    const canAdd=(h.opponentId||h.opponentCloudUid)&&!isAlreadyFriend(h);
+    return `<div class="histrow">
+      <span class="res ${h.result}">${h.result==="win"?"🏆":h.result==="loss"?"💀":"🤝"} ${esc(h.resultTxt||h.result)}</span>
+      <div style="flex:1;min-width:0"><b>vs ${esc(h.opponent)}</b> · ${h.mode==="online"?(h.cloudMode==="ranked"?"🏆 Ranqueado":"🌐 Casual"):(modeTxt[h.mode]||h.mode)}
+        <div class="note">${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} · ${esc(deckTxt)}${esc(usedTxt)} · ${h.turns} turnos · duração ${dur} · +● ${h.credits}</div></div>
+      ${canAdd?`<button class="gold" onclick="addFriendFromHistory('${esc(String(h.matchId||""))}')">Adicionar amigo</button>`:""}
+    </div>`;
+  }).join("");
+};
+
+/* presença com partida (para o botão Espectar) */
+function presencePayload(){
+  return {online:true,nome:S?S.name:"Jogador",quando:Date.now(),inMatch:!!(typeof ON!=="undefined"&&ON.inMatch),
+    peerId:typeof myPeerId==="function"?myPeerId():"",roomCode:(typeof ON!=="undefined"&&ON.roomCode)||"",
+    matchMode:(typeof ON!=="undefined"&&ON.matchMode)||"casual",
+    username:(typeof CLOUD!=="undefined"&&CLOUD.username)||""};
+}
+function cloudPresenceUpdate(){
+  if(typeof CLOUD==="undefined"||!CLOUD.rtdb||!CLOUD.user)return;
+  if(!CLOUD.presenceRef)CLOUD.presenceRef=CLOUD.rtdb.ref("presence/"+CLOUD.user.uid);
+  try{CLOUD.presenceRef.onDisconnect().remove();CLOUD.presenceRef.set(presencePayload());}catch(e){}
+}
+const _cloudPresenceStartP2=cloudPresenceStart;
+cloudPresenceStart=function(){_cloudPresenceStartP2();cloudPresenceUpdate();};
+const _cloudWatchFriendPresenceP2=cloudWatchFriendPresence;
+cloudWatchFriendPresence=function(){
+  if(!CLOUD.rtdb)return;
+  CLOUD.friendPresenceRefs.forEach(r=>r.off());CLOUD.friendPresenceRefs=[];
+  CLOUD.cloudFriends.forEach(f=>{
+    const ref=CLOUD.rtdb.ref("presence/"+f.uid);CLOUD.friendPresenceRefs.push(ref);
+    ref.on("value",snap=>{const v=snap.val();f.online=!!v;f.presence=v||null;renderCloudFriends();});
+  });
+};
+renderCloudFriends=function(){
+  const box=$("cloudFriendsList");if(!box)return;
+  renderOwnCode();
+  if(!cloudConfigured()){box.innerHTML='<p class="note">☁️ Nuvem não configurada ainda.</p>';return;}
+  if(!cloudLogged()){box.innerHTML='<p class="note">Entre na sua conta para adicionar amigos pelo código (nome de usuário), ver quem está online e convidar direto.</p>';return;}
+  if(!CLOUD.cloudFriends.length){box.innerHTML='<p class="note">Nenhum amigo na conta ainda. Adicione pelo código acima — ninguém entra sozinho depois de uma partida.</p>';return;}
+  box.innerHTML=CLOUD.cloudFriends.map(f=>{
+    const pres=f.presence||null,inMatch=!!(pres&&pres.inMatch&&pres.peerId);
+    return `<div class="friendrow">
+    <div class="pava">${avatarInnerHTML(f.avatarPhoto,f.avatar)}</div>
+    <div style="flex:1;min-width:0"><b>${esc(f.nome||"Amigo")}</b>
+    <div class="note"><span class="presence ${f.online?"on":""}"></span> ${inMatch?"em partida agora"+(pres.matchMode==="ranked"?" (ranqueada, espectador com atraso de ~10s)":""):f.online?"online agora":"offline"} · 🏆 ${f.pontosRanked||1000} pontos</div></div>
+    ${inMatch?`<button class="gold" onclick="spectatePeer('${esc(pres.peerId)}','${esc(f.nome||"Amigo")}','${esc(pres.matchMode||"casual")}')">👁 Espectar</button>`:""}
+    <button class="gold" onclick="cloudInviteFriend('${esc(f.uid)}')">⚔ Convidar</button>
+    <button onclick="cloudViewProfile('${esc(f.uid)}')">Perfil</button>
+    <button class="danger" onclick="cloudRemoveFriend('${esc(f.uid)}')">Remover</button></div>`;}).join("");
+};
+renderOnline=function(){
+  const box=$("friendsList");if(!box||!S)return;
+  renderOwnCode();
+  const code=$("myPlayerCode");if(code)code.textContent=myFriendCode();
+  if(!S.friends.length){
+    box.innerHTML='<p class="note">Nenhum amigo salvo ainda. Amigo não entra sozinho: adicione pelo código, pela busca ou pelo botão “Adicionar amigo” no histórico depois de uma partida.</p>';
+    return;
+  }
+  box.innerHTML=S.friends.map(f=>{
+    const pres=ON.presence[f.id];
+    const online=pres===true||!!(pres&&pres.online);
+    const inMatch=!!(pres&&pres.inMatch);
+    const presTxt=inMatch?"em partida agora":online?"online agora":pres===false?"offline":"presença não conferida";
+    const last=f.lastPlayed?new Date(f.lastPlayed).toLocaleDateString("pt-BR"):"—";
+    return `<div class="friendrow">
+      <div class="pava">${avatarInnerHTML(f.avatarPhoto,f.avatar)}</div>
+      <div style="flex:1;min-width:0"><b>${esc(f.name)}</b>
+        <div class="note"><span class="presence ${online?"on":""}"></span> ${presTxt} · último jogo: ${last} · contra ele: ${f.wins||0}V ${f.losses||0}D ${f.draws||0}E</div></div>
+      ${inMatch?`<button class="gold" onclick="spectatePeer('mitorya-${esc(f.id)}','${esc(f.name)}','${esc((pres&&pres.matchMode)||"casual")}')">👁 Espectar</button>`:""}
+      <button class="gold" onclick="inviteFriend('${esc(f.id)}')">⚔ Convidar para partida</button>
+      <button class="danger" onclick="removeFriend('${esc(f.id)}')">Remover</button>
+    </div>`;
+  }).join("");
+};
+refreshPresence=function(manual){
+  initOnline();
+  if(!ON.peerReady){if(manual)toast("Conectando ao serviço online… tente de novo em alguns segundos.");return;}
+  S.friends.forEach(f=>{
+    let done=false;
+    const conn=ON.peer.connect("mitorya-"+f.id,{reliable:true,metadata:{kind:"presence",from:myIdentity()}});
+    const finish=on=>{if(done)return;done=true;ON.presence[f.id]=on;renderOnline();try{conn.close();}catch(e){}};
+    const timer=setTimeout(()=>finish(false),4500);
+    conn.on("open",()=>{try{conn.send({type:"ping",from:myIdentity()});}catch(e){}});
+    conn.on("data",d=>{if(d&&d.type==="pong"){clearTimeout(timer);finish(d.presence||true);}});
+    conn.on("error",()=>{clearTimeout(timer);finish(false);});
+  });
+  if(manual)toast("Conferindo quem está online…");
+};
+
+/* ================= ESPECTADOR =================
+   Durante a partida online, cada jogador registra um log público
+   de eventos (sequência + snapshot público redigido) a cada
+   estado que circula. Quem especta conecta no PeerJS do amigo,
+   recebe o histórico validado, reconstrói o tabuleiro aplicando
+   os snapshots em ordem e depois recebe os eventos ao vivo.
+   Só informação pública: mãos viram contagem, Unidades ocultas e
+   Armadilhas viradas continuam mascaradas, deck é só contagem.
+   Ranqueado: eventos segurados ~10s antes de sair. */
+ON.spectators=ON.spectators||[];
+ON.publicLog=ON.publicLog||[];
+ON.specSeq=ON.specSeq||0;
+ON.spectating=false;
+const SPEC={active:false,conn:null,lastSeq:0,peerId:"",label:"",matchMode:"casual",queue:Promise.resolve()};
+function specDelayMs(mode){return mode==="ranked"?SPEC_DELAY_RANKED_MS:0;}
+function publicStateSnapshot(){
+  if(!G)return null;
+  const hidden=new Set();
+  G.players.forEach(pl=>{
+    pl.hand.forEach(c=>{if(c&&c.n&&c.n!=="Carta oculta")hidden.add(c.n);});
+    pl.units.forEach(u=>{if(u&&!u.faceUp&&u.n&&u.n!=="Unidade oculta")hidden.add(u.n);});
+    pl.traps.forEach(t=>{if(t&&!t.revealed&&t.n&&t.n!=="Armadilha oculta")hidden.add(t.n);});
+  });
+  (G.deck||[]).forEach(c=>{if(c&&c.n&&c.n!=="Carta oculta")hidden.add(c.n);});
+  const names=[...hidden].sort((a,b)=>b.length-a.length);
+  const sanitize=line=>{
+    let s=String(line);
+    names.forEach(n=>{s=s.split(n).join("uma carta oculta");});
+    s=s.replace(/devolveu .+ ao fundo/,"devolveu uma carta ao fundo");
+    return s;
+  };
+  const myIdx=typeof ON!=="undefined"?ON.myIndex:0;
+  return {
+    mode:"online",spectator:true,
+    deck:(G.deck||[]).map((c,i)=>({n:"Carta oculta",t:"oculta",id:-(i+1)})),
+    deckNames:[],playerDeck:[],opponentDeck:[],deckCount:(G.deck||[]).length,
+    deckOwner:G.deckOwner,starter:G.starter,dragon:JSON.parse(JSON.stringify(G.dragon)),
+    cfg:G.cfg?{...G.cfg}:undefined,turn:G.turn,current:G.current,phase:G.phase,
+    over:!!G.over,winner:G.winner===undefined?null:G.winner,
+    summoned:!!G.summoned,summonCount:G.summonCount||0,effectUsed:!!G.effectUsed,
+    firstTurnDone:!!G.firstTurnDone,log:(G.log||[]).map(sanitize),
+    _startedAt:G._startedAt||ON.startedAt||0,matchId:G.matchId||null,
+    surrenderedBy:G.surrenderedBy===undefined?null:G.surrenderedBy,
+    pendingDragonStrikes:[],strikeSeq:0,
+    players:G.players.map((pl,p)=>({
+      name:pl.name,hp:pl.hp,dragonBlessing:!!pl.dragonBlessing,
+      avatar:p===myIdx?(S?S.avatar:"🧙"):(ON.oppAvatar||"👹"),
+      avatarPhoto:p===myIdx?(S?S.avatarPhoto||"":""):(ON.oppAvatarPhoto||""),
+      heldGolpes:(pl.heldGolpes||[]).map(cloneCard),
+      hand:pl.hand.map((c,i)=>({n:"Carta oculta",t:"oculta",id:-(1000+p*100+i)})),
+      units:pl.units.map(u=>{
+        if(!u)return null;
+        if(u.faceUp)return cloneCard(u);
+        return {n:"Unidade oculta",t:"unidade",r:"comum",c:"Criatura",atk:0,def:0,faceUp:false,
+          justSummoned:!!u.justSummoned,attacked:!!u.attacked,id:u.id};
+      }),
+      traps:pl.traps.map(t=>{
+        if(!t)return null;
+        if(t.revealed)return cloneCard(t);
+        return {n:"Armadilha oculta",t:"armadilha",revealed:false,id:t.id};
+      })
+    }))
+  };
+}
+function recordPublicEvent(kind){
+  if(!G||G.mode!=="online"||!ON.inMatch||SPEC.active)return null;
+  const ev={seq:++ON.specSeq,ts:Date.now(),kind:kind||"state",
+    matchMode:ON.matchMode||"casual",state:publicStateSnapshot()};
+  ON.publicLog.push(ev);
+  if(ON.publicLog.length>600)ON.publicLog=ON.publicLog.slice(-600);
+  broadcastToSpectators(ev);
+  return ev;
+}
+function resetPublicLog(){ON.publicLog=[];ON.specSeq=0;}
+function broadcastToSpectators(ev){
+  if(!ON.spectators.length)return;
+  const delay=specDelayMs(ev.matchMode);
+  const send=()=>{
+    ON.spectators=ON.spectators.filter(c=>c&&c.open!==false);
+    ON.spectators.forEach(c=>{try{c.send({type:"spec-event",event:ev});}catch(e){}});
+  };
+  if(delay>0)setTimeout(send,delay);else send();
+}
+function handleSpectateRequest(conn,data){
+  if(!ON.inMatch||!G||G.mode!=="online"){
+    try{conn.send({type:"spec-refused",reason:"Esse jogador não está em partida agora."});}catch(e){}
+    return false;
+  }
+  if(!ON.spectators.includes(conn))ON.spectators.push(conn); /* espectadores ilimitados */
+  conn.on("close",()=>{ON.spectators=ON.spectators.filter(c=>c!==conn);});
+  conn.on("error",()=>{ON.spectators=ON.spectators.filter(c=>c!==conn);});
+  const delay=specDelayMs(ON.matchMode);
+  const cutoff=Date.now()-delay;
+  const events=ON.publicLog.filter(ev=>ev.ts<=cutoff);
+  try{conn.send({type:"spec-history",events,matchMode:ON.matchMode||"casual",delayMs:delay,
+    names:G.players.map(p=>p.name)});}catch(e){}
+  return true;
+}
+function rebuildSpectatorState(events){
+  let state=null,lastSeq=0;
+  (events||[]).slice().sort((a,b)=>a.seq-b.seq).forEach(ev=>{
+    if(ev&&ev.state&&ev.seq>lastSeq){state=JSON.parse(JSON.stringify(ev.state));lastSeq=ev.seq;}
+  });
+  return {state,lastSeq};
+}
+function applySpectatorState(state){
+  if(!state)return;
+  G=state;G.rng=Math.random;G.spectator=true;
+  sel=null;sacSel=[];descCard=null;animLock=false;
+  if(typeof document!=="undefined"){
+    const app=$("screenApp"),match=$("screenMatch");
+    if(app)app.classList.remove("on");if(match)match.classList.add("on");
+    const es=$("endScreen");if(es)es.classList.remove("on");
+    renderSpecBanner();render();
+  }
+}
+function renderSpecBanner(){
+  const b=typeof document!=="undefined"&&$("specBanner");if(!b)return;
+  if(!SPEC.active){b.innerHTML="";return;}
+  const names=G&&G.players?G.players.map(p=>p.name).join(" × "):SPEC.label;
+  b.innerHTML=`<span>👁 Espectando ${esc(names)}${SPEC.matchMode==="ranked"?" · ranqueada com atraso de ~10s":""} · só informações públicas</span>
+    <button class="gold" onclick="exitSpectator()">Sair</button>`;
+}
+function spectatePeer(peerId,label,mode){
+  initOnline();
+  if(typeof Peer==="undefined"){toast("Online indisponível: sem biblioteca de conexão.");return false;}
+  if(!ON.peerReady){toast("Conectando ao serviço online… tente de novo em alguns segundos.");
+    setTimeout(()=>spectatePeer(peerId,label,mode),1200);return false;}
+  exitSpectator(true);
+  SPEC.peerId=peerId;SPEC.label=label||"amigo";SPEC.matchMode=mode||"casual";SPEC.lastSeq=0;
+  const conn=ON.peer.connect(peerId,{reliable:true,metadata:{kind:"spectate",from:myIdentity()}});
+  SPEC.conn=conn;
+  toast("Conectando para espectar "+SPEC.label+"…");
+  conn.on("open",()=>{try{conn.send({type:"spectate-request",from:myIdentity()});}catch(e){}});
+  conn.on("data",data=>{
+    if(!data||typeof data!=="object")return;
+    if(data.type==="spec-history"){
+      SPEC.active=true;ON.spectating=true;SPEC.matchMode=data.matchMode||SPEC.matchMode;
+      if(typeof document!=="undefined")document.body.classList.add("spectating");
+      const rebuilt=rebuildSpectatorState(data.events||[]);
+      SPEC.lastSeq=rebuilt.lastSeq;
+      if(rebuilt.state)applySpectatorState(rebuilt.state);
+      else toast("Partida encontrada! Aguardando o próximo evento público…");
+      renderSpecBanner();
+    }else if(data.type==="spec-event"&&data.event){
+      if(!SPEC.active||data.event.seq<=SPEC.lastSeq)return;
+      SPEC.lastSeq=data.event.seq;
+      applySpectatorState(JSON.parse(JSON.stringify(data.event.state)));
+    }else if(data.type==="spec-refused"){
+      toast(data.reason||"Não deu para espectar essa partida.");exitSpectator(true);
+    }
+  });
+  conn.on("close",()=>{if(SPEC.active)toast("A transmissão do espectador encerrou.");});
+  conn.on("error",()=>{toast("Não consegui conectar para espectar. Confira se ele ainda está em partida.");});
+  return true;
+}
+function exitSpectator(silent){
+  const was=SPEC.active;
+  if(SPEC.conn){try{SPEC.conn.close();}catch(e){}SPEC.conn=null;}
+  SPEC.active=false;ON.spectating=false;SPEC.lastSeq=0;
+  if(typeof document!=="undefined"){
+    document.body.classList.remove("spectating");
+    const b=$("specBanner");if(b)b.innerHTML="";
+    const es=$("endScreen");if(es)es.classList.remove("on");
+  }
+  if(was&&!silent)showView("online");
+}
+/* espectador não joga: sem avançar/render-se/mão/emote/recompensa */
+const _isHumanTurnP2=isHumanTurn;
+isHumanTurn=function(){return !SPEC.active&&_isHumanTurnP2();};
+const _awardMatchP2=awardMatch;
+awardMatch=function(){if(SPEC.active)return "";return _awardMatchP2();};
+const _maybeEndScreenP2=maybeEndScreen;
+maybeEndScreen=function(){if(SPEC.active)return;return _maybeEndScreenP2();};
+const _surrenderMatchP2=surrenderMatch;
+surrenderMatch=function(){if(SPEC.active){exitSpectator();return;}return _surrenderMatchP2();};
+const _advanceBtnP2=advanceBtn;
+advanceBtn=function(){if(SPEC.active)return;return _advanceBtnP2();};
+const _sendEmoteP2=sendEmote;
+sendEmote=function(id){if(SPEC.active)return;return _sendEmoteP2(id);};
+const _renderActionsP2=renderActions;
+renderActions=function(){
+  if(SPEC.active){
+    const box=$("actions");if(box)box.innerHTML="";
+    const adv=$("advBtn");if(adv)adv.disabled=true;
+    const sur=$("surrenderBtn");if(sur)sur.disabled=true;
+    hint(G&&G.over?"Fim da partida espectada. Aperte Sair para voltar.":
+      "👁 Espectando: você vê só as informações públicas (vida, campo revelado, tamanhos de mão/deck e registro).");
+    return;
+  }
+  return _renderActionsP2();
+};
+const _goHomeP2=goHome;
+goHome=function(){if(SPEC.active){exitSpectator();return;}return _goHomeP2();};
+/* registro do log público nos pontos onde o estado já circula */
+const _broadcastOnlineStateP2=broadcastOnlineState;
+broadcastOnlineState=function(isCoin){
+  const r=_broadcastOnlineStateP2(isCoin);
+  recordPublicEvent(isCoin?"coin":"state");
+  return r;
+};
+const _applyOnlineStateP2=applyOnlineState;
+applyOnlineState=function(state,isCoin){
+  const r=_applyOnlineStateP2(state,isCoin);
+  Promise.resolve(r).then(()=>{if(ON.inMatch&&G&&G.mode==="online")recordPublicEvent(isCoin?"coin":"state");});
+  return r;
+};
+const _startOnlineMatchHostP2=startOnlineMatchHost;
+startOnlineMatchHost=function(){
+  resetPublicLog();
+  const r=_startOnlineMatchHostP2();
+  if(G){G.myDeckName=activeDeckName();G.oppDeckName=ON.oppDeckName||"Deck do adversário";}
+  recordPublicEvent("coin");
+  cloudPresenceUpdate();
+  return r;
+};
+const _guestReceiveMessageP2=guestReceiveMessage;
+guestReceiveMessage=function(data){
+  const r=_guestReceiveMessageP2(data);
+  if(data&&data.type==="accepted"){
+    resetPublicLog();
+    if(data.from){ON.oppDeckName=data.from.deckName||ON.oppDeckName;ON.oppUsername=data.from.username||"";}
+    cloudPresenceUpdate();
+  }
+  if(data&&data.type==="leave")cloudPresenceUpdate();
+  return r;
+};
+const _leaveOnlineMatchP2=leaveOnlineMatch;
+leaveOnlineMatch=function(notify){
+  const r=_leaveOnlineMatchP2(notify);
+  ON.spectators.forEach(c=>{try{c.send({type:"spec-refused",reason:"A partida encerrou."});c.close();}catch(e){}});
+  ON.spectators=[];resetPublicLog();cloudPresenceUpdate();
+  return r;
+};
+const _startUIP2=startUI;
+startUI=function(mode){
+  const r=_startUIP2(mode);
+  if(G){G.myDeckName=activeDeckName();G.oppDeckName=mode==="bot"?"Deck do robô":"Deck do Jogador 2";}
+  return r;
+};
+
+/* ================= LOJA EM ABAS + PRÉVIA + NOVIDADES ================= */
+const SHOP_TABS=[
+ {id:"novidades",label:"✨ Novidades"},
+ {id:"pacotes",label:"🎴 Pacotes"},
+ {id:"cartas",label:"🂠 Cartas"},
+ {id:"emotes",label:"😂 Emotes"},
+ {id:"avatares",label:"🧙 Avatares"},
+ {id:"tabuleiros",label:"🌌 Tabuleiros"},
+ {id:"versos",label:"🎴 Versos de cartas"},
+];
+let shopTab="novidades";
+function setShopTab(id){
+  if(!SHOP_TABS.some(t=>t.id===id))id="novidades";
+  shopTab=id;
+  if(typeof document!=="undefined"){
+    document.querySelectorAll("[data-shoptab]").forEach(b=>b.classList.toggle("on",b.dataset.shoptab===id));
+    document.querySelectorAll("[data-shoppanel]").forEach(p=>p.classList.toggle("on",p.dataset.shoppanel===id));
+  }
+  renderShopTabs();
+}
+function novidadesItems(build){
+  const b=build||CURRENT_BUILD;
+  const items=[];
+  PACKS.filter(p=>p.novidade&&p.build===b).forEach(p=>items.push({type:"pack",id:p.id,n:p.n,icon:p.icon,img:p.img||"",price:p.price,tab:"pacotes"}));
+  COSMETICS.filter(c=>c.novidade&&c.build===b).forEach(c=>items.push({type:"cosmetic",id:c.id,n:c.n,icon:c.icon,img:c.img||"",price:c.price,
+    tab:c.kind==="emote"?"emotes":c.kind==="avatar"?"avatares":c.kind==="board"?"tabuleiros":c.kind==="cardback"?"versos":"novidades"}));
+  ALL_CARDS.filter(c=>c.novidade&&c.build===b&&c.set!=="base").forEach(c=>items.push({type:"card",id:c.n,n:c.n,icon:"🂠",img:c.img||"",price:PRICE(c),tab:"cartas"}));
+  return items;
+}
+function itemImgHTML(img,icon,cls){
+  return `${img?`<img class="${cls||"cosimg"}" src="${esc(img)}" alt="" onerror="this.remove()">`:""}<div class="big">${icon||"✨"}</div>`;
+}
+function renderHomeNovidades(){
+  const box=typeof document!=="undefined"&&$("homeNovidades");if(!box)return;
+  const items=novidadesItems();
+  box.innerHTML=items.length?items.map(it=>`
+    <div class="novcard panel" onclick="openNovidade('${it.type}','${esc(it.id)}','${it.tab}')">
+      <div class="novart">${itemImgHTML(it.img,it.icon)}<span class="novbadge">NOVIDADE ${CURRENT_BUILD}</span></div>
+      <b>${esc(it.n)}</b><div class="note">● ${it.price} · toque para ver na loja</div>
+    </div>`).join("")
+    :'<p class="note">Nenhuma novidade nesta build.</p>';
+}
+function openNovidade(type,id,tab){
+  showView("shop");setShopTab(tab||"novidades");
+  if(type==="pack")openShopPreviewPack(id);
+  else if(type==="card")openShopPreviewCard(id);
+  else openShopPreviewCosmetic(id);
+}
+function packCardHTML(p){
+  return `<div class="packcard panel" onclick="openShopPreviewPack('${p.id}')">
+    <div class="packart">${itemImgHTML(p.img,p.icon)}${p.novidade&&p.build===CURRENT_BUILD?'<span class="novbadge">NOVIDADE '+CURRENT_BUILD+'</span>':""}</div>
+    <b>${esc(p.n)}</b><p class="note">${esc(p.desc)}</p>
+    <div class="price">● ${p.price}</div>
+    <button class="gold" onclick="event.stopPropagation();openShopPreviewPack('${p.id}')">Ver e abrir</button></div>`;
+}
+function cosmeticCardHTML(c){
+  const eq=S.cosmetics.equipped;
+  const owned=ownsCosmetic(c.id);
+  const equipped=c.kind==="emote"?eq.emotes.includes(c.id):eq[c.kind]===c.id;
+  const kindName={emote:"Emote (equipe até 4)",avatar:"Avatar",frame:"Moldura das cartas",board:"Tabuleiro",victory:"Efeito de vitória",cardback:"Verso de carta"};
+  return `<div class="coscards" onclick="openShopPreviewCosmetic('${c.id}')">
+    ${c.img?`<img class="cosimg" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}
+    <div class="big">${c.icon}</div><b>${esc(c.n)}</b>
+    ${c.novidade&&c.build===CURRENT_BUILD?'<span class="novbadge">NOVIDADE '+CURRENT_BUILD+'</span>':""}
+    <div class="note">${kindName[c.kind]||c.kind}${equipped?" · equipado ✓":owned?" · seu":""}</div>
+    <button class="${owned?"primary":"gold"}" onclick="event.stopPropagation();openShopPreviewCosmetic('${c.id}')">${owned?(equipped?"Equipado ✓":"Equipar"):"Comprar · ● "+c.price}</button></div>`;
+}
+function renderShopTabs(){
+  if(typeof document==="undefined"||!S)return;
+  ensureV14State();
+  const nov=$("shopNovidadesGrid");
+  if(nov){
+    const items=novidadesItems();
+    nov.innerHTML=items.length?items.map(it=>`
+      <div class="novcard panel" onclick="openNovidade('${it.type}','${esc(it.id)}','${it.tab}')">
+        <div class="novart">${itemImgHTML(it.img,it.icon)}<span class="novbadge">NOVIDADE ${CURRENT_BUILD}</span></div>
+        <b>${esc(it.n)}</b><div class="note">● ${it.price} · toque para ver grande e confirmar</div>
+      </div>`).join(""):'<p class="note">Nenhuma novidade nesta build.</p>';
+  }
+  const packs=$("shopPacksGrid");
+  if(packs)packs.innerHTML=PACKS.map(packCardHTML).join("");
+  const byKind=(id,kinds)=>{
+    const g=$(id);if(!g)return;
+    g.innerHTML=COSMETICS.filter(c=>kinds.includes(c.kind)).map(cosmeticCardHTML).join("");
+  };
+  byKind("shopEmotesGrid",["emote","victory"]);
+  byKind("shopAvataresGrid",["avatar"]);
+  byKind("shopTabuleirosGrid",["board","frame"]);
+  byKind("shopVersosGrid",["cardback"]);
+}
+renderCosmetics=function(){renderShopTabs();};
+/* prévia grande: Confirmar compra / Cancelar; se já tem, Equipar */
+function shopPreviewModal(inner,buttons){
+  appModal(`<div class="shoppreview">${inner}
+    <div class="modalbtns" style="justify-content:center">${buttons}
+    <button onclick="closeAppModal()">Cancelar</button></div></div>`);
+}
+function openShopPreviewCosmetic(id){
+  ensureV14State();const c=cosmeticById(id);if(!c)return;
+  const owned=ownsCosmetic(id);
+  const eq=S.cosmetics.equipped;
+  const equipped=c.kind==="emote"?eq.emotes.includes(id):eq[c.kind]===id;
+  let demo="";
+  if(c.kind==="avatar")demo=`<div class="demoava">${c.img?`<img src="${esc(c.img)}" alt="" style="width:min(200px,60vw);border-radius:50%" onerror="this.remove()">`:""}${c.icon}</div>`;
+  else if(c.kind==="board")demo=`<div class="demoboard ${c.id}">${c.img?`<img src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}<span>${c.icon}</span></div>`;
+  else if(c.kind==="cardback")demo=`<div class="demoverso"><div class="card back ${c.id}" style="width:100%;height:100%"><div class="inner">${c.img?`<img class="versoimg" src="${esc(c.img)}" alt="" onerror="this.remove()">`:""}<div class="ring">${DRAGON_SVG}</div><div class="blbl">Mitorya</div></div></div></div>`;
+  else if(c.kind==="emote"||c.kind==="victory")demo=`<div class="demoemote">${c.img?`<img src="${esc(c.img)}" alt="" style="width:min(180px,55vw)" onerror="this.remove()">`:""}${c.icon}</div>`;
+  else demo=`<div class="demoava">${c.icon}</div>`;
+  const kindName={emote:"Emote",avatar:"Avatar",frame:"Moldura das cartas",board:"Tabuleiro",victory:"Efeito de vitória",cardback:"Verso de carta"};
+  shopPreviewModal(
+    `<h2>${esc(c.n)}</h2><div class="bigdemo">${demo}</div>
+     <p class="note">${kindName[c.kind]||c.kind}${c.novidade&&c.build===CURRENT_BUILD?" · novidade da "+CURRENT_BUILD:""}</p>
+     <p>${owned?(equipped?"Você já tem e está <b>equipado</b>.":"Você já tem este item."):`Preço: <b style="color:var(--gold)">● ${c.price}</b> · seu saldo: ● ${S.credits.toLocaleString("pt-BR")}`}</p>`,
+    owned?`<button class="gold" onclick="equipCosmetic('${c.id}');closeAppModal()">${equipped?"Tirar / trocar":"Equipar"}</button>`
+         :`<button class="gold" onclick="confirmShopCosmetic('${c.id}')">Confirmar compra</button>`);
+}
+function confirmShopCosmetic(id){
+  const c=cosmeticById(id);if(!c)return;
+  if(S.credits<c.price&&!ownsCosmetic(id)){
+    toast("Créditos insuficientes: "+c.n+" custa ● "+c.price+" e você tem ● "+S.credits+".");
+    return;
+  }
+  closeAppModal();buyCosmetic(id); /* nuvem confere o patrimônio quando logado */
+}
+function openShopPreviewCard(name){
+  const c=cardByName(name);if(!c)return;
+  const q=S.owned[c.n]||0,p=PRICE(c),capped=q>=SHOP_CAP;
+  shopPreviewModal(
+    `<h2>${esc(c.n)}</h2><div class="bigdemo"><div class="mc">${cardFace(c)}</div></div>
+     <p class="note">${rarityLabel(c.r)} · ${SETS[c.set].n}${q?" · você tem ×"+q+"/"+SHOP_CAP:""}</p>
+     <p>${esc(c.txt||"Sem efeito.")}</p>
+     <p>${capped?"Limite de "+SHOP_CAP+" cópias atingido.":`Preço: <b style="color:var(--gold)">● ${p}</b> · seu saldo: ● ${S.credits.toLocaleString("pt-BR")}`}</p>`,
+    capped?"":`<button class="gold" onclick="closeAppModal();doBuy('${esc(c.n)}')">Confirmar compra</button>`);
+}
+function openShopPreviewPack(id){
+  const p=packById(id);
+  shopPreviewModal(
+    `<h2>${p.icon} ${esc(p.n)}</h2>
+     <div class="bigdemo"><div class="demoava">${p.img?`<img src="${esc(p.img)}" alt="" style="width:min(220px,65vw);border-radius:16px" onerror="this.remove()">`:""}${p.icon}</div></div>
+     <p>${esc(p.desc)}</p>
+     <p>Preço: <b style="color:var(--gold)">● ${p.price}</b> · seu saldo: ● ${S.credits.toLocaleString("pt-BR")}</p>`,
+    `<button class="gold" onclick="closeAppModal();buyPack('${p.id}')">Confirmar compra</button>`);
+}
+/* sorteio de pacote generalizado (raridades + cosmético) */
+function drawPackCardWeighted(rng,ownedMap,weights){
+  rng=rng||Math.random;
+  let pool=packEligible(ownedMap);
+  if(weights)pool=pool.filter(c=>weights[c.r]);
+  if(!pool.length)pool=packEligible(ownedMap);
+  if(!pool.length)return null;
+  const w=c=>weights?(weights[c.r]||0):(PACK_WEIGHT[c.r]||PACK_WEIGHT.comum);
+  const total=pool.reduce((a,c)=>a+w(c),0);
+  if(!total)return pool[0];
+  let roll=rng()*total;
+  for(const c of pool){roll-=w(c);if(roll<0)return c;}
+  return pool[pool.length-1];
+}
+function rollPackRewards(pack,ownedMap,cosmeticsOwned,rng){
+  rng=rng||Math.random;
+  const sim={...(ownedMap||{})},cards=[];
+  for(const slot of pack.cards){
+    const c=drawPackCardWeighted(rng,sim,slot.weights);
+    if(!c)break;
+    cards.push(c);sim[c.n]=(sim[c.n]||0)+1;
+  }
+  let cosmetic=null,creditsBack=0;
+  if(pack.cosmetic&&rng()<pack.cosmetic.chance){
+    const pool=COSMETICS.filter(c=>c.price>0&&c.price<=pack.cosmetic.maxPrice&&
+      !(cosmeticsOwned||[]).includes(c.id));
+    if(pool.length)cosmetic=pool[Math.floor(rng()*pool.length)];
+    else creditsBack=50;
+  }
+  return {cards,cosmetic,creditsBack,ownedAfter:sim};
+}
+function showPackReveal(pack,rewards,credits){
+  const parts=rewards.cards.map(c=>`<div class="mc">${cardFace(c)}</div>`).join("")+
+    (rewards.cosmetic?`<div class="mc"><div class="coscards"><div class="big">${rewards.cosmetic.icon}</div><b>${esc(rewards.cosmetic.n)}</b><div class="note">cosmético novo!</div></div></div>`:"");
+  appModal(`<h2>${pack.icon} ${esc(pack.n)} aberto!</h2>
+    <div class="reveal">${parts}</div>
+    <p>${rewards.cards.map(c=>"<b>"+esc(c.n)+"</b> ("+rarityLabel(c.r).toLowerCase()+")").join(" · ")}
+    ${rewards.cosmetic?" · cosmético <b>"+esc(rewards.cosmetic.n)+"</b> entrou na sua coleção (equipe na loja)":""}
+    ${rewards.creditsBack?" · +● "+rewards.creditsBack+" de volta (você já tem os cosméticos deste pacote)":""}
+    entraram na sua coleção. Saldo: ● ${credits.toLocaleString("pt-BR")}.</p>
+    <div class="modalbtns"><button class="gold" onclick="buyPack('${pack.id}')">Abrir outro (● ${pack.price})</button>
+    <button class="primary" onclick="closeAppModal();showView('collection')">Ver minha coleção</button>
+    <button onclick="closeAppModal()">Fechar</button></div>`);
+}
+buyPack=function(packId){
+  const pack=packById(packId||"expansao");
+  if(typeof playSfx==="function")playSfx("pacote-abrir");
+  if(typeof cloudLogged==="function"&&cloudLogged()){
+    let rewards=null;
+    cloudTransact(priv=>{
+      priv.owned=priv.owned||{};
+      priv.cosmetics=priv.cosmetics||{owned:[],equipped:{emotes:[]}};
+      if((priv.credits||0)<pack.price)return {ok:false,reason:"sem-creditos"};
+      rewards=rollPackRewards(pack,priv.owned,priv.cosmetics.owned,Math.random);
+      if(rewards.cards.length<pack.cards.length)return {ok:false,reason:"colecao-completa"};
+      priv.credits-=pack.price-rewards.creditsBack;
+      priv.owned=rewards.ownedAfter;
+      if(rewards.cosmetic)priv.cosmetics.owned.push(rewards.cosmetic.id);
+      return {ok:true,credits:priv.credits};
+    }).then(r=>{
+      if(!r.ok){toast(r.reason==="sem-creditos"?"Créditos insuficientes na conta para o "+pack.n+".":"Coleção completa no limite. Nada foi cobrado.");renderApp();return;}
+      renderApp();showPackReveal(pack,rewards,r.credits);
+    });
+    return;
+  }
+  if(S.credits<pack.price){
+    appModal(`<h2>Créditos insuficientes 😢</h2>
+      <p>O ${esc(pack.n)} custa ● ${pack.price} e você tem ● ${S.credits.toLocaleString("pt-BR")}.</p>
+      <p class="note">Vença partidas Casual ou Ranqueado (+150) ou resgate o bônus do dia, missões e eventos na tela inicial. Treino não rende créditos.</p>
+      <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('modes')">⚔ Jogar e ganhar créditos</button>
+      <button onclick="closeAppModal()">Voltar</button></div>`);
+    return;
+  }
+  ensureV14State();
+  const rewards=rollPackRewards(pack,S.owned,S.cosmetics.owned,Math.random);
+  if(rewards.cards.length<pack.cards.length){
+    appModal(`<h2>Coleção completa no limite 🎉</h2>
+      <p>Quase todas as cartas já estão com ${SHOP_CAP} cópias, então o pacote não tem cartas para sortear. Nada foi cobrado.</p>
+      <div class="modalbtns"><button class="primary" onclick="closeAppModal()">Fechar</button></div>`);
+    return;
+  }
+  S.credits-=pack.price-rewards.creditsBack;
+  S.owned=rewards.ownedAfter;
+  if(rewards.cosmetic)S.cosmetics.owned.push(rewards.cosmetic.id);
+  saveState();renderApp();
+  showPackReveal(pack,rewards,S.credits);
+};
+/* verso equipado muda o design das cartas viradas */
+const _cardBackP2=cardBack;
+cardBack=function(label,onclick,opts){
+  opts=opts||{};
+  const eq=S&&S.cosmetics&&S.cosmetics.equipped?S.cosmetics.equipped.cardback:"";
+  const item=eq?cosmeticById(eq):null;
+  const extra=(opts.extraCls||"")+(eq?" "+eq:"");
+  let html=_cardBackP2(label,onclick,{...opts,extraCls:extra});
+  if(item&&item.img)html=html.replace('<div class="inner">',
+    `<div class="inner"><img class="versoimg" src="${esc(item.img)}" alt="" onerror="this.remove()">`);
+  return html;
+};
+const _applyCosmeticsP2=applyCosmetics;
+applyCosmetics=function(){
+  _applyCosmeticsP2();
+  if(!S||typeof document==="undefined")return;
+  const eq=S.cosmetics.equipped;
+  const board=$("board");
+  if(board){board.classList.remove("board-nebulosa");if(eq.board==="board-nebulosa")board.classList.add("board-nebulosa");}
+};
+const _renderAppP2=renderApp;
+renderApp=function(){
+  const r=_renderAppP2();
+  renderDiscordBtn();renderOwnCode();renderHomeNovidades();
+  return r;
+};
+if(typeof document!=="undefined"){
+  document.addEventListener("DOMContentLoaded",()=>{
+    renderDiscordBtn();renderOwnCode();renderHomeNovidades();setShopTab(shopTab);
+  });
+}
+if(typeof module!=="undefined"&&module.exports){
+  Object.assign(module.exports,{
+    CURRENT_BUILD,PACKS,packById,SHOP_TABS,novidadesItems,rollPackRewards,drawPackCardWeighted,
+    ensureDecks,deckById,activeDeckInfo,activeDeckName,createDeckNamed,editDeck,renameDeck,deleteDeck,activateDeck,
+    openDiscord,myFriendCode,addFriendByCode,addFriendFromHistory,isAlreadyFriend,
+    presencePayload,publicStateSnapshot,recordPublicEvent,resetPublicLog,handleSpectateRequest,
+    rebuildSpectatorState,spectatePeer,exitSpectator,specDelayMs,SPEC_DELAY_RANKED_MS,
+    setShopTab,openShopPreviewCosmetic,openShopPreviewCard,openShopPreviewPack,
+    ensureV14State,myDeckNames,deckSave,deckToggle,deckDraftNames,renderDeck,renderHistory,renderOnline,
+    renderCloudFriends,renderApp,renderCosmetics,buyPack,cardBack,applyCosmetics,awardMatch,isHumanTurn,
+    cloudPrivateState,cloudApplyPrivate,cloudPresenceUpdate,renderHomeNovidades,renderShopTabs,
+    get SPEC(){return SPEC;},get shopTab(){return shopTab;}
+  });
 }
 
 </script>

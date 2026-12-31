@@ -3,7 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mitorya — v18</title>
+<title>Mitorya — v18.1</title>
+<script>
+/* ============================================================
+   VERSÃO DO JOGO — Sidney: a cada build nova, troque SÓ este
+   número (ex.: "18.1" -> "18.2" -> "19"). É ele que o jogo
+   compara ao abrir para se atualizar sozinho no navegador
+   dos jogadores, sem ninguém precisar apertar Ctrl+Shift+R.
+   ============================================================ */
+const BUILD_VERSION="18.1";
+function compareBuildVersions(a,b){
+  const pa=String(a).replace(/^v/i,"").split(".").map(x=>parseInt(x,10)||0);
+  const pb=String(b).replace(/^v/i,"").split(".").map(x=>parseInt(x,10)||0);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){
+    const d=(pa[i]||0)-(pb[i]||0);if(d)return d>0?1:-1;
+  }
+  return 0;
+}
+function shouldAutoUpdate(current,server,guard,now){
+  if(!server||compareBuildVersions(server,current)<=0)return false;
+  /* trava anti-loop: já tentamos recarregar para esta versão
+     há menos de 10 minutos e mesmo assim ela não veio */
+  if(guard&&guard.version===String(server)&&(now-guard.at)<10*60*1000)return false;
+  return true;
+}
+function showUpdatePrompt(serverVersion){
+  if(typeof document==="undefined")return;
+  const show=()=>{
+    if(document.getElementById("updatePrompt"))return;
+    const d=document.createElement("div");d.id="updatePrompt";
+    d.setAttribute("role","alert");
+    d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;"+
+      "background:#141c30;color:#f5e9c9;border:2px solid #f5c04e;border-radius:16px;"+
+      "padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;gap:12px;"+
+      "align-items:center;max-width:min(92vw,520px);font:600 15px Inter,system-ui,sans-serif";
+    d.innerHTML="<span>✨ Atualização disponível"+(serverVersion?" (v"+serverVersion+")":"")+
+      ". Toque para atualizar e jogar na versão nova.</span>"+
+      '<button type="button" style="background:linear-gradient(180deg,#f5c04e,#d99a26);color:#2a1a05;'+
+      'border:0;border-radius:12px;padding:11px 18px;font-weight:900;cursor:pointer;white-space:nowrap">'+
+      "Atualizar agora</button>";
+    d.querySelector("button").onclick=()=>{
+      try{sessionStorage.removeItem("mitorya-update-guard");}catch(e){}
+      const u=new URL(location.href);
+      u.searchParams.set("v",serverVersion||Date.now());
+      location.replace(u.toString());
+    };
+    document.body.appendChild(d);
+  };
+  if(document.body)show();
+  else document.addEventListener("DOMContentLoaded",show);
+}
+/* Conferência automática a cada abertura (F5, botão de
+   recarregar, fechar e abrir de novo): busca a própria página
+   SEM cache, lê o BUILD_VERSION dela e, se for mais novo,
+   recarrega uma vez já furando o cache (?v=versão). */
+async function checkForUpdate(){
+  try{
+    if(typeof fetch!=="function"||!/^https?:$/.test(location.protocol))return;
+    const u=new URL(location.href);u.search="";u.hash="";
+    const res=await fetch(u.toString(),{cache:"no-store"});
+    if(!res.ok)return;
+    let serverVersion="";
+    if(res.body&&res.body.getReader){
+      const reader=res.body.getReader(),dec=new TextDecoder();
+      let buf="";
+      while(buf.length<131072){
+        const {done,value}=await reader.read();
+        if(done)break;
+        buf+=dec.decode(value,{stream:true});
+        const m=buf.match(/BUILD_VERSION\s*=\s*"([0-9][0-9.]*)"/);
+        if(m){serverVersion=m[1];break;}
+      }
+      try{await reader.cancel();}catch(e){}
+    }else{
+      const txt=await res.text();
+      const m=txt.match(/BUILD_VERSION\s*=\s*"([0-9][0-9.]*)"/);
+      if(m)serverVersion=m[1];
+    }
+    if(!serverVersion)return;
+    let guard=null;
+    try{guard=JSON.parse(sessionStorage.getItem("mitorya-update-guard")||"null");}catch(e){}
+    if(shouldAutoUpdate(BUILD_VERSION,serverVersion,guard,Date.now())){
+      try{sessionStorage.setItem("mitorya-update-guard",
+        JSON.stringify({version:serverVersion,at:Date.now()}));}catch(e){}
+      const nu=new URL(location.href);
+      nu.searchParams.set("v",serverVersion);
+      location.replace(nu.toString());
+    }else if(compareBuildVersions(serverVersion,BUILD_VERSION)>0){
+      /* já tentamos e o cache segurou: avisa em vez de loopar */
+      showUpdatePrompt(serverVersion);
+    }
+  }catch(e){/* sem rede/sem suporte: o jogo abre normal */}
+}
+checkForUpdate();
+</script>
 <!-- Fontes do Mitorya: Cinzel (títulos/botões) + Inter (texto), via Google Fonts.
      Se o CDN não carregar, o jogo procura os arquivos locais em assets/fontes/
      (Cinzel-Regular.woff2, Cinzel-Bold.woff2, Cinzel-Black.woff2, Inter-Regular.woff2,
@@ -1618,7 +1711,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
 <body>
 <div id="screenApp" class="screen on">
 <header class="appbar">
- <div class="logo">MITORYA<small>JOGO DE CARTAS · v18</small></div>
+ <div class="logo">MITORYA<small>JOGO DE CARTAS · v18.1</small></div>
  <nav class="appnav">
   <button data-nav="home" class="on" onclick="showView('home')">Início</button>
   <button data-nav="modes" onclick="showView('modes')">Jogar</button>
@@ -1725,13 +1818,11 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
    </section>
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
-    <div class="upd"><b>v18 — Perfil em abas, toque no celular, espectador animado e elos</b> <span>· agora</span>
-       <p><strong>Perfil em abas:</strong> Nome do jogador, Avatar, Moldura das cartas, Tabuleiro, Emotes e Verso de cartas — tudo que você compra na loja aparece no perfil para equipar e trocar. A loja vende, o perfil equipa.</p>
-       <p><strong>Celular por toque:</strong> toque numa carta da mão e ela abre grande, com os botões de ação (invocar virada pra cima/baixo, ativar, colocar armadilha). Depois os espaços válidos do campo <b>brilham</b>: toque no espaço e a carta vai. Sacrifício também brilha para você escolher. Sem arrastar e sem segurar o dedo.</p>
-       <p><strong>Espectador com animações:</strong> quem assiste vê as animações dos dois lados em tempo real; no fim, vitória ou derrota do ponto de vista de quem você estava espectando, e a tela “A partida acabou” com botão Sair.</p>
-       <p><strong>Ranqueado com elos:</strong> Sem elo → <b>Escama</b> (100) → <b>Garra</b> (200) → <b>Dragão</b> (350). Sem elo não perde ponto; do Escama pra cima, derrota tira ponto e pode derrubar de elo. Sem limite de partidas: jogue quantas ranqueadas quiser, só contra desconhecidos pela fila. A tela do Ranqueado mostra seu elo, seus pontos, quantos jogadores estão online e o ranking global.</p>
-       <p><strong>Casual:</strong> nunca mexe em pontos nem elo — rende créditos para cosméticos, missões e eventos. O modo 2 jogadores no mesmo aparelho saiu do jogo.</p>
-       <p>Os dois jogadores online precisam estar na <b>v18</b>.</p></div>
+    <div class="upd"><b>v18.1 — Atualização automática, ranqueada em primeiro e perfil só com o que é seu</b> <span>· agora</span>
+       <p><strong>O jogo se atualiza sozinho:</strong> ao abrir, recarregar ou voltar para a página, o Mitorya confere se saiu versão nova e já entra nela, sem você precisar limpar cache nem apertar nada.</p>
+       <p><strong>Ranqueada em primeiro no Online:</strong> o card grandão do seu elo abre a aba Online, logo abaixo do menu, com sua foto, nome, elo, pontos, quantos jogadores estão online, o botão de procurar partida e o ranking global do lado. Sala com código, fila casual e amigos ficam abaixo, em cards menores.</p>
+       <p><strong>Perfil só com o que você já tem:</strong> nas abas de avatar, moldura, tabuleiro, emotes e verso só aparece cosmético já comprado, para equipar e desequipar. O que ainda não é seu fica só na loja.</p>
+       <p>Os dois jogadores online precisam estar na <b>v18.1</b>.</p></div>
     </section>
    </div>
   </section>
@@ -1761,7 +1852,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
     <p>A fila que vale elo: <b>Sem elo → Escama → Garra → Dragão</b>, só contra desconhecidos, quantas partidas quiser. Vitória e derrota mexem de 15 a 25 pontos e <b>só contam quando os dois confirmam o mesmo resultado</b>. Precisa de conta.</p>
     <div class="modebtns">
      <button class="primary" onclick="startRankedQueue()">🏆 Procurar ranqueada</button>
-     <button class="gold" onclick="showView('ranked')">Ver meu elo e ranking →</button>
+     <button class="gold" onclick="showView('online')">Ver meu elo e ranking →</button>
     </div>
    </article>
   </div>
@@ -1769,32 +1860,6 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
  </section>
 
 
-  <!-- ===== RANQUEADO (v18: elos, online count, ranking) ===== -->
-  <section class="view" id="view-ranked">
-   <div class="viewhead">
-    <button class="backbtn" onclick="showView('modes')">← Modos</button>
-    <div><h2>🏆 Ranqueado</h2><p>Só pela fila, só contra desconhecidos, quantas partidas quiser. Amigo e sala com código são no Casual e nunca valem elo.</p></div>
-   </div>
-   <section class="panel rankedcard">
-    <div class="rankedme">
-     <div class="onlinecount" id="onlineCount" title="Jogadores com o jogo aberto agora (só o número, sem nomes)"><span class="dot"></span>Jogadores online: <b id="onlineCountNum">…</b></div>
-     <div class="pava js-avatar">🧙</div>
-     <div class="rname js-name">Jogador</div>
-     <div id="rankedEloBox"></div>
-     <div class="rpoints" id="rankedPoints">Sem elo · 0 pontos</div>
-     <div class="elobar"><i id="rankedEloBar" style="width:0%"></i></div>
-     <div class="rnext" id="rankedNext"></div>
-     <button class="primary" style="font-size:17px;padding:14px 26px" onclick="startRankedQueue()">🏆 Procurar partida ranqueada</button>
-     <button id="rankedCancelBtn" style="display:none" onclick="cloudQueueCancel()">Cancelar busca</button>
-     <p class="note" id="rankedQueueStatus">Sem elo não perde ponto. Do Escama pra cima, derrota tira ponto e pode derrubar de elo.</p>
-    </div>
-    <div class="rankedside">
-     <h3 class="ptitle">🏆 Ranking global <button onclick="cloudLoadLeaderboard()">Atualizar</button></h3>
-     <div id="leaderboardList"><p class="note">Carregando ranking…</p></div>
-     <p class="note" style="margin-top:10px">Escada: Sem elo → <b>Escama</b> (100 pontos) → <b>Garra</b> (200) → <b>Dragão</b> (350). Ao subir, os pontos recomeçam no elo novo (o excesso acompanha). Ao cair, você volta com o máximo do elo anterior menos o que faltou.</p>
-    </div>
-   </section>
-  </section>
 
  <!-- ===== REGRAS (referência completa, separada do tutorial) ===== -->
  <section class="view" id="view-rules">
@@ -1867,12 +1932,32 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
   </section>
  </section>
 
- <!-- ===== ONLINE E AMIGOS ===== -->
+ <!-- ===== ONLINE: RANQUEADA PRIMEIRO, CASUAL E AMIGOS ABAIXO ===== -->
  <section class="view" id="view-online">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>🌐 Jogar online</h2><p>Modo <b>Casual</b>: sala com código e amigos, sem valer pontos nem elo. Os dois precisam estar na mesma versão (v18): um cria a sala e o outro entra com o código.</p></div>
+   <div><h2>🌐 Jogar online</h2><p><b>Ranqueado</b> logo abaixo: só pela fila, só contra desconhecidos, quantas partidas quiser. Depois vêm o <b>Casual</b> (sala com código, fila casual e amigos, sem valer pontos nem elo). Os dois jogadores precisam estar na mesma versão (v18.1).</p></div>
   </div>
+   <section class="panel rankedcard">
+    <div class="rankedme">
+     <div class="onlinecount" id="onlineCount" title="Jogadores com o jogo aberto agora (só o número, sem nomes)"><span class="dot"></span>Jogadores online: <b id="onlineCountNum">…</b></div>
+     <div class="pava js-avatar">🧙</div>
+     <div class="rname js-name">Jogador</div>
+     <div id="rankedEloBox"></div>
+     <div class="rpoints" id="rankedPoints">Sem elo · 0 pontos</div>
+     <div class="elobar"><i id="rankedEloBar" style="width:0%"></i></div>
+     <div class="rnext" id="rankedNext"></div>
+     <button class="primary" style="font-size:17px;padding:14px 26px" onclick="startRankedQueue()">🏆 Procurar partida ranqueada</button>
+     <button id="rankedCancelBtn" style="display:none" onclick="cloudQueueCancel()">Cancelar busca</button>
+     <p class="note" id="rankedQueueStatus">Sem elo não perde ponto. Do Escama pra cima, derrota tira ponto e pode derrubar de elo.</p>
+    </div>
+    <div class="rankedside">
+     <h3 class="ptitle">🏆 Ranking global <button onclick="cloudLoadLeaderboard()">Atualizar</button></h3>
+     <div id="leaderboardList"><p class="note">Carregando ranking…</p></div>
+     <p class="note" style="margin-top:10px">Escada: Sem elo → <b>Escama</b> (100 pontos) → <b>Garra</b> (200) → <b>Dragão</b> (350). Ao subir, os pontos recomeçam no elo novo (o excesso acompanha). Ao cair, você volta com o máximo do elo anterior menos o que faltou.</p>
+    </div>
+   </section>
+
   <div class="onlinegrid">
    <section class="panel">
     <h3 class="ptitle">Criar sala</h3>
@@ -1903,7 +1988,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
      <button class="gold" onclick="cloudQueueSearch('casual')">🌐 Fila casual</button>
      <button id="queueCancelBtn" style="display:none" onclick="cloudQueueCancel()">Cancelar busca</button>
     </div>
-    <p class="note">Quer valer elo? Vá em <b>Jogar → Ranqueado</b>: fila só contra desconhecidos. Sala com código, amigos e fila casual nunca mexem nos pontos.</p>
+    <p class="note">Quer valer elo? O card da ranqueada está no <b>topo desta aba</b>: fila só contra desconhecidos. Sala com código, amigos e fila casual nunca mexem nos pontos.</p>
    </section>
   </div>
   <section class="panel" style="max-width:1050px;margin:16px auto">
@@ -2054,7 +2139,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
      <div><div class="pname js-name">Jogador</div>
      <div class="plvl"><span id="profileEloLine">Sem elo</span> · Coleção de expansão: <span class="js-ownedcount">0/60</span></div></div>
     </div>
-    <p class="note">Tudo que você compra de cosmético na loja aparece aqui para equipar e trocar. A loja vende, o perfil equipa.</p>
+    <p class="note">Aqui só aparece o que você já comprou, para equipar e desequipar. O que ainda não é seu fica só na loja. A loja vende, o perfil equipa.</p>
     <div class="proftabs" role="tablist">
      <button data-proftab="nome" class="on" onclick="setProfileTab('nome')">Nome do jogador</button>
      <button data-proftab="avatar" onclick="setProfileTab('avatar')">Avatar</button>
@@ -2073,7 +2158,7 @@ body.placement-mode #myUnits .slot:not(.placeglow),body.placement-mode #myTraps 
     </div>
     <div class="profpanel" data-profpanel="avatar">
      <div class="field"><label>Avatares grátis</label><div class="avachoice" id="avatarChoice"></div></div>
-     <div class="field"><label>Avatares comprados na loja</label><div class="profgrid" id="profileAvatars"></div></div>
+     <div class="field"><label>Seus avatares comprados</label><div class="profgrid" id="profileAvatars"></div></div>
      <div class="field"><label>Foto de perfil (do seu aparelho · ● 100 por troca)</label>
       <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="pickProfilePhoto(this)">
       <button class="gold" onclick="document.getElementById('photoInput').click()">📸 Escolher foto (● 100)</button>
@@ -6276,7 +6361,7 @@ window.addEventListener("resize",()=>{if(G&&G.tutorial)_spotPlace();});
    A partida continua navegador x navegador (PeerJS). O Firebase guarda
    conta, patrimônio, fila, perfil público, ranking, amigos e registros.
    Sem FIREBASE_CONFIG, nada disto liga e o jogo é exatamente o local. */
-const MITORYA_RULES_VERSION="18";
+const MITORYA_RULES_VERSION=BUILD_VERSION;
 function mitoryaCardHash(){
   const raw=ALL_CARDS.map(c=>[c.n,c.t,c.r||"",c.c||"",c.atk||0,c.def||0,c.fx||"",c.set||""].join("|")).join(";");
   let h=5381;for(let i=0;i<raw.length;i++)h=((h<<5)+h+raw.charCodeAt(i))>>>0;
@@ -6768,7 +6853,7 @@ async function cloudApplyRankedIfAgreed(matchId){
 }
 /* ---------- validação entre navegadores (sem penalidade) ---------- */
 function cloudIdentityExtra(){
-  return {rulesVersion:MITORYA_RULES_VERSION,cardHash:MITORYA_CARD_HASH,
+  return {rulesVersion:MITORYA_RULES_VERSION,buildVersion:BUILD_VERSION,cardHash:MITORYA_CARD_HASH,
     cloudUid:cloudLogged()?CLOUD.user.uid:"",username:CLOUD.username||"",deckName:typeof activeDeckName==="function"?activeDeckName():"Deck padrão",matchMode:ON.matchMode||"casual",
     cloudMatchId:ON.cloudMatchId||"",pontosRanked:1000+eloScoreOf(rankedStateFromProfile(CLOUD.profile)),elo:rankedStateFromProfile(CLOUD.profile).elo};
 }
@@ -6882,8 +6967,9 @@ hostReceiveHello=function(conn,data){
   const guest=(data&&data.from)||{};
   const problem=cloudCheckPeerIdentity(guest);
   if(problem){
-    try{conn.send({type:"refused",reason:"Não dá para começar: "+problem+". Atualizem para a mesma versão (v17)."});}catch(e){}
+    try{conn.send({type:"refused",reason:"Não dá para começar: "+problem+". Atualizem para a mesma versão (v"+BUILD_VERSION+")."});}catch(e){}
     onlineStatus("Entrada recusada: "+problem+".");
+    if(problem.indexOf("versões diferentes")===0)showUpdatePrompt("");
     return;
   }
   if(guest.cloudUid)ON.oppCloudUid=guest.cloudUid;
@@ -6897,7 +6983,8 @@ guestReceiveMessage=function(data){
   if(data&&data.type==="invalid"){cloudInvalidMatchEnd(data.player||ON.oppName,data.reason,false);return;}
   if(data&&data.type==="accepted"){
     const problem=cloudCheckPeerIdentity(data.from||data);
-    if(problem){onlineStatus("Não dá para começar: "+problem+".");toast("Versões diferentes: atualizem para a v17.");return;}
+    if(problem){onlineStatus("Não dá para começar: "+problem+".");toast("Versões diferentes: atualizem para a v"+BUILD_VERSION+".");
+      if(problem.indexOf("versões diferentes")===0)showUpdatePrompt("");return;}
     if(data.cloudUid)ON.oppCloudUid=data.cloudUid;
     if(data.matchMode)ON.matchMode=data.matchMode;
     if(data.cloudMatchId)ON.cloudMatchId=data.cloudMatchId;
@@ -8314,7 +8401,7 @@ if(typeof module!=="undefined"&&module.exports){
    Discord: DISCORD_URL no topo do script — trocar pelo
    convite permanente quando o Sidney mandar.
    ============================================================ */
-const GAME_BUILD="v18";
+const GAME_BUILD="v"+BUILD_VERSION;
 
 /* ---------- toque mobile: escolher espaço brilhando ---------- */
 function startPlacement(kind,opts){
@@ -8365,24 +8452,27 @@ function setProfileTab(id){
 function profileItemHTML(c){
   const eq=S.cosmetics.equipped;
   const owned=ownsCosmetic(c.id);
+  if(!owned)return ""; /* não comprado não aparece no perfil */
   const equipped=c.kind==="emote"?eq.emotes.includes(c.id):eq[c.kind]===c.id;
-  const label=!owned?"Comprar na loja · ● "+c.price
-    :equipped?(c.kind==="emote"?"Na barra ✓ tirar":"Equipado ✓ tirar")
+  const label=equipped?(c.kind==="emote"?"Na barra ✓ tirar":"Equipado ✓ tirar")
     :(c.kind==="emote"?"Pôr na barra":"Equipar");
   const demo=c.kind==="cardback"
     ?`<div class="card back ${c.id}" style="width:74px;height:104px;margin:0 auto"><div class="inner"><div class="ring">${DRAGON_SVG}</div><div class="blbl">Mitorya</div></div></div>`
     :`<div class="big">${c.img?`<img src="${esc(c.img)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%" onerror="this.remove()">`:""}${c.icon}</div>`;
   return `<div class="profitem${equipped?" equipped":""}">${demo}<b>${esc(c.n)}</b>
-    <div class="note">${owned?"seu":"ainda não é seu"}</div>
-    <button class="${owned?"primary":"gold"}" onclick="${owned?`equipCosmetic('${c.id}')`:`showView('shop');openShopPreviewCosmetic('${c.id}')`}">${label}</button></div>`;
+    <div class="note">seu ✓</div>
+    <button class="primary" onclick="equipCosmetic('${c.id}')">${label}</button></div>`;
 }
 function renderProfileTabs(){
   if(typeof document==="undefined"||!S)return;
   ensureV14State();
   const byKind=(id,kinds)=>{
     const g=$(id);if(!g)return;
-    const items=COSMETICS.filter(c=>kinds.includes(c.kind));
-    g.innerHTML=items.length?items.map(profileItemHTML).join(""):'<p class="note">Nada aqui ainda.</p>';
+    /* v18.1: perfil mostra SÓ cosmético já comprado (equipar/
+       desequipar). O que não foi comprado fica só na loja. */
+    const items=COSMETICS.filter(c=>kinds.includes(c.kind)&&ownsCosmetic(c.id));
+    g.innerHTML=items.length?items.map(profileItemHTML).join("")
+      :'<p class="note">Você ainda não tem nenhum item aqui. Compre na loja e ele aparece aqui para equipar.</p>';
   };
   byKind("profileAvatars",["avatar"]);
   byKind("profileFrames",["frame"]);
@@ -8885,8 +8975,9 @@ renderApp=function(){
 };
 const _showViewV18=showView;
 showView=function(name){
+  if(name==="ranked")name="online"; /* v18.1: ranqueada mora no topo da aba Online */
   const r=_showViewV18(name);
-  if(name==="ranked"){
+  if(name==="online"){
     renderRanked();
     if(typeof cloudInit==="function")cloudInit().then(()=>{watchOnlineCount();migrateRankedProfile();cloudLoadLeaderboard();});
   }
@@ -8907,7 +8998,7 @@ if(typeof document!=="undefined"){
 }
 if(typeof module!=="undefined"&&module.exports){
   Object.assign(module.exports,{
-    GAME_BUILD,ELOS,ELO_BASE,eloScoreOf,decomposeEloScore,rankedStateFromProfile,
+    GAME_BUILD,BUILD_VERSION,compareBuildVersions,shouldAutoUpdate,ELOS,ELO_BASE,eloScoreOf,decomposeEloScore,rankedStateFromProfile,
     applyEloDelta,rankedMatchMagnitude,applyRankedResult,rankedDelta,eloEmblemHTML,eloLabelText,
     WEEKLY_MISSION_SET,ensureWeeklyMissions,weeklyMissionProgress,claimWeeklyMission,renderWeeklyMissions,
     setProfileTab,renderProfileTabs,profileItemHTML,startPlacement,cancelPlacement,clickPlacementSlot,

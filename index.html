@@ -1056,6 +1056,19 @@ img{-webkit-user-drag:none;user-select:none}
  #tributeBar{top:58px;font-size:13px;padding:8px 14px}
 }
 
+
+/* v16.3 cronômetro de turno */
+#turnTimer{display:none;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(214,178,110,.45);background:rgba(10,14,28,.85);color:var(--gold2,#f4d896);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#turnTimer.on{display:inline-flex}
+#turnTimer.warn{color:#ffd166;border-color:#ffd166}
+#turnTimer.danger{color:#fff;background:#8f1d2c;border-color:#ff5a5a;animation:timerBlink .5s steps(2,start) infinite}
+@keyframes timerBlink{50%{background:#d7263d;box-shadow:0 0 18px rgba(255,60,60,.85)}}
+#timeUpAnim{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(143,29,44,.35),rgba(3,6,14,.55) 70%)}
+#timeUpAnim.on{display:flex}
+#timeUpAnim .tu-txt{font-family:var(--serif);font-size:clamp(30px,6vw,58px);font-weight:900;color:#fff;text-shadow:0 4px 0 rgba(90,10,20,.9),0 0 34px rgba(255,60,60,.8);animation:tuPop 1.4s ease forwards;text-align:center}
+@keyframes tuPop{0%{transform:scale(.6);opacity:0}18%{transform:scale(1.08);opacity:1}30%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.02);opacity:0}}
+#artCredits{font-size:11px;opacity:.75;text-align:center;padding:6px 10px;line-height:1.5}
+#artCredits a{color:var(--gold2,#f4d896)}
 </style>
 
 </head>
@@ -1164,7 +1177,9 @@ img{-webkit-user-drag:none;user-select:none}
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
     <div class="upd"><b>v16 — Loja expandida, tributo guiado e arena nova</b> <span>· agora</span>
-      <p>Fundo de nebulosa e mesa de pedra (pasta assets/imagens ao lado do arquivo; sem ela, o jogo usa os gradientes). Em partida os menus somem: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida. Invocar agora pergunta o estilo no meio da tela e, se pedir tributo, a tela escurece e só as Unidades tributáveis piscam — clique fora para cancelar sem custo (online, o adversário só vê a invocação final). Arrastar carta no PC é com o botão direito do mouse; o esquerdo seleciona e invoca. Emotes foram para o canto inferior esquerdo do inspetor. Loja com 52 cartas novas (60 de expansão no total), pacote de ● 300 com chances por raridade, teto de 5 cópias por carta e venda de cópias por 40% do preço. Recompensas fixas por modo e histórico registrado uma única vez por partida. Os dois jogadores online precisam da v16.</p></div>
+      <p><strong>v16.3:</strong> quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois, 1 invocação por turno para todo mundo. Vida inicial 10, teto de cura 12, ATK +1 em todas as Unidades, cronômetro de 40 segundos por turno (estourou, passa a vez), artes em estilo consistente da mesma lore, tutorial jogável contra o robô e sons da pasta assets/sons. Os dois jogadores online precisam da v16.3.</p>
+      <p><strong>v16.1:</strong> corrigida a paridade de invocação — o humano agora usa as mesmas 2 invocações por turno do robô (a fase não avança sozinha após a primeira se ainda houver invocação legal; pelo menos uma Comum). Os dois jogadores online precisam da v16.1.</p>
+      <p>Fundo de nebulosa e mesa de pedra (pasta assets/imagens ao lado do arquivo; sem ela, o jogo usa os gradientes). Em partida os menus somem: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida. Invocar agora pergunta o estilo no meio da tela e, se pedir tributo, a tela escurece e só as Unidades tributáveis piscam — clique fora para cancelar sem custo (online, o adversário só vê a invocação final). Arrastar carta no PC é com o botão direito do mouse; o esquerdo seleciona e invoca. Emotes foram para o canto inferior esquerdo do inspetor. Loja com 52 cartas novas (60 de expansão no total), pacote de ● 300 com chances por raridade, teto de 5 cópias por carta e venda de cópias por 40% do preço. Recompensas fixas por modo e histórico registrado uma única vez por partida. Na v16 os dois jogadores online precisavam da mesma versão.</p></div>
     <div class="upd"><b>v15 — Nova identidade e balanceamento</b> <span>· agora</span>
       <p>Site inteiro na identidade azul-marinho/dourada da referência (arena com Dragão em pedestal verde e anel de runas girando, inspetor à esquerda, registro à direita, mão em leque, botão PASSAR TURNO) — design das cartas intacto. No PC, clicar/arrastar mostra a carta no inspetor, sem carta grande (carta grande só no celular). Campo maior: 4 Unidades + 3 Efeitos/armadilhas. Vida 20 → 15 e até 2 invocações por turno (pelo menos uma Comum). Deck base de 32 com 3 lendárias (Leonora, Azrael e Bahamut). Dragão com 3 de vida: golpe final compra 2, dá a Bênção do Dragão (+1 ATK permanente para todo o time) e o efeito dele; com 1 de vida ele fica EXPOSTO e o golpe final é disputado. Na v15 os dois jogadores online precisavam da mesma versão.</p></div>
     <div class="upd"><b>v14 — Mitorya</b> <span>· agora</span>
@@ -1385,6 +1400,7 @@ img{-webkit-user-drag:none;user-select:none}
     <button class="danger" onclick="confirmReset()">Apagar progresso e recomeçar</button>
    </section>
   </div>
+  <div id="artCredits">Ilustrações das cartas: retratos do projeto <a href="https://wesnoth.org" target="_blank" rel="noopener">The Battle for Wesnoth</a>, usados sob GPL / CC BY-SA — crédito aos artistas do projeto. Moldura, textos e números das cartas são do Mitorya.</div>
  </section>
 
 </div>
@@ -1393,6 +1409,7 @@ img{-webkit-user-drag:none;user-select:none}
 <header class="topbar">
  <div class="logo">MITORYA<small>JOGO DE CARTAS</small></div>
  <div class="topright">
+  <span id="turnTimer" title="Tempo do turno">⏱ 40</span>
   <span class="chip credits" id="matchCredits" title="Seus créditos">● 0</span><span class="chip collection" id="matchCollection" title="Sua coleção">◆ 0/60</span>
   <button id="settingsBtn" title="Menu da partida" aria-label="Menu da partida" onclick="toggleSettings()">☰</button>
  </div>
@@ -1444,6 +1461,7 @@ img{-webkit-user-drag:none;user-select:none}
   <button title="Tutorial" onclick="toggleSettings(false);startTutorial()">🎓 Tutorial</button>
   <button id="speedBtn" title="Velocidade das animações" onclick="toggleSpeed()">⏩ Animações: normal</button>
   <button id="soundBtn" title="Sons do jogo" onclick="toggleSound()">🔊 Som ligado</button>
+  <button id="timerBtn" title="Cronômetro do turno" onclick="toggleTimerMode()">⏱ Cronômetro: 40s</button>
   <button class="danger" onclick="surrenderMatch()">🏳 Render-se</button>
   <button class="primary" onclick="toggleSettings(false)">Fechar</button>
  </div></div></div></div>
@@ -1477,6 +1495,7 @@ img{-webkit-user-drag:none;user-select:none}
   <button class="primary" id="endHomeBtn" onclick="goHome()">🏠 Sair para o início</button>
  </div></div></div>
 <div id="phaseBanner"><div class="banner-txt"></div></div>
+<div id="timeUpAnim"><div class="tu-txt">⏱ O tempo acabou!</div></div>
 <div id="actionPop" role="dialog" aria-live="polite"><div class="pop-box">
  <div class="pop-anim"></div><h2></h2><p></p><div class="pop-extra"></div>
 </div></div>
@@ -1494,10 +1513,10 @@ img{-webkit-user-drag:none;user-select:none}
 <div class="overlay" id="rulesOv"><div class="box panel">
  <h2>Regras do protótipo</h2>
  <ul>
-  <li>15 de vida cada. Campo de 4 Unidades + 3 Efeitos/armadilhas por jogador. Cada jogador tem seu deck (base de 32 cartas, deck ativo de 30 a 40 no montador, + expansões). A moeda sorteia de quem é o deck usado na partida — os dois compram dele — e quem começa. Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
+  <li>10 de vida cada (cura pode levar até o teto de 12). Campo de 4 Unidades + 3 Efeitos/armadilhas por jogador. Cada jogador tem seu deck (base de 32 cartas, deck ativo de 30 a 40 no montador, + expansões). A moeda sorteia de quem é o deck usado na partida — os dois compram dele — e quem começa. Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
   <li>Turno em 5 etapas: Compra, Invocação, Efeitos, Revelação, Ataque.</li>
   <li>Unidade pode entrar face pra cima ou oculta (blefe). Oculta não ataca nem é sacrificada; ao ser atacada, revela.</li>
-  <li>Até 2 invocações por turno, desde que pelo menos uma seja Comum (ritmo v15). Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2 — quem acabou de entrar não pode ser sacrificado no mesmo turno.</li>
+  <li>Quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois disso, uma invocação por turno para todo mundo: você, o robô e o adversário online. Cronômetro de 40 segundos por turno: estourou, passa a vez (pausa durante animações e tributo guiado). Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2 — quem acabou de entrar não pode ser sacrificado no mesmo turno, então tributo vem sempre de Unidade de turno anterior.</li>
   <li>Combate: ATK &gt; DEF, defensora morre e o dono perde a diferença. ATK = DEF, as duas morrem e ninguém perde vida. ATK &lt; DEF, nada acontece.</li>
   <li>Ataque direto só se o adversário não tiver Unidade em campo.</li>
   <li>Dragão neutro com 3 de vida, no pedestal no centro da arena: ao comprar Golpe no Dragão, ele fica guardado (público, todo mundo vê) e só acerta no começo do próximo turno de quem comprou, causando 1 de dano. Com 1 de vida o Dragão fica EXPOSTO: é a janela de disputa — conteste dando o golpe final antes (Chamado do Dragão ou seu próprio Golpe). Quem der o golpe final compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o time, inclusive quem entrar depois) e o efeito do Dragão sorteado.</li>
@@ -1534,112 +1553,110 @@ img{-webkit-user-drag:none;user-select:none}
    Sem arte no mapa, a carta usa o ícone/gradiente da classe (atual).
    Dragões: "dragao-carmesim", "dragao-esmeralda", "dragao-celeste".
    A lista completa de ids está no LEIA-ME. */
-const CARD_ART={
-  "soldada-da-guarda": "https://i.pinimg.com/originals/54/77/c7/5477c7edbdece8fa16c739062ae26ff9.png",
-  "escudeiro": "https://cdn.bsky.app/img/avatar/plain/did:plc:x3lqificywugorimatzqin26/bafkreibuymakkg6qnpcdx2rks6l52y4gwq6jaux7d33kii6wrv537ljpem",
-  "espadachim": "https://img.b2bpic.net/premium-vector/beautiful-professional-cartoon-character-design-vector-illustration_1253202-251028.jpg",
-  "lanceira": "https://image.cdn2.seaart.me/static/images/20250117/e618742e71442fe9264bc3cc119eaaa6_high.webp",
-  "arqueira-da-floresta": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6eb2c3cf-a705-4a76-b971-b629157229ee/original=true/2026-10-24-132624_494_00005_.jpeg",
-  "cacador": "https://img.magnific.com/fotos-premium/hunter-archer-ropa-verde-marron-hombre-adulto-musculoso-personaje-guerrero-lindo-ilustracion_1020495-735395.jpg",
-  "batedora": "https://api.tonscan.com/api/bt/nftImage?key=10cedddc6f8499a1448e56028f3489f1&url=https%3A%2F%2Fnft.fragment.com%2Fgift%2Flibertyfigure-252830.webp",
-  "aprendiz-arcana": "https://img.cdndsgni.com/preview/12182126-m.jpg",
-  "ilusionista": "https://ipfs-forward.solanatracker.io/ipfs/QmUmXcuWG4SSZnkCWxjPqxopYEXbZWNtoB1W3kmDmEtziB",
-  "iria-a-curandeira": "https://www.playdrop.ai/api/og/asset-square/qaazpllm408/brawler-nubini",
-  "mercenaria": "https://community.steamstatic.com/economy/image/IsbalNkwkZVhANMs-ZckfpOUh5NBCNmUeGe9TAbELaOgiBPQCFw0PMlj5Yb0InhJ2Y8nbb0mOaJVozQzEGTwHhxc8ZiILE7cAATe93Ugpk_m_-piQnsPyplRh4SbFr1UBb_TT35Ock0a0ZrZNv4Znc1bjc4mk5luxGN7fiuGg5ENHNINZ-mziyh7s14xuw",
-  "ladrao": "https://dungeonwake.com/wp-content/uploads/2025/07/Character-Tanni.png",
-  "filhote-de-dragao": "https://ipfs.ela.city/ipfs/bafybeidd25nmjyimqb5pnorhzbeyzllhh3kdnlkjecitlksfs665xc5m5y/373.png",
-  "lobo-gigante": "https://static.looksnice.org/0x2B4BB904Cfde74Ec423cC534Ef08579ee1c79148/0xc5356ab142a18c176a18ae3e7a6e49e4e3215144f46b5c608e2c6c5a21763097",
-  "capita-da-guarda": "https://ludo.ai/images/tools-v2/styleexp-chibi.webp",
-  "cavaleiro-real": "https://image.cdn2.seaart.me/static/upload/20240905/0d8d720d-c21a-4d50-ab2f-63b64892aaa0.png",
-  "arqueira-elfica": "https://s1.pearlcdn.com/TR/Upload/Community/040dafbfdc120250715203941027.jpg",
-  "feiticeira": "https://image.cdn2.seaart.me/static/images/20240824/3b7642696d59a6951b80187685acd901_high.webp",
-  "assassino-das-sombras": "https://squigglyfrog.com/media/2024/01/thief2-1.png",
-  "grifo-imperial": "https://webart-assets.com/aing/myth/_sam/268-griffin/kaiga-vh-griffin-09.jpg",
-  "hidra-jovem": "https://i.fbcd.co/products/resized/resized-750-500/three-headed-green-dragon-eac14d2bc0271b7a6690d34813d599802dcdd72af0dee114eb193e0c2aee6735.webp",
-  "rainha-leonora-de-aco": "https://static.vecteezy.com/system/resources/previews/057/041/979/non_2x/the-regal-protector-of-the-throne-vector.jpg",
-  "azrael-arquimago-supremo": "https://cdn.prod.g.storycraft.gg/types/c28fbce763225c980c4f10d14ba5bb55",
-  "bahamut-dragao-primordial": "https://img.stablecog.com/insecure/1920w/aHR0cHM6Ly9iLnN0YWJsZWNvZy5jb20vMDJiNTNiYzctYzNlOS00NDI0LTk3N2EtMWM0N2ZkMTYzZjJlLmpwZWc.webp",
-  "golpe-certeiro": "https://image.cdn2.seaart.me/temp-convert-webp/highwebp/2026-03-02/d6ifuc5e878c73856sd0/5698f6659fd90a3c6cd262bef1300817_low.webp",
-  "muralha-viva": "https://files.peakd.com/file/peakd-hive/entrepidus/23vhSA7EiDM1YzhQg7qjbuKfetuZ66GQN7HuVKuAfMM1DHTnQWNMGjUyZVuiUGcPLzhC2.png",
-  "olho-do-oraculo": "https://fastly.mwm-storage.mwmcdn.com/raw_files/ddf44775-a975-4c50-8aa2-b1768b51bd05?width=800&quality=80&format=auto",
-  "sopro-de-vida": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/201dfd19-27fb-4a40-b9fd-33a83fe5055c/original=true/52196210.jpeg",
-  "troca-de-destino": "https://cdn.bsky.app/img/banner/plain/did:plc:mslv5wj6mbgcq7unpjug43ir/bafkreibwm2wtlkzvpvhao7acypxqm54k3w4pwhlmgibp75noraksgdy54e",
-  "chamado-do-dragao": "https://images.piclumen.com/community/20260717/16/d1b91d0d-437f-41e7-8396-7db6bee0c2bc.webp",
-  "emboscada": "https://files.idyllic.app/files/static/2477479?width=640&optimizer=image",
-  "espinhos": "https://wildheroesrpg.com/_ipx/q_82&s_2200x2200/images/bestiary/vinha-espinhosa.webp",
-  "rede-de-caca": "https://vocab24.com/vocab-admin/wordimages/17681061127.png",
-  "escudo-partido": "https://static.vecteezy.com/system/resources/thumbnails/075/684/544/small/cracked-yellow-shield-illustration-vector.jpg",
-  "ultimo-suspiro": "https://img.itch.zone/aW1hZ2UvNDY3NTQ0NS8yNzkyMDU5My5wbmc=/794x1000/5jAA5y.png",
-  "cacadora-de-titas": "https://media.raribleuserdata.com/image/aHR0cHM6Ly9uZnQtYXNzZXRzLnNreWJvcm5lZ2VuZXNpcy5jb20vaW1tb3J0YWxzLzE3MjIucG5n?fit=scale-down&width=1260&height=1260&quality=100&gravity=0.5x0.5&collectionId=ETHEREUM:0x963590fabdc1333d03bc3af42a6b2ab33e21e2ee",
-  "correntes-do-abismo": "https://avatars.mds.yandex.net/get-shedevrum/20426379/img_0670c96569f011f19af45a0d0a4853a4/orig",
-  "virada-do-destino": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/64864282-5079-4a45-b752-b3ab790576ad/dg7now8-4fb942a0-7737-4521-a32f-f504851e0672.png/v1/fill/w_894,h_894/fortune_fairy_en_by_animecardsbr_dg7now8-pre.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiJcL2ZcLzY0ODY0MjgyLTUwNzktNGE0NS1iNzUyLWIzYWI3OTA1NzZhZFwvZGc3bm93OC00ZmI5NDJhMC03NzM3LTQ1MjEtYTMyZi1mNTA0ODUxZTA2NzIucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.iORiwHLTIRCwrMwTEvczpsZoTIVBFk45WXhhBwdSW_s",
-  "fosso-de-espinhos": "https://img.succesone.fr/2026/03/trigger-path-windows_9NP28M7ZKFK4_header-e1774097000380.jpg",
-  "sentinela-de-bronze": "https://i.etsystatic.com/52705970/r/isla/8efa70/70537822/isla_500x500.70537822_rljm2kol.jpg",
-  "bruxa-das-cinzas": "https://txcdn-prod-a1art.xiaopiu.com/assets/images/app_1803353218512613378/1803353218516807682/79c36a60-0e8b-4143-b304-cd5005494c2e.jpeg",
-  "duelista-veloz": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/669275b5-9f1a-44d1-a2b0-76a7b7fb74e5/ddh9qbj-7d999670-f378-4b92-801c-04d971b78775.png/v1/fit/w_510,h_640/rozalin___one__nature__by_zeskii_ddh9qbj.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTYwMCIsInBhdGgiOiIvZi82NjkyNzViNS05ZjFhLTQ0ZDEtYTJiMC03NmE3YjdmYjc0ZTUvZGRoOXFiai03ZDk5OTY3MC1mMzc4LTRiOTItODAxYy0wNGQ5NzFiNzg3NzUucG5nIiwid2lkdGgiOiI8PTExNTAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.tLlCyyIN8yX55ap_4kdh5gSUQRQV6PGtSyty6WrvdPM",
-  "golem-de-obsidiana": "https://images.creativefabrica.com/products/previews/2024/11/21/gih7caURj/2p9dDbj9k3QSUVnE2Go0FrbLOm8-desktop.jpg",
-  "fenix-renascida": "https://gateway.pinata.cloud/ipfs/QmQnYaeGvytxrVfT55Exmd1dQBds6mac46BZydZLXuAqfC",
-  "chuva-de-flechas": "https://pbs.twimg.com/media/Gtn7zucasAABPGi.jpg",
-  "pacto-de-sangue": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:6wcg7gi6vutnjqea7ts6zaun/bafkreiejkxmyqyjfztijc3f4gonv2v64asdi4mxy7f42ojw7sz5gmhc2iq",
-  "manto-de-sombras": "https://res.halfphoto.com/o/1778116168842523/chibi_wizard_boy_pointing_finger.jpg",
-  "golpe-no-dragao": "https://orauria.com/media/liblib-d57a3091e58847819cb2fdee59c08f93.jpg",
-  "dragao-carmesim": "https://static.vecteezy.com/system/resources/previews/029/566/101/original/cute-dragon-cartoon-icon-illustration-animal-nature-icon-concept-isolated-premium-flat-cartoon-style-vector.jpg",
-  "dragao-esmeralda": "https://masterpiecer-images.s3.yandex.net/f66cdce98e3d11ee90f7da477c0f1ee2:upscaled",
-  "dragao-celeste": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/b8aaf4bf-53e4-4b3f-9e30-2d64ba3600cd/width=700,original=false/Chibi_Dragon_e000010_00_20240719163331.jpeg",
-
-  /* Expansão II (v16): ilustração de personagem por link, mesmo esquema das 51; sem carregar, cai no ícone da classe. */
-  "escudeira-do-amanhecer": "https://api.dicebear.com/9.x/personas/svg?seed=escudeira-do-amanhecer&backgroundColor=12294d",
-  "piqueiro-da-muralha": "https://api.dicebear.com/9.x/personas/svg?seed=piqueiro-da-muralha&backgroundColor=12294d",
-  "recruta-valente": "https://api.dicebear.com/9.x/personas/svg?seed=recruta-valente&backgroundColor=12294d",
-  "arqueira-do-veu": "https://api.dicebear.com/9.x/adventurer/svg?seed=arqueira-do-veu&backgroundColor=12294d",
-  "batedor-das-copas": "https://api.dicebear.com/9.x/adventurer/svg?seed=batedor-das-copas&backgroundColor=12294d",
-  "atiradora-precisa": "https://api.dicebear.com/9.x/adventurer/svg?seed=atiradora-precisa&backgroundColor=12294d",
-  "adepta-das-mares": "https://api.dicebear.com/9.x/lorelei/svg?seed=adepta-das-mares&backgroundColor=12294d",
-  "runista-menor": "https://api.dicebear.com/9.x/lorelei/svg?seed=runista-menor&backgroundColor=12294d",
-  "piromante-aprendiz": "https://api.dicebear.com/9.x/lorelei/svg?seed=piromante-aprendiz&backgroundColor=12294d",
-  "curandeira-do-bosque": "https://api.dicebear.com/9.x/lorelei/svg?seed=curandeira-do-bosque&backgroundColor=12294d",
-  "lamina-silenciosa": "https://api.dicebear.com/9.x/avataaars/svg?seed=lamina-silenciosa&backgroundColor=12294d",
-  "saqueadora": "https://api.dicebear.com/9.x/avataaars/svg?seed=saqueadora&backgroundColor=12294d",
-  "espiao-da-corte": "https://api.dicebear.com/9.x/avataaars/svg?seed=espiao-da-corte&backgroundColor=12294d",
-  "filhote-de-grifo": "https://robohash.org/filhote-de-grifo.png?set=set2&bgset=bg2&size=512x512",
-  "tartaruga-de-pedra": "https://robohash.org/tartaruga-de-pedra.png?set=set2&bgset=bg2&size=512x512",
-  "raposa-espectral": "https://robohash.org/raposa-espectral.png?set=set2&bgset=bg2&size=512x512",
-  "golem-de-barro": "https://robohash.org/golem-de-barro.png?set=set2&bgset=bg2&size=512x512",
-  "lanceiro-do-rio": "https://api.dicebear.com/9.x/personas/svg?seed=lanceiro-do-rio&backgroundColor=12294d",
-  "cavaleira-do-eclipse": "https://api.dicebear.com/9.x/personas/svg?seed=cavaleira-do-eclipse&backgroundColor=12294d",
-  "mestre-de-armas": "https://api.dicebear.com/9.x/personas/svg?seed=mestre-de-armas&backgroundColor=12294d",
-  "arqueira-da-lua": "https://api.dicebear.com/9.x/adventurer/svg?seed=arqueira-da-lua&backgroundColor=12294d",
-  "cacador-de-dragoes": "https://api.dicebear.com/9.x/adventurer/svg?seed=cacador-de-dragoes&backgroundColor=12294d",
-  "arquimaga-das-cinzas": "https://api.dicebear.com/9.x/lorelei/svg?seed=arquimaga-das-cinzas&backgroundColor=12294d",
-  "oraculo-cego": "https://api.dicebear.com/9.x/lorelei/svg?seed=oraculo-cego&backgroundColor=12294d",
-  "druida-da-floresta": "https://api.dicebear.com/9.x/lorelei/svg?seed=druida-da-floresta&backgroundColor=12294d",
-  "assassina-real": "https://api.dicebear.com/9.x/avataaars/svg?seed=assassina-real&backgroundColor=12294d",
-  "sombra-vingativa": "https://api.dicebear.com/9.x/avataaars/svg?seed=sombra-vingativa&backgroundColor=12294d",
-  "hidra-de-gelo": "https://robohash.org/hidra-de-gelo.png?set=set2&bgset=bg2&size=512x512",
-  "grifo-anciao": "https://robohash.org/grifo-anciao.png?set=set2&bgset=bg2&size=512x512",
-  "seraphina-lamina-do-amanhecer": "https://api.dicebear.com/9.x/personas/svg?seed=seraphina-lamina-do-amanhecer&backgroundColor=12294d",
-  "kael-arqueiro-do-fim": "https://api.dicebear.com/9.x/adventurer/svg?seed=kael-arqueiro-do-fim&backgroundColor=12294d",
-  "morgana-rainha-das-brumas": "https://api.dicebear.com/9.x/lorelei/svg?seed=morgana-rainha-das-brumas&backgroundColor=12294d",
-  "noctis-rei-assassino": "https://api.dicebear.com/9.x/avataaars/svg?seed=noctis-rei-assassino&backgroundColor=12294d",
-  "leviata-ancestral": "https://robohash.org/leviata-ancestral.png?set=set2&bgset=bg2&size=512x512",
-  "furia-controlada": "https://api.dicebear.com/9.x/notionists/svg?seed=furia-controlada&backgroundColor=12294d",
-  "escudo-de-runas": "https://api.dicebear.com/9.x/notionists/svg?seed=escudo-de-runas&backgroundColor=12294d",
-  "brisa-curativa": "https://api.dicebear.com/9.x/notionists/svg?seed=brisa-curativa&backgroundColor=12294d",
-  "olhar-do-falcao": "https://api.dicebear.com/9.x/notionists/svg?seed=olhar-do-falcao&backgroundColor=12294d",
-  "golpe-devastador": "https://api.dicebear.com/9.x/notionists/svg?seed=golpe-devastador&backgroundColor=12294d",
-  "muralha-de-espinhos": "https://api.dicebear.com/9.x/notionists/svg?seed=muralha-de-espinhos&backgroundColor=12294d",
-  "corrente-de-gelo": "https://api.dicebear.com/9.x/notionists/svg?seed=corrente-de-gelo&backgroundColor=12294d",
-  "quebra-da-bencao": "https://api.dicebear.com/9.x/notionists/svg?seed=quebra-da-bencao&backgroundColor=12294d",
-  "chuva-de-fogo": "https://api.dicebear.com/9.x/notionists/svg?seed=chuva-de-fogo&backgroundColor=12294d",
-  "renascimento": "https://api.dicebear.com/9.x/notionists/svg?seed=renascimento&backgroundColor=12294d",
-  "rede-reforcada": "https://api.dicebear.com/9.x/croodles/svg?seed=rede-reforcada&backgroundColor=12294d",
-  "espinhos-venenosos": "https://api.dicebear.com/9.x/croodles/svg?seed=espinhos-venenosos&backgroundColor=12294d",
-  "alarme-da-torre": "https://api.dicebear.com/9.x/croodles/svg?seed=alarme-da-torre&backgroundColor=12294d",
-  "manto-espelhado": "https://api.dicebear.com/9.x/croodles/svg?seed=manto-espelhado&backgroundColor=12294d",
-  "armadilha-de-gelo": "https://api.dicebear.com/9.x/croodles/svg?seed=armadilha-de-gelo&backgroundColor=12294d",
-  "ultimo-desejo": "https://api.dicebear.com/9.x/croodles/svg?seed=ultimo-desejo&backgroundColor=12294d",
-  "contramagia": "https://api.dicebear.com/9.x/croodles/svg?seed=contramagia&backgroundColor=12294d",
-  "fosso-profundo": "https://api.dicebear.com/9.x/croodles/svg?seed=fosso-profundo&backgroundColor=12294d",
+const CARD_ART={ /* v16.3: retratos The Battle for Wesnoth (GPL/CC BY-SA), commit fixado, por link */
+  "soldada-da-guarda": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/spearman-2.webp",
+  "escudeiro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/royal-guard.webp",
+  "espadachim": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/swordsman.webp",
+  "lanceira": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/javelineer.webp",
+  "arqueira-da-floresta": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/archer+female.webp",
+  "cacador": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/huntsman.webp",
+  "batedora": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/ranger+female.webp",
+  "aprendiz-arcana": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage+female.webp",
+  "ilusionista": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-silver.webp",
+  "iria-a-curandeira": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-white+female.webp",
+  "mercenaria": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/outlaw+female.webp",
+  "ladrao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/thief.webp",
+  "filhote-de-dragao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/glider.webp",
+  "lobo-gigante": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/wolves/wolf-great.webp",
+  "capita-da-guarda": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/lieutenant.webp",
+  "cavaleiro-real": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/knight.webp",
+  "arqueira-elfica": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/marksman+female.webp",
+  "feiticeira": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/sorceress.webp",
+  "assassino-das-sombras": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/assassin.webp",
+  "grifo-imperial": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/gryphon.webp",
+  "hidra-jovem": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/water-serpent.webp",
+  "rainha-leonora-de-aco": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/marshal-2.webp",
+  "azrael-arquimago-supremo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-arch.webp",
+  "bahamut-dragao-primordial": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/fire-dragon.webp",
+  "golpe-certeiro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/fencer.webp",
+  "muralha-viva": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/woses/wose.webp",
+  "olho-do-oraculo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/saurians/augur.webp",
+  "sopro-de-vida": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/shyde.webp",
+  "troca-de-destino": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-silver+female.webp",
+  "chamado-do-dragao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/dragonguard.webp",
+  "emboscada": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/footpad.webp",
+  "espinhos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/scorpion.webp",
+  "rede-de-caca": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/netcaster.webp",
+  "escudo-partido": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/heavy-infantry.webp",
+  "ultimo-suspiro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/wraith.webp",
+  "cacadora-de-titas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/assassin+female.webp",
+  "correntes-do-abismo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/lich.webp",
+  "virada-do-destino": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-light+female.webp",
+  "fosso-de-espinhos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/giant-spider.webp",
+  "sentinela-de-bronze": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/sentinel.webp",
+  "bruxa-das-cinzas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/dark-adept+female.webp",
+  "duelista-veloz": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/duelist.webp",
+  "golem-de-obsidiana": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/trolls/troll-warrior.webp",
+  "fenix-renascida": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/fire_guardian.webp",
+  "chuva-de-flechas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/master-bowman.webp",
+  "pacto-de-sangue": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/necromancer+female.webp",
+  "manto-de-sombras": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/shadow.webp",
+  "escudeira-do-amanhecer": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/swordsman-2.webp",
+  "piqueiro-da-muralha": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/pikeman.webp",
+  "recruta-valente": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/spearman.webp",
+  "arqueira-do-veu": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/banebow.webp",
+  "batedor-das-copas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/scout.webp",
+  "atiradora-precisa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/hunter.webp",
+  "adepta-das-mares": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/priestess.webp",
+  "runista-menor": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/runemaster.webp",
+  "piromante-aprendiz": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-red.webp",
+  "curandeira-do-bosque": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dunefolk/herbalist.webp",
+  "lamina-silenciosa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/thief+female.webp",
+  "saqueadora": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/footpad+female.webp",
+  "espiao-da-corte": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dunefolk/rover.webp",
+  "filhote-de-grifo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/falcon.webp",
+  "tartaruga-de-pedra": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/scuttler.webp",
+  "raposa-espectral": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/tritail-cat.webp",
+  "golem-de-barro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/mudcrawler.webp",
+  "lanceiro-do-rio": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/spearman.webp",
+  "cavaleira-do-eclipse": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/death-knight.webp",
+  "mestre-de-armas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/master-at-arms.webp",
+  "arqueira-da-lua": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/archer.webp",
+  "cacador-de-dragoes": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/thunderer.webp",
+  "arquimaga-das-cinzas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-arch+female.webp",
+  "oraculo-cego": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-light.webp",
+  "druida-da-floresta": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/druid.webp",
+  "assassina-real": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/nagas/dirkfang.webp",
+  "sombra-vingativa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/nightgaunt.webp",
+  "hidra-de-gelo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/big-icemonax.webp",
+  "grifo-anciao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/roc.webp",
+  "seraphina-lamina-do-amanhecer": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/lady.webp",
+  "kael-arqueiro-do-fim": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/ranger.webp",
+  "morgana-rainha-das-brumas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/sylph.webp",
+  "noctis-rei-assassino": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/orcs/sovereign.webp",
+  "leviata-ancestral": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/kraken.webp",
+  "furia-controlada": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/ulfserker.webp",
+  "escudo-de-runas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/guard.webp",
+  "brisa-curativa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/shaman.webp",
+  "olhar-do-falcao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dunefolk/falconer.webp",
+  "golpe-devastador": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/iron-mauler.webp",
+  "muralha-de-espinhos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/woses/ancient-wose.png",
+  "corrente-de-gelo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/small-icemonax.webp",
+  "quebra-da-bencao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/spectre.webp",
+  "chuva-de-fogo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/inferno.webp",
+  "renascimento": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/fire_wraith_A.webp",
+  "rede-reforcada": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/deep-tentacle.webp",
+  "espinhos-venenosos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/scorpion-elder.webp",
+  "alarme-da-torre": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/sergeant.webp",
+  "manto-espelhado": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/ghost.webp",
+  "armadilha-de-gelo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/yeti.webp",
+  "ultimo-desejo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/soulless.webp",
+  "contramagia": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-white.webp",
+  "fosso-profundo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/cuttlefish.webp",
+  "golpe-no-dragao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/halberdier.webp",
+  "dragao-carmesim": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/flameheart.webp",
+  "dragao-esmeralda": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/warden.webp",
+  "dragao-celeste": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/hurricane.webp",
 };
 const slugify=n=>String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const artFor=c=>c?(c.art||CARD_ART[slugify(c.n)]||""):"";
@@ -1746,6 +1763,9 @@ const DEFS=[
   {n:"Contramagia",t:"armadilha",r:"lendaria",price:650,fx:"contramagia",txt:"Armadilha — Adversário usa uma Magia: ela é anulada.",set:"exp2",released:true,art:""},
   {n:"Fosso Profundo",t:"armadilha",r:"lendaria",price:600,fx:"fossoProfundo",txt:"Armadilha — Especial ou Lendária adversária ataca: o ataque é anulado e ela perde 3 ATK permanente.",set:"exp2",released:true,art:""},
 ];
+/* v16.3: ATK +1 em todas as Unidades (base + expansões) — balanceamento testado em simulação */
+DEFS.forEach(c=>{if(c.t==="unidade")c.atk+=1;});
+
 DEFS.forEach(c=>{if(!c.set){c.set="base";c.released=true;}});
 const SETS={base:{n:"Deck base",short:"BASE"},exp1:{n:"Expansão I — Chamas do Abismo",short:"EXPANSÃO I"},exp2:{n:"Expansão II — Ecos de Mitorya",short:"EXPANSÃO II"}};
 const EXPANSION_CARDS=DEFS.filter(c=>c.set!=="base"&&c.released);
@@ -1764,6 +1784,10 @@ const DRAGONS=[
  {id:"celeste",n:"Dragão Celeste",txt:"Quem der o golpe final: compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o seu time, inclusive quem entrar depois) e revela todas as ocultas do adversário (armadilhas reveladas vão ao fundo do baralho)."},
 ];
 const PHASES=["Compra","Invocação","Efeitos","Revelação","Ataque"];
+const SUMMON_LIMIT=1; /* v16.3: 1 invocação por turno — mesmo limite/guarda para humano, robô e online.
+   Exceção única: quem joga em segundo invoca 2 Unidades só no primeiro turno dele (turno 2 da partida).
+   Recém-invocada não é tributável no mesmo turno, então o combo invocar-e-sacrificar continua impossível. */
+function summonLimitFor(p){return (typeof G!=="undefined"&&G&&p!==G.starter&&G.turn===2)?2:SUMMON_LIMIT;}
 let uid=1;
 function buildDeck(names){
   names=names||BASE_DECK;
@@ -1783,7 +1807,7 @@ function newGame(mode,rng,opts){
   const starter=opts.starter!==undefined?opts.starter:(rng()<0.5?0:1);
   const deckNames=deckOwner===0?playerDeck:opponentDeck;
   const deck=shuffle(buildDeck(deckNames),rng);
-  const cfg={life:opts.life||15,unitSlots:opts.unitSlots||4,trapSlots:opts.trapSlots||3,
+  const cfg={life:opts.life||10,lifeCap:opts.lifeCap||12,unitSlots:opts.unitSlots||4,trapSlots:opts.trapSlots||3,
     dragonHp:opts.dragonHp||3,blessing:opts.blessing!==false,drawPerTurn:opts.drawPerTurn||1,pierce:opts.pierce||0,haste:!!opts.haste,extraCommon:opts.extraCommon!==undefined?opts.extraCommon:true};
   const dragon={...DRAGONS[Math.floor(rng()*3)],hp:cfg.dragonHp,maxHp:cfg.dragonHp,alive:true};
   G={mode,rng,matchId:opts.matchId||(mode+"-"+Date.now().toString(36)+"-"+Math.floor(rng()*1e12).toString(36)),surrenderedBy:null,deck,deckNames,playerDeck,opponentDeck,deckOwner,starter,dragon,cfg,turn:1,current:starter,phase:0,over:false,winner:null,
@@ -1795,12 +1819,13 @@ function newGame(mode,rng,opts){
   log("Moeda: deck sorteado = "+(deckOwner===0?(mode==="bot"?"seu deck":"deck do Jogador 1"):(mode==="bot"?"deck do adversário":"deck do Jogador 2"))+" ("+deckNames.length+" cartas). Quem começa: "+G.players[starter].name+".");
   for(let i=0;i<5;i++){drawInitial(0);drawInitial(1);}
   drawInitial(opp(starter));
-  log(G.players[starter].name+" começa. "+G.players[opp(starter)].name+" tem 6 cartas na mão inicial.");
+  log(G.players[starter].name+" começa. "+G.players[opp(starter)].name+" tem 6 cartas na mão inicial e invoca 2 Unidades no primeiro turno dele.");
   beginTurn(true);
   return G;
 }
 function log(s){if(G)G.log.push(s);}
 function P(i){return G.players[i];}
+function healPlayer(p,n){const cap=(G.cfg&&G.cfg.lifeCap)||12;const before=P(p).hp;P(p).hp=Math.min(cap,P(p).hp+n);return P(p).hp-before;}
 function opp(i){return 1-i;}
 function drawInitial(p){
   let card=G.deck.shift();
@@ -1827,10 +1852,10 @@ function damageDragon(p){
   if(!G.dragon.alive||G.over)return;
   G.dragon.hp--;
   log(G.dragon.n+" está com "+Math.max(0,G.dragon.hp)+" de vida.");
-  if(G.dragon.hp===1)log("⚠ "+G.dragon.n+" EXPOSTO, com 1 de vida! O próximo golpe final leva a Bênção do Dragão — Golpe guardado é público: conteste no seu turno antes que ele acerte.");
+  if(G.dragon.hp===1){if(typeof playSfx==="function")playSfx("dragao-exposto");}if(G.dragon.hp===1)log("⚠ "+G.dragon.n+" EXPOSTO, com 1 de vida! O próximo golpe final leva a Bênção do Dragão — Golpe guardado é público: conteste no seu turno antes que ele acerte.");
   if(G.dragon.hp>0)return;
   G.dragon.alive=false;
-  log(P(p).name+" derrotou o "+G.dragon.n+"!");
+  log(P(p).name+" derrotou o "+G.dragon.n+"!");if(typeof playSfx==="function"){playSfx("dragao-derrotado");setTimeout(()=>playSfx("bencao-dragao"),600);}
   if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode!=="2p"&&p===(G.mode==="online"?viewer():0))missionProgress("dragao1");
   G.deck=G.deck.filter(c=>c.t!=="golpe");
   G.players.forEach(pl=>pl.hand=pl.hand.filter(c=>c.t!=="golpe"));
@@ -1844,7 +1869,7 @@ function damageDragon(p){
     const u=P(p).units.filter(Boolean).sort((a,b)=>atkOf(b)-atkOf(a))[0];
     if(u){u.permAtk=(u.permAtk||0)+2;log(u.n+" ganhou +2 ATK permanente extra.");}
     else log("Sem Unidade em campo para o bônus extra do Carmesim.");
-  }else if(G.dragon.id==="esmeralda"){P(p).hp+=3;log(P(p).name+" recuperou 3 de vida ("+P(p).hp+").");}
+  }else if(G.dragon.id==="esmeralda"){healPlayer(p,3);log(P(p).name+" recuperou 3 de vida ("+P(p).hp+").");}
   else if(G.dragon.id==="celeste"){revealAllHidden(opp(p),true);}
 }
 function revealAllHidden(p,discardTraps){
@@ -1889,8 +1914,7 @@ function canSummon(p,card){
   if(G.phase!==1)return false;
   if(G.cfg&&G.cfg.extraCommon){
     const count=G.summonCount||0;
-    if(count>=(G.cfg.extraCommon==="unlimited"?99:2))return false;
-    if(count===1&&G.summonedNonCommon&&card.r!=="comum")return false;
+    if(count>=(G.cfg.extraCommon==="unlimited"?99:summonLimitFor(p)))return false;
   }else if(G.summoned)return false;
   const free=P(p).units.filter(u=>!u).length;
   const cost=sacrificeCost(card);
@@ -1927,8 +1951,8 @@ function entryEffect(p,slot){
   const others=P(p).units.map((x,i)=>x&&i!==slot&&x.faceUp?i:-1).filter(i=>i>=0);
   switch(u.fx){
     case "compra1":log(u.n+": "+P(p).name+" compra 1 carta.");drawCards(p,1,u.n);break;
-    case "cura1":P(p).hp+=1;log(u.n+": +1 de vida ("+P(p).hp+").");break;
-    case "cura2":P(p).hp+=2;log(u.n+": +2 de vida ("+P(p).hp+").");break;
+    case "cura1":healPlayer(p,1);log(u.n+": +1 de vida ("+P(p).hp+").");break;
+    case "cura2":healPlayer(p,2);log(u.n+": +2 de vida ("+P(p).hp+").");break;
     case "lanceira":{
       const h=P(p).units.findIndex(x=>x&&!x.faceUp);
       if(h>=0){P(p).units[h].faceUp=true;log("Lanceira revelou "+P(p).units[h].n+" (pode atacar neste turno).");entryEffect(p,h);}
@@ -1943,7 +1967,7 @@ function entryEffect(p,slot){
     case "cinzas":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
       if(foes.length){foes[0].permAtk=(foes[0].permAtk||0)-1;log("Bruxa das Cinzas: "+foes[0].n+" perdeu 1 ATK permanente (agora "+atkOf(foes[0])+").");}
       else log("Bruxa das Cinzas: nenhuma Unidade adversária face pra cima.");break;}
-    case "fenix":P(p).hp+=2;log("Fênix Renascida: +2 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,u.n);break;
+    case "fenix":healPlayer(p,2);log("Fênix Renascida: +2 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,u.n);break;
     case "cacadora":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
       if(foes.length){foes[0].permAtk=(foes[0].permAtk||0)-2;log("Caçadora de Titãs: "+foes[0].n+" perdeu 2 ATK permanente (agora "+atkOf(foes[0])+").");}
       else log("Caçadora de Titãs: nenhuma Unidade adversária face pra cima para enfraquecer.");break;}
@@ -1954,7 +1978,7 @@ function entryEffect(p,slot){
     case "compraSeClasse":{const has=P(p).units.some((x,i)=>x&&i!==slot&&x.faceUp&&x.c===u.c);
       if(has){log(u.n+": sinergia de classe, compra 1 carta.");drawCards(p,1,u.n);}break;}
     case "curaSeClasse":{const has=P(p).units.some((x,i)=>x&&i!==slot&&x.faceUp&&x.c===u.c);
-      if(has){P(p).hp+=1;log(u.n+": sinergia de classe, +1 de vida ("+P(p).hp+").");}break;}
+      if(has){healPlayer(p,1);log(u.n+": sinergia de classe, +1 de vida ("+P(p).hp+").");}break;}
     case "aliadoDef1":if(others.length){const t=P(p).units[others[0]];t.permDef=(t.permDef||0)+1;log(u.n+": "+t.n+" +1 DEF permanente.");}break;
     case "aliadoAtk1":if(others.length){const t=P(p).units[others[0]];t.permAtk=(t.permAtk||0)+1;log(u.n+": "+t.n+" +1 ATK permanente.");}break;
     case "aliadoAtkTemp":if(others.length){const t=P(p).units[others[0]];t.tempAtk=(t.tempAtk||0)+1;log(u.n+": "+t.n+" +1 ATK neste turno.");}break;
@@ -1966,7 +1990,7 @@ function entryEffect(p,slot){
       foes.forEach(x=>x.permAtk=(x.permAtk||0)-1);
       log(u.n+": "+foes.length+" Unidade(s) adversária(s) perderam 1 ATK permanente.");break;}
     case "vigiaDragao":if(G.dragon.alive&&G.dragon.hp===1){log(u.n+": o Dragão está EXPOSTO, compra 1 carta.");drawCards(p,1,u.n);}break;
-    case "druida":P(p).hp+=1;log(u.n+": +1 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,u.n);break;
+    case "druida":healPlayer(p,1);log(u.n+": +1 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,u.n);break;
     case "congelaEntrada":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
       if(foes.length){foes[0].noAttack=1;log(u.n+": "+foes[0].n+" não pode atacar no próximo turno dela.");}break;}
     case "kael":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
@@ -1981,7 +2005,7 @@ function entryEffect(p,slot){
         ["faceUp","justSummoned","attacked","permAtk","permDef","tempAtk","tempDef","entryDone","lockReveal","revealedVoluntary","noAttack"].forEach(k=>delete back[k]);
         P(opp(p)).hand.push(back);log(u.n+": "+back.n+" voltou à mão de "+P(opp(p)).name+".");}
       else log(u.n+": nenhuma Especial/Lendária adversária para devolver.");break;}
-    case "leviata":P(p).hp+=2;log(u.n+": +2 de vida ("+P(p).hp+").");
+    case "leviata":healPlayer(p,2);log(u.n+": +2 de vida ("+P(p).hp+").");
       if(others.length){const t=P(p).units[others[0]];t.permDef=(t.permDef||0)+2;log(u.n+": "+t.n+" +2 DEF permanente.");}break;
   }
 }
@@ -2034,14 +2058,14 @@ function playEffect(p,handIdx,target){
       if(target.kind==="unit"){const u=P(opp(p)).units[target.slot];u.faceUp=true;log("Olho do Oráculo revelou "+u.n+".");}
       else{const t=P(opp(p)).traps[target.slot];t.revealed=true;log("Olho do Oráculo revelou a armadilha "+t.n+" (continua armada).");}
       break;
-    case "sopro":P(p).hp+=3;log(P(p).name+" recuperou 3 de vida ("+P(p).hp+").");break;
+    case "sopro":healPlayer(p,3);log(P(p).name+" recuperou 3 de vida ("+P(p).hp+").");break;
     case "troca":{const u=P(p).units[target.slot];P(p).units[target.slot]=null;G.deck.push(u);log(u.n+" voltou ao fundo do baralho.");drawCards(p,2,"Troca de Destino");break;}
     case "correntes":{const u=P(opp(p)).units[target.slot];P(opp(p)).units[target.slot]=null;
       const back={...u};delete back.faceUp;delete back.justSummoned;delete back.attacked;delete back.permAtk;delete back.permDef;delete back.tempAtk;delete back.tempDef;delete back.entryDone;delete back.lockReveal;delete back.revealedVoluntary;
       P(opp(p)).hand.push(back);log("Correntes do Abismo: "+u.n+" voltou à mão de "+P(opp(p)).name+".");break;}
     case "virada":{const oppBig=P(opp(p)).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
       const myBig=P(p).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
-      if((oppBig&&!myBig)||P(p).hp<P(opp(p)).hp){log("Virada do Destino: você estava atrás — compre 2 e recupere 2 de vida.");P(p).hp+=2;drawCards(p,2,"Virada do Destino");}
+      if((oppBig&&!myBig)||P(p).hp<P(opp(p)).hp){log("Virada do Destino: você estava atrás — compre 2 e recupere 2 de vida.");healPlayer(p,2);drawCards(p,2,"Virada do Destino");}
       else{log("Virada do Destino: compre 1 carta.");drawCards(p,1,"Virada do Destino");}
       break;}
     case "chuva":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);
@@ -2050,7 +2074,7 @@ function playEffect(p,handIdx,target){
     case "pacto":P(p).hp-=2;log("Pacto de Sangue: "+P(p).name+" perdeu 2 de vida ("+P(p).hp+") e compra 2 cartas.");drawCards(p,2,"Pacto de Sangue");break;
     case "golpe3":{const u=P(p).units[target.slot];u.tempAtk=(u.tempAtk||0)+3;log(u.n+" +3 ATK neste turno.");break;}
     case "muralha3":{const u=P(p).units[target.slot];u.tempDef=(u.tempDef||0)+3;u.tempDefUntil=G.turn+1;log(u.n+" +3 DEF até o fim do turno do adversário.");break;}
-    case "brisa":P(p).hp+=2;log(P(p).name+" recuperou 2 de vida ("+P(p).hp+").");break;
+    case "brisa":healPlayer(p,2);log(P(p).name+" recuperou 2 de vida ("+P(p).hp+").");break;
     case "congela":{const u=P(opp(p)).units[target.slot];u.noAttack=1;log(u.n+" não pode atacar no próximo turno dela.");break;}
     case "quebraBencao":{const had=P(opp(p)).dragonBlessing;P(opp(p)).dragonBlessing=false;
       const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);foes.forEach(x=>x.permAtk=(x.permAtk||0)-1);
@@ -2058,7 +2082,7 @@ function playEffect(p,handIdx,target){
     case "chuvaFogo":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);
       foes.forEach(x=>x.permAtk=(x.permAtk||0)-2);
       log(foes.length?"Chuva de Fogo: "+foes.length+" Unidade(s) adversária(s) perderam 2 ATK permanente.":"Chuva de Fogo: nenhuma Unidade adversária face pra cima.");break;}
-    case "renascimento":P(p).hp+=4;log(P(p).name+" recuperou 4 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,"Renascimento");break;
+    case "renascimento":healPlayer(p,4);log(P(p).name+" recuperou 4 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,"Renascimento");break;
     case "chamado":
       if(G.dragon.alive){log("Chamado do Dragão: 1 de dano no Dragão.");damageDragon(p);}
       else drawCards(p,1,"Chamado do Dragão");
@@ -2118,7 +2142,7 @@ function attack(p,slot,targetSlot){
     if(triggerTrap(o,"espinhos"))damagePlayer(p,2,"Espinhos");
     if(P(p).units[slot]===u&&triggerTrap(o,"veneno")){u.permAtk=(u.permAtk||0)-2;log("Espinhos Venenosos: "+u.n+" perdeu 2 ATK permanente (agora "+atkOf(u)+").");}
     if((u.fx==="compraDerrota"||u.fx==="kael")&&P(p).units[slot]===u){log(u.n+": compra 1 carta.");drawCards(p,1,u.n);}
-    if(u.fx==="compraDerrotaCura"&&P(p).units[slot]===u){P(p).hp+=1;log(u.n+": compra 1 carta e +1 de vida ("+P(p).hp+").");drawCards(p,1,u.n);}
+    if(u.fx==="compraDerrotaCura"&&P(p).units[slot]===u){healPlayer(p,1);log(u.n+": compra 1 carta e +1 de vida ("+P(p).hp+").");drawCards(p,1,u.n);}
   }else if(A===D){
     P(o).units[targetSlot]=null;G.deck.push(d);
     P(p).units[slot]=null;G.deck.push(u);
@@ -2155,8 +2179,8 @@ function botEffectPlan(p,c){
   const o=opp(p);
   if(c.t==="armadilha")return {doIt:true,target:null};
   if(c.fx==="sopro"&&P(p).hp<=9)return {doIt:true};
-  if(c.fx==="brisa"&&P(p).hp<=11)return {doIt:true};
-  if(c.fx==="renascimento"&&(P(p).hp<=11||P(p).hand.length<=3))return {doIt:true};
+  if(c.fx==="brisa"&&P(p).hp<=10)return {doIt:true};
+  if(c.fx==="renascimento"&&(P(p).hp<=8||P(p).hand.length<=3))return {doIt:true};
   if(c.fx==="chamado")return {doIt:true};
   if(c.fx==="golpe"||c.fx==="golpe3"){const s=P(p).units.findIndex(u=>eligibleAttacker(u));if(s>=0)return {doIt:true,target:{side:p,kind:"unit",slot:s}};}
   if(c.fx==="muralha"||c.fx==="muralha3"){const cand=P(p).units.map((u,s)=>({u,s})).filter(x=>x.u&&x.u.faceUp).sort((a,b)=>defOf(a.u)-defOf(b.u));
@@ -2182,7 +2206,7 @@ function botTakeTurn(){
   const units=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
     .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
   let guardSummon=0;
-  while(guardSummon++<5){
+  while(guardSummon++<=summonLimitFor(p)){
     const cand=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
       .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
     if(!cand.length)break;
@@ -2411,7 +2435,7 @@ function renderActions(){
   if(G.phase===1){
     hint(typeof tributeFlow!=="undefined"&&tributeFlow
       ?"Tributo: selecione "+tributeFlow.cost+" Unidade(s) destacada(s) ("+sacSel.length+"/"+tributeFlow.cost+"). Clique fora das destacadas para cancelar sem custo."
-      :"Invocação ("+((G.summonCount||0))+"/2): toque numa Unidade dourada da mão e escolha o estilo no meio da tela. Até 2 por turno, pelo menos uma Comum. Especial sacrifica 1, Lendária sacrifica 2.");
+      :"Invocação ("+((G.summonCount||0))+"/"+summonLimitFor(G.current)+")"+(summonLimitFor(G.current)===2?" — seu primeiro turno jogando em segundo: pode invocar 2 Unidades!":" — uma por turno, o mesmo limite do robô")+": "+(((G.summonCount||0)<summonLimitFor(G.current))?"escolha bem a Unidade deste turno.":"limite do turno atingido, avance a fase.")+" Toque numa Unidade dourada da mão e escolha o estilo. Especial sacrifica 1, Lendária sacrifica 2 (tributo de turno anterior).");
   }else if(G.phase===2){
     hint("Efeitos: use até 1 Magia ou Armadilha dourada. Se pedir alvo, toque no alvo.");
     if(sel&&sel.kind==="hand"){
@@ -2634,7 +2658,10 @@ function scheduleAutoCheck(delay){
 }
 async function afterObjective(){
   if(G.over){render();return;}
-  if(G.phase===1)await enterPhase(2);
+  /* v16.3: 1 invocação por turno para todo mundo. A fase de Invocação
+     avança sozinha quando não resta invocação legal (limite atingido ou
+     nenhuma carta invocável); quem não quiser invocar avança no botão. */
+  if(G.phase===1){if(hasLegalAction(G.current)){render();}else await enterPhase(2);}
   else if(G.phase===2)await enterPhase(3);
   else if(G.phase===3){if(hasLegalAction(G.current)){render();}else await enterPhase(4);}
   else if(G.phase===4){if(hasLegalAction(G.current)){render();}else finishTurn();}
@@ -3054,12 +3081,10 @@ function summonBlockReason(p,c){
   if(!c||c.t!=="unidade")return "Escolha uma Unidade da mão para invocar.";
   if(G.phase!==1)return "Invocação é na fase de Invocação.";
   const count=G.summonCount||0;
-  if(count>=2)return "Você já invocou 2 Unidades neste turno.";
-  if(count===1&&G.summonedNonCommon&&c.r!=="comum")
-    return "A segunda invocação do turno precisa ser uma Unidade Comum.";
+  if(count>=summonLimitFor(p))return "Você já invocou neste turno — o limite é "+summonLimitFor(p)+" invocação(ões) neste turno, o mesmo do robô.";
   const cost=sacrificeCost(c),elig=eligibleSacrifices(p).length;
   if(elig<cost)return c.n+" pede "+cost+" tributo(s), mas você só tem "+elig+
-    " Unidade(s) tributável(is) (face pra cima e que não acabou de entrar). Invoque uma Comum antes ou avance a fase.";
+    " Unidade(s) tributável(is) (face pra cima e de turno anterior). Avance a fase e prepare o tributo para o próximo turno.";
   const free=P(p).units.filter(u=>!u).length;
   if(free+cost<=0)return "Seu campo de Unidades está cheio.";
   return null;
@@ -3269,6 +3294,7 @@ function doDirect(){if(sel)performAttack(G.current,sel.idx,"direct");}
 
 async function botTurnAnimated(){
   const tok=gameToken,p=G.current,o=opp(p);
+  if(G.tutorial)return tutorialBotTurn(tok);
   animLock=true;render();
   await showActionPop({kind:"turn",title:"Vez do seu adversário",text:"O robô vai jogar agora. Observe cada ação.",dur:1250});
   if(tok!==gameToken)return;
@@ -3276,7 +3302,7 @@ async function botTurnAnimated(){
   G.phase=1;render();await showBanner(phaseBannerText(1),750);
   const oppBigNow=P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
   let summonGuard=0;
-  while(summonGuard++<3&&!G.over&&tok===gameToken){
+  while(summonGuard++<=summonLimitFor(p)&&!G.over&&tok===gameToken){
     const units=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
       .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
     if(!units.length)break;
@@ -3788,6 +3814,7 @@ function doReset(){
   toast("Progresso apagado. Amigos, histórico e seu código de jogador foram mantidos.");
 }
 function awardMatch(){
+  if(G&&G.tutorial)return "🎓 Tutorial concluído — sem créditos, era treino.";
   if(!G||!G.over||!S)return "";
   ensureV14State();
   if(!G.matchId)G.matchId="legacy-"+gameToken+"-"+(G._startedAt||0);
@@ -4074,6 +4101,7 @@ async function hostExecuteAction(a){
   else if(a.kind==="attack"){await performAttack(1,a.slot,a.target);}
   else if(a.kind==="advance"){if(G.phase===4)finishTurn();else await advance();}
   else if(a.kind==="discard"){await endTurnFlow(a.idxs);}
+  else if(a.kind==="timeout"){log("⏱ O tempo acabou — o convidado passa a vez.");await endTurnFlow();}
   broadcastOnlineState();
   ON.originId=null;
 }
@@ -4871,9 +4899,9 @@ function initDrag(){
 
 /* ---- tutorial guiado (só na primeira vez + botão para refazer) ---- */
 const TUTORIAL_STEPS=[
- {t:"Bem-vindo ao Mitorya! 🎴",p:"Você e seu adversário têm 15 de vida e campo de 4 Unidades + 3 Efeitos/armadilhas. Vença reduzindo a vida dele a zero. O Dragão no pedestal no centro é o objetivo disputado: quem der o golpe final compra 2 cartas e ganha a Bênção (+1 ATK permanente para todo o time)."},
+ {t:"Bem-vindo ao Mitorya! 🎴",p:"Você e seu adversário têm 10 de vida (cura até o teto de 12) e campo de 4 Unidades + 3 Efeitos/armadilhas. Vença reduzindo a vida dele a zero. O Dragão no pedestal no centro é o objetivo disputado: quem der o golpe final compra 2 cartas e ganha a Bênção (+1 ATK permanente para todo o time)."},
  {t:"As fases do turno",p:"Cada turno passa por Compra → Invocação → Efeitos → Revelação → Ataque. O botão redondo de setinhas avança a fase; a bandeirinha encerra o turno. Segure o botão para ver o nome dele."},
- {t:"Invocar e blefar",p:"Você pode invocar até 2 Unidades por turno, desde que pelo menos uma seja Comum. Clique numa Unidade dourada da mão e escolha o estilo no meio da tela (no PC, arrastar é com o botão direito do mouse; no celular, com o toque). Se pedir tributo, a tela escurece e só as Unidades tributáveis piscam. Olho aberto = face pra cima. Olho fechado = oculta, um blefe: o adversário não sabe quem é até atacar."},
+ {t:"Invocar e blefar",p:"Você pode invocar 1 Unidade por turno — o mesmo limite do robô e do adversário online. Escolha bem: Especial e Lendária pedem tributo de Unidade de turno anterior. Clique numa Unidade dourada da mão e escolha o estilo no meio da tela (no PC, arrastar é com o botão direito do mouse; no celular, com o toque). Se pedir tributo, a tela escurece e só as Unidades tributáveis piscam. Olho aberto = face pra cima. Olho fechado = oculta, um blefe: o adversário não sabe quem é até atacar."},
  {t:"Bolinhas de tributo ●●",p:"Carta com 1 bolinha no canto precisa de 1 sacrifício; com 2 bolinhas, 2 sacrifícios. Comum não tem bolinha e entra de graça. No inspetor à esquerda (no celular, na carta grande) está escrito quantos sacrifícios ela pede."},
  {t:"Atacar",p:"Na fase de Ataque, arraste sua Unidade para cima da Unidade inimiga (botão direito no PC, toque no celular) ou clique nas duas. ATK maior que a DEF vence e o dono perde a diferença. ATK igual à DEF: as duas morrem. Sem Unidade inimiga em campo, ataque direto com as espadas."},
  {t:"Golpe do Dragão 🔥",p:"Ao comprar Golpe no Dragão, ele fica guardado (o adversário vê!) e acerta sozinho no começo do seu próximo turno. Três golpes derrubam o Dragão. Com 1 de vida ele fica EXPOSTO: conteste o golpe final no seu turno antes que o Golpe guardado do adversário acerte."},
@@ -4948,6 +4976,219 @@ if(typeof module!=="undefined"&&module.exports){
     awardMatch,recordMatchHistory,summonBlockReason,tributeToggle,botEffectPlan,DECK_MAX,
     get G(){return G;},setPhase:v=>{G.phase=v;},get S(){return S;},set S(v){S=v;},get tutorialStep(){return tutorialStep;}};
 }
+
+/* ================= v16.3: sons por arquivo (assets/sons) =================
+   Sidney sobe os arquivos no GitHub com os nomes da lista
+   (mitorya-lista-de-sons.md). O jogo tenta .ogg e cai para .mp3.
+   Arquivo ausente = silêncio naquela ação, nunca quebra. */
+const SFX_DIR="assets/sons/efeitos/",MUSIC_DIR="assets/sons/trilhas/";
+const _sfxCache={},_sfxMissing=new Set();let _musicEl=null,_musicName="",_audioUnlocked=false;
+function _tryAudio(base,onOk,onFail){
+  const a=new Audio();let triedMp3=false;
+  a.preload="auto";
+  a.onerror=()=>{if(!triedMp3){triedMp3=true;a.src=base+".mp3";}else if(onFail)onFail();};
+  a.oncanplaythrough=()=>{a.oncanplaythrough=null;if(onOk)onOk(a);};
+  a.src=base+".ogg";
+  return a;
+}
+function playSfx(name,vol){
+  if(typeof soundOn!=="undefined"&&!soundOn)return;
+  if(_sfxMissing.has(name))return;
+  const cached=_sfxCache[name];
+  if(cached){try{const c=cached.cloneNode();c.volume=vol==null?0.8:vol;c.play().catch(()=>{});}catch(e){}return;}
+  _tryAudio(SFX_DIR+name,a=>{_sfxCache[name]=a;try{a.volume=vol==null?0.8:vol;a.play().catch(()=>{});}catch(e){}},
+    ()=>{_sfxMissing.add(name);});
+}
+function playMusic(name){
+  if(typeof soundOn!=="undefined"&&!soundOn){stopMusic();return;}
+  if(_musicName===name&&_musicEl&&!_musicEl.paused)return;
+  if(_sfxMissing.has("musica:"+name))return;
+  stopMusic();_musicName=name;
+  _tryAudio(MUSIC_DIR+name,a=>{if(_musicName!==name)return;_musicEl=a;a.loop=true;a.volume=0.32;a.play().catch(()=>{});},
+    ()=>{_sfxMissing.add("musica:"+name);});
+}
+function stopMusic(){if(_musicEl){try{_musicEl.pause();}catch(e){}_musicEl=null;}_musicName="";}
+document.addEventListener("pointerdown",()=>{_audioUnlocked=true;},{once:false});
+/* ganchos de som nas ações principais (sem mudar a lógica) */
+(function(){
+  const wrap=(fnName,before)=>{const orig=window[fnName];if(typeof orig!=="function")return;
+    window[fnName]=async function(...args){try{before&&before(...args);}catch(e){}return orig.apply(this,args);};};
+  wrap("performSummon",()=>{const c=(typeof sel!=="undefined"&&sel&&G)?P(G.current).hand[sel.idx]:null;
+    if(c)playSfx(c.r==="lendaria"?"invocar-lendaria":c.r==="especial"?"invocar-especial":"invocar-comum");});
+  wrap("performAttack",()=>playSfx("ataque"));
+  wrap("performReveal",()=>playSfx("carta-revelar"));
+  wrap("performEffect",()=>{const c=(typeof sel!=="undefined"&&sel&&G)?P(G.current).hand[sel.idx]:null;
+    playSfx(c&&c.t==="armadilha"?"carta-virar-oculta":"magia");});
+  const _buyPack=window.buyPack;
+  if(typeof _buyPack==="function")window.buyPack=function(...a){playSfx("pacote-abrir");return _buyPack.apply(this,a);};
+  const _sendEmote=window.sendEmote;
+  if(typeof _sendEmote==="function")window.sendEmote=function(...a){playSfx("emote",0.5);return _sendEmote.apply(this,a);};
+  const _surrender=window.surrenderMatch;
+  if(typeof _surrender==="function")window.surrenderMatch=function(...a){playSfx("derrota");return _surrender.apply(this,a);};
+  const _toggleSound=window.toggleSound;
+  if(typeof _toggleSound==="function")window.toggleSound=function(){_toggleSound();if(!soundOn)stopMusic();};
+})();
+
+/* ================= v16.3: cronômetro de turno (40s) =================
+   Pequeno na barra de cima da partida; últimos 5s piscando em vermelho;
+   animação "o tempo acabou"; estourou, passa a vez sem punição extra.
+   Conta só decisão: pausa em animação/showcase/tributo guiado/popups.
+   Tutorial sem relógio. Online: cada um conta o próprio turno e o host
+   executa o timeout (tolerância natural da sincronização). */
+let timerMode=40;try{const _tm=parseInt(localStorage.getItem("mitorya-timer")||"40",10);if([0,40,60].includes(_tm))timerMode=_tm;}catch(e){}
+let _timerLeft=40,_timerKey="",_timerLastTick=0,_timerWarned={};
+function toggleTimerMode(){
+  timerMode=timerMode===40?60:timerMode===60?0:40;
+  try{localStorage.setItem("mitorya-timer",String(timerMode));}catch(e){}
+  const b=document.getElementById("timerBtn");if(b)b.textContent="⏱ Cronômetro: "+(timerMode?timerMode+"s":"desligado");
+  _timerKey="";toast(timerMode?("Cronômetro de turno: "+timerMode+" segundos"):"Cronômetro desligado");
+}
+function _timerPaused(){
+  if(typeof animLock!=="undefined"&&animLock)return true;
+  if(typeof tributeFlow!=="undefined"&&tributeFlow)return true;
+  for(const id of ["showcase","summonPop","coinToss","endScreen","overlay","settingsMenu","bigCardOv","actionPop"]){
+    const el=document.getElementById(id);if(el&&el.classList.contains("on"))return true;
+  }
+  return false;
+}
+function _timerExpire(){
+  playSfx("cronometro-estourou");
+  const anim=document.getElementById("timeUpAnim");
+  if(anim){anim.classList.remove("on");void anim.offsetWidth;anim.classList.add("on");
+    setTimeout(()=>anim.classList.remove("on"),1500);}
+  if(typeof log==="function")log("⏱ O tempo acabou — "+P(G.current).name+" passa a vez.");
+  if(G.mode==="online"&&typeof ON!=="undefined"&&ON.role==="guest"&&!ON.optimistic){
+    sendOnlineAction({kind:"timeout"});ON.optimistic=true;
+    endTurnFlow().finally(()=>{ON.optimistic=false;});
+  }else{
+    endTurnFlow();
+  }
+}
+setInterval(()=>{
+  const el=document.getElementById("turnTimer");if(!el)return;
+  const inMatch=document.getElementById("screenMatch")&&document.getElementById("screenMatch").classList.contains("on");
+  const active=inMatch&&typeof G!=="undefined"&&G&&!G.over&&!G.tutorial&&timerMode>0&&
+    (G.mode==="2p"||(G.mode==="online"?G.current===viewer():G.current===0));
+  if(!active){el.classList.remove("on","warn","danger");_timerKey="";return;}
+  const key=G.matchId+"|"+G.turn+"|"+G.current;
+  if(key!==_timerKey){_timerKey=key;_timerLeft=timerMode;_timerWarned={};playSfx("turno-comecar",0.5);}
+  const now=Date.now();
+  if(_timerLastTick&&!_timerPaused())_timerLeft-=Math.min(1,(now-_timerLastTick)/1000);
+  _timerLastTick=now;
+  const secs=Math.max(0,Math.ceil(_timerLeft));
+  el.classList.add("on");
+  el.textContent="⏱ "+secs;
+  el.classList.toggle("warn",secs<=15&&secs>5);
+  el.classList.toggle("danger",secs<=5);
+  if(secs===15&&!_timerWarned[15]){_timerWarned[15]=1;playSfx("cronometro-aviso",0.6);}
+  if(secs===10&&!_timerWarned[10]){_timerWarned[10]=1;playSfx("cronometro-aviso",0.7);}
+  if(secs<=5&&secs>0&&!_timerWarned[secs]){_timerWarned[secs]=1;playSfx("cronometro-contagem",0.7);}
+  if(_timerLeft<=0&&!_timerPaused()){_timerLeft=timerMode;_timerKey="";_timerExpire();}
+},200);
+/* música por tela (só depois de gesto do usuário, por causa do navegador) */
+setInterval(()=>{
+  if(!_audioUnlocked)return;
+  const inMatch=document.getElementById("screenMatch")&&document.getElementById("screenMatch").classList.contains("on");
+  playMusic(inMatch?"trilha-partida":"trilha-home");
+},1500);
+
+/* ================= v16.3: tutorial jogável (partida guiada) =================
+   Substitui a sequência de textos: partida rápida contra o robô,
+   roteirizada para vitória garantida, ensinando jogando. */
+let _tutStep=-1,_tutTimer=null;
+const _tutCard=n=>{const d=DEFS.find(c=>c.n===n);const c={...d};c.faceUp=true;c.justSummoned=false;return c;};
+function startTutorial(){
+  toggleSettings(false);
+  const app=document.getElementById("screenApp"),match=document.getElementById("screenMatch");
+  if(app)app.classList.remove("on");if(match)match.classList.add("on");
+  gameToken++;autoToken++;animLock=false;sel=null;sacSel=[];descCard=null;
+  const es=document.getElementById("endScreen");if(es)es.classList.remove("on");
+  newGame("bot",Math.random,{starter:0,deckOwner:0,playerDeck:BASE_DECK,opponentDeck:BASE_DECK});
+  G.tutorial=true;G._startedAt=Date.now();
+  if(S)G.players[0].name=S.name;G.players[1].name="Robô (tutorial)";
+  /* cenário roteirizado */
+  P(0).hp=10;P(1).hp=3;G.dragon.hp=1;G.dragon.alive=true;
+  P(0).units=[_tutCard("Escudeiro"),null,null,null];
+  const lanceira=_tutCard("Lanceira");lanceira.faceUp=false;P(0).units[1]=lanceira;
+  P(0).traps=[null,null,null];
+  const cacador=_tutCard("Caçador");const ladrao=_tutCard("Ladrão");ladrao.faceUp=false;
+  P(1).units=[cacador,ladrao,null,null];P(1).traps=[null,null,null];
+  P(0).hand=[_tutCard("Soldada da Guarda"),_tutCard("Espinhos"),_tutCard("Cavaleiro Real"),_tutCard("Chamado do Dragão")];
+  P(1).hand=[_tutCard("Escudeiro")];
+  P(0).heldGolpes=[];P(1).heldGolpes=[];G.pendingDragonStrikes=[];
+  G.deck=[_tutCard("Batedora"),_tutCard("Escudeiro"),_tutCard("Soldada da Guarda"),_tutCard("Caçador"),_tutCard("Escudeiro"),_tutCard("Batedora")];
+  G.turn=1;G.current=0;G.phase=1;G.summonCount=0;G.summoned=false;G.effectUsed=false;G.firstTurnDone=true;
+  log("🎓 Tutorial jogável: partida rápida guiada. Siga o cartão dourado embaixo.");
+  if(S)renderApp();
+  render();
+  _tutStep=0;_tutShow();
+  clearInterval(_tutTimer);_tutTimer=setInterval(_tutCheck,450);
+}
+const TUT_STEPS=[
+ {t:"1/7 — Invocar",p:"Clique na <b>Soldada da Guarda</b> na sua mão e escolha invocar <b>face pra cima</b> (olho aberto). É 1 invocação por turno — quem joga em segundo invoca 2 só no primeiro turno dele.",
+  done:()=>P(0).units.some(u=>u&&u.n==="Soldada da Guarda"&&u.faceUp)},
+ {t:"2/7 — Armadilha (blefe)",p:"Agora você está na fase de Efeitos: clique na carta <b>Espinhos</b> da mão para colocá-la virada pra baixo. O adversário não sabe o que é até ela disparar.",
+  done:()=>P(0).traps.some(Boolean)},
+ {t:"3/7 — Revelar a oculta",p:"Você tem uma <b>Lanceira oculta</b> no campo (blefe!). Na fase de Revelação, clique nela para virar face pra cima — a partir do próximo turno ela ataca normalmente. Se a fase não avançou sozinha, use o botão de avançar fase.",
+  done:()=>P(0).units.some(u=>u&&u.n==="Lanceira"&&u.faceUp)},
+ {t:"4/7 — Atacar",p:"Na fase de Ataque, ataque a <b>carta oculta do robô</b> com o <b>Escudeiro</b>, que já estava em campo (clique nele e depois na carta oculta, ou arraste com o botão direito). Quem acabou de entrar ou de ser revelado só ataca no próximo turno. ATK maior que a DEF destrói e o dono perde a diferença. Depois encerre o turno no botão de avançar.",
+  done:()=>P(1).hp<5||!P(1).units.some(u=>u&&u.n==="Ladrão")},
+ {t:"5/7 — Tributo",p:"Seu turno de novo! Invoque o <b>Cavaleiro Real</b>: ele pede <b>1 tributo</b> — a tela escurece e só as Unidades tributáveis piscam; sacrifique o <b>Escudeiro</b>. Tributo vem de turno anterior: recém-invocada não pode ser sacrificada.",
+  done:()=>P(0).units.some(u=>u&&u.n==="Cavaleiro Real")},
+ {t:"6/7 — O Dragão",p:"O Dragão está com <b>1 de vida — EXPOSTO</b>! Na fase de Efeitos, jogue <b>Chamado do Dragão</b> da mão para dar o golpe final: você compra 2 cartas e ganha a <b>Bênção do Dragão</b> (+1 ATK permanente para todo o time).",
+  done:()=>!G.dragon.alive},
+ {t:"7/7 — Golpe final",p:"Avance até a fase de Ataque: ataque o <b>Caçador</b> do robô com a <b>Soldada</b> e o <b>Escudeiro</b> dele com a <b>Lanceira</b>. Com a Bênção, o dano fecha a partida. 🏆",
+  done:()=>G.over},
+];
+function _tutShow(){
+  const coach=document.getElementById("tutorialCoach");if(!coach)return;
+  if(_tutStep<0||_tutStep>=TUT_STEPS.length){coach.classList.remove("on");return;}
+  const st=TUT_STEPS[_tutStep];
+  coach.innerHTML="<h3>🎓 "+st.t+"</h3><p>"+st.p+"</p><div class=\"tbtns\">"+
+    "<span class=\"note\" style=\"margin-right:auto\">Tutorial jogável — sem cronômetro</span>"+
+    "<button onclick=\"skipTutorialMatch()\">Pular tutorial</button></div>";
+  coach.classList.add("on");
+}
+function _tutCheck(){
+  if(!G||!G.tutorial){clearInterval(_tutTimer);return;}
+  if(_tutStep>=0&&_tutStep<TUT_STEPS.length&&TUT_STEPS[_tutStep].done()){
+    _tutStep++;
+    if(_tutStep>=TUT_STEPS.length){
+      clearInterval(_tutTimer);
+      if(S&&!S.tutorialDone){S.tutorialDone=true;saveState();}
+      const coach=document.getElementById("tutorialCoach");
+      if(coach){coach.innerHTML="<h3>🎓 Tutorial concluído!</h3><p>Você invocou, blefou, revelou, atacou, sacrificou tributo e tomou a Bênção do Dragão. Agora é pra valer: vida 10, cronômetro de 40s por turno e o robô sem roteiro.</p><div class=\"tbtns\"><button class=\"gold\" onclick=\"skipTutorialMatch()\">Voltar ao início</button></div>";coach.classList.add("on");}
+      playSfx("vitoria");
+      return;
+    }
+    _tutShow();
+  }
+}
+function skipTutorialMatch(){
+  clearInterval(_tutTimer);_tutStep=-1;
+  const coach=document.getElementById("tutorialCoach");if(coach)coach.classList.remove("on");
+  if(S&&!S.tutorialDone){S.tutorialDone=true;saveState();}
+  goHome();
+}
+async function tutorialBotTurn(tok){
+  const p=G.current;
+  animLock=true;render();
+  await showActionPop({kind:"turn",title:"Vez do robô (tutorial)",text:"Ele vai só colocar uma Unidade e passar — preste atenção no campo.",dur:1200});
+  if(tok!==gameToken)return;
+  G.phase=1;render();await showBanner(phaseBannerText(1),600);
+  const i=P(p).hand.findIndex(c=>c.t==="unidade"&&canSummon(p,c));
+  if(i>=0){const zones=zonesSnapshot();if(summon(p,i,true,[])){render();await showcaseDiff(zones,{player:p});}}
+  G.phase=4;render();await waitMs(500);
+  animLock=false;
+  if(tok!==gameToken||G.over){render();return;}
+  const zones=zonesSnapshot();
+  endTurn();render();
+  await showcaseDiff(zones,{player:opp(p)});
+  await consumeDragonStrikes();
+  await showActionPop({kind:"turn",title:"Sua vez",text:"Siga o cartão do tutorial embaixo.",dur:1100});
+  render();scheduleAutoCheck();
+}
+
 </script>
 </body>
 </html>

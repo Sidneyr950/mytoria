@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitorya — v16</title>
+<title>Mitorya — v16.6</title>
+<!-- Fontes do Mitorya: Cinzel (títulos/botões) + Inter (texto), via Google Fonts.
+     Se o CDN não carregar, o jogo procura os arquivos locais em assets/fontes/
+     (Cinzel-Regular.woff2, Cinzel-Bold.woff2, Cinzel-Black.woff2, Inter-Regular.woff2,
+     Inter-Bold.woff2) e, sem eles, cai para Georgia/system sem quebrar nada. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* Mitorya v14 (base v11 UI/UX overhaul)
    Spacing scale (8pt): 4 8 12 16 24 32 · Type scale: 11 12 13 14 16 18 22 28
@@ -775,8 +782,8 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
  --blue:#1d4e89;--blue2:#0e2c52;
  --gold:#d6b26e;--gold2:#f4d896;--txt:#f2f4fa;--mut:#a9b4c9;
  --red:#ff4757;--green:#2ee6a8;
- --serif:Cinzel,"Playfair Display",Georgia,"Times New Roman",serif;
- --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --serif:Cinzel,"CinzelArquivo","Playfair Display",Georgia,"Times New Roman",serif;
+ --sans:Inter,"InterArquivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
  --uw:min(calc((84dvh - 372px)/4.2),118px,calc((100vw - 820px)/4));
  --hw:clamp(84px,13dvh,136px);
 }
@@ -1094,6 +1101,30 @@ img{-webkit-user-drag:none;user-select:none}
 #tutTip.shake{animation:tutShake .35s}
 @keyframes tutShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #tutorialCoach{display:none!important}
+.cloudspin{display:inline-block;animation:cloudspin 1.1s linear infinite}
+@keyframes cloudspin{to{transform:rotate(360deg)}}
+.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);max-width:1050px;margin:16px auto}
+@media(max-width:760px){.rankgrid{grid-template-columns:1fr}}
+
+/* ===== v16.6: fontes carregadas de verdade + tela de login ===== */
+@font-face{font-family:"CinzelArquivo";src:url("assets/fontes/Cinzel-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CinzelArquivo";src:url("assets/fontes/Cinzel-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"CinzelArquivo";src:url("assets/fontes/Cinzel-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"InterArquivo";src:url("assets/fontes/Inter-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"InterArquivo";src:url("assets/fontes/Inter-Bold.woff2") format("woff2");font-weight:700 800;font-display:swap}
+.logo,.welcome-box .wlogo{font-family:var(--serif)}
+button.primary,button.gold,.welcome-btns button,#advBtn .adv-main{font-family:var(--serif);letter-spacing:.04em}
+.welcome-box input[type=text],.welcome-box input[type=password],.welcome-box input[type=email]{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid rgba(214,178,110,.5);background:rgba(0,0,0,.35);color:#fff;font-family:var(--sans)}
+.auth-err{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(229,72,77,.16);border:1px solid rgba(229,72,77,.6);color:#ffb3ba;font-weight:600;text-align:left}
+.auth-err.on{display:block}
+.auth-avail{min-height:20px;margin:6px 0 0;font-size:13px;font-weight:700;text-align:left}
+.auth-avail.ok{color:var(--green)} .auth-avail.bad{color:#ff8f9a}
+.auth-note{color:var(--mut);font-size:13px;line-height:1.5}
+.auth-link{background:none;border:none;color:var(--gold2);font-weight:700;cursor:pointer;padding:6px;min-height:0;text-decoration:underline}
+#authAvatars,#googleAvatars{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px}
+#authAvatars button,#googleAvatars button{font-size:30px;width:58px;height:58px;border-radius:50%;border:3px solid transparent;background:rgba(255,255,255,.08);cursor:pointer}
+#authAvatars button.sel,#googleAvatars button.sel{border-color:var(--gold);background:rgba(214,178,110,.22);transform:scale(1.08)}
+@media (max-width:560px){.welcome-box{padding:20px 16px}.welcome-box .wlogo{font-size:32px;letter-spacing:4px}}
 </style>
 
 </head>
@@ -1202,7 +1233,7 @@ img{-webkit-user-drag:none;user-select:none}
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
     <div class="upd"><b>v16 — Loja expandida, tributo guiado e arena nova</b> <span>· agora</span>
-      <p><strong>v16.4:</strong> primeira entrada com tela de boas-vindas (nome + avatar) e tutorial com spotlight que escurece a tela e ilumina só onde clicar, sem cobrir a mão. Quem já jogava não vê a tela de novo. Fase de Efeitos sem limite de Magias/Armadilhas por turno (limite é só invocação) e cronômetro padrão de 75 segundos (60/75/90/desligado no menu). </p><p><strong>v16.3:</strong> quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois, 1 invocação por turno para todo mundo. Vida inicial 10, teto de cura 12, ATK +1 em todas as Unidades, cronômetro de 40 segundos por turno (estourou, passa a vez), artes em estilo consistente da mesma lore, tutorial jogável contra o robô e sons da pasta assets/sons. Os dois jogadores online precisam da v16.4.</p>
+      <p><strong>v16.6:</strong> fonte Cinzel (títulos e botões) e Inter carregadas de verdade via Google Fonts, com reserva em assets/fontes/ e Georgia/system offline. Primeira abertura agora é tela de <b>Entrar / Criar conta</b>: nome de jogador único no servidor (se já existir, o jogo avisa), senha para entrar com a mesma conta em qualquer navegador, avatar na criação e opção de jogar como convidado local. Os dois jogadores online precisam da v16.6.</p><p><strong>v16.5:</strong> conta na nuvem (Firebase gratuito), fila de partida casual e ranked, ranking global, amigos com presença e convite direto, patrimônio conferido no servidor e validação entre os dois navegadores — ação inválida encerra a partida sem ponto e sem penalidade. Sem a configuração do Firebase colada, o jogo continua local como a v16.4. Os dois jogadores online precisam da v16.5.</p><p><strong>v16.4:</strong> primeira entrada com tela de boas-vindas (nome + avatar) e tutorial com spotlight que escurece a tela e ilumina só onde clicar, sem cobrir a mão. Quem já jogava não vê a tela de novo. Fase de Efeitos sem limite de Magias/Armadilhas por turno (limite é só invocação) e cronômetro padrão de 75 segundos (60/75/90/desligado no menu). </p><p><strong>v16.3:</strong> quem joga em segundo invoca 2 Unidades só no primeiro turno dele; depois, 1 invocação por turno para todo mundo. Vida inicial 10, teto de cura 12, ATK +1 em todas as Unidades, cronômetro de 40 segundos por turno (estourou, passa a vez), artes em estilo consistente da mesma lore, tutorial jogável contra o robô e sons da pasta assets/sons. Os dois jogadores online precisam da v16.4.</p>
       <p><strong>v16.1:</strong> corrigida a paridade de invocação — o humano agora usa as mesmas 2 invocações por turno do robô (a fase não avança sozinha após a primeira se ainda houver invocação legal; pelo menos uma Comum). Os dois jogadores online precisam da v16.1.</p>
       <p>Fundo de nebulosa e mesa de pedra (pasta assets/imagens ao lado do arquivo; sem ela, o jogo usa os gradientes). Em partida os menus somem: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida. Invocar agora pergunta o estilo no meio da tela e, se pedir tributo, a tela escurece e só as Unidades tributáveis piscam — clique fora para cancelar sem custo (online, o adversário só vê a invocação final). Arrastar carta no PC é com o botão direito do mouse; o esquerdo seleciona e invoca. Emotes foram para o canto inferior esquerdo do inspetor. Loja com 52 cartas novas (60 de expansão no total), pacote de ● 300 com chances por raridade, teto de 5 cópias por carta e venda de cópias por 40% do preço. Recompensas fixas por modo e histórico registrado uma única vez por partida. Na v16 os dois jogadores online precisavam da mesma versão.</p></div>
     <div class="upd"><b>v15 — Nova identidade e balanceamento</b> <span>· agora</span>
@@ -1285,6 +1316,32 @@ img{-webkit-user-drag:none;user-select:none}
     <p class="note">Seu código de jogador: <b id="myPlayerCode">…</b></p>
    </section>
   </div>
+  <div class="rankgrid">
+   <section class="panel">
+    <h3 class="ptitle">🔎 Procurar partida</h3>
+    <p class="note" id="queueStatus">Procure um oponente casual ou ranked. A partida roda direto entre os navegadores.</p>
+    <div class="modalbtns" style="justify-content:flex-start">
+     <button class="gold" onclick="cloudQueueSearch('casual')">Procurar partida casual</button>
+     <button class="primary" onclick="cloudQueueSearch('ranked')">🏆 Procurar ranked</button>
+     <button id="queueCancelBtn" style="display:none" onclick="cloudQueueCancel()">Cancelar busca</button>
+    </div>
+    <p class="note">Ranked: você começa com 1000 pontos. Vitória e derrota mexem de 15 a 25 pontos, e só contam quando os dois jogadores confirmam o mesmo resultado.</p>
+   </section>
+   <section class="panel">
+    <h3 class="ptitle">🏆 Ranking global <button onclick="cloudLoadLeaderboard()">Atualizar</button></h3>
+    <div id="leaderboardList"><p class="note">Carregando ranking…</p></div>
+   </section>
+  </div>
+  <section class="panel" style="max-width:1050px;margin:16px auto">
+   <h3 class="ptitle">👥 Amigos da conta</h3>
+   <p class="note" id="cloudStatus">☁️ Nuvem não configurada ainda.</p>
+   <div class="filters">
+    <input id="friendSearch" type="search" placeholder="🔍 Buscar jogador pelo nome…" onkeydown="if(event.key==='Enter')cloudSearchFriends()">
+    <button class="primary" onclick="cloudSearchFriends()">Buscar</button>
+   </div>
+   <div id="friendSearchResults"></div>
+   <div id="cloudFriendsList"></div>
+  </section>
   <section class="panel" style="max-width:1050px;margin:16px auto">
    <h3 class="ptitle">👥 Meus amigos <button onclick="refreshPresence(true)">Atualizar presença</button></h3>
    <p class="note">Depois da primeira partida online, seu amigo fica salvo aqui. Se ele estiver com o jogo aberto, convide direto, sem digitar código.</p>
@@ -1383,6 +1440,11 @@ img{-webkit-user-drag:none;user-select:none}
    <div><h2>Meu perfil</h2><p>Nome, avatar e seu progresso ficam salvos neste aparelho.</p></div>
   </div>
   <div class="homegrid">
+   <section class="panel span12">
+    <h3 class="ptitle">☁️ Conta na nuvem</h3>
+    <p class="note">Com conta, nome, foto, cartas, deck, créditos, cosméticos, missões, conquistas e pontos ranked ficam guardados na nuvem e aparecem em qualquer aparelho. Sem conta, tudo continua salvo só neste navegador, como antes.</p>
+    <div id="cloudAccountBox"><p class="note">☁️ Nuvem não configurada ainda.</p></div>
+   </section>
    <section class="panel span6">
     <div class="profrow" style="margin-bottom:16px">
      <div class="pava js-avatar">🧙</div>
@@ -1501,12 +1563,86 @@ img{-webkit-user-drag:none;user-select:none}
 <div id="toast"></div>
 <div id="emotePop"></div>
 <div id="tutorialCoach"></div>
-<div id="welcomeOv" role="dialog" aria-modal="true" aria-label="Boas-vindas ao Mitorya">
+<div id="welcomeOv" role="dialog" aria-modal="true" aria-label="Entrar no Mitorya">
  <div class="welcome-box">
-  <div id="welcomeStep1">
+  <div id="authChoice">
    <div class="wlogo">MITORYA</div>
    <h2>Bem-vindo! 🎴</h2>
-   <p>Antes de jogar, diz pra gente quem você é. Isso fica salvo neste aparelho — nas próximas entradas você vai direto pra tela inicial.</p>
+   <p>Entre com sua conta para suas cartas, créditos e pontos ranked morarem na nuvem e aparecerem em qualquer aparelho. Ou jogue como convidado, salvo só neste navegador.</p>
+   <p class="auth-note" id="authCloudNote" style="display:none">☁️ Nuvem não configurada ainda — por enquanto dá para jogar como convidado, tudo local.</p>
+   <div class="welcome-btns">
+    <button class="gold" id="authGoLogin">Entrar</button>
+    <button class="primary" id="authGoSignup">Criar conta</button>
+    <button id="authGoGoogle">Entrar com Google</button>
+    <button id="authGoGuest">Jogar como convidado</button>
+   </div>
+  </div>
+  <div id="authLogin" style="display:none">
+   <div class="wlogo">MITORYA</div>
+   <h2>Entrar</h2>
+   <label for="loginName">Usuário ou e-mail</label>
+   <input id="loginName" type="text" maxlength="64" placeholder="Seu usuário ou seu e-mail" autocomplete="username">
+   <label for="loginPass">Senha</label>
+   <input id="loginPass" type="password" placeholder="Sua senha" autocomplete="current-password">
+   <div class="auth-err" id="loginErr"></div>
+   <div class="welcome-btns">
+    <button class="gold" id="loginBtn">Entrar</button>
+    <button class="auth-link" data-auth-back>← Voltar</button>
+   </div>
+   <button class="auth-link" id="authGoForgot">Esqueci minha senha</button>
+  </div>
+  <div id="authForgot" style="display:none">
+   <div class="wlogo">MITORYA</div>
+   <h2>Recuperar senha</h2>
+   <p>Digite o e-mail da sua conta. O Firebase envia um <b>link</b> para esse e-mail; clicando nele, você cria uma senha nova na página oficial do Firebase.</p>
+   <label for="forgotEmail">E-mail da conta</label>
+   <input id="forgotEmail" type="email" placeholder="seu@email.com" autocomplete="email">
+   <div class="auth-err" id="forgotErr"></div>
+   <p class="auth-note" id="forgotOk"></p>
+   <div class="welcome-btns">
+    <button class="gold" id="forgotBtn">Enviar link de redefinição</button>
+    <button class="auth-link" data-auth-back>← Voltar</button>
+   </div>
+  </div>
+  <div id="authSignup" style="display:none">
+   <div class="wlogo">MITORYA</div>
+   <h2>Criar conta</h2>
+   <label for="signupName">Nome de jogador</label>
+   <input id="signupName" type="text" maxlength="16" placeholder="Ex.: Sidney_950" autocomplete="username">
+   <p class="auth-avail" id="signupAvail"></p>
+   <label for="signupPass">Senha</label>
+   <input id="signupPass" type="password" placeholder="Pelo menos 6 caracteres" autocomplete="new-password">
+   <label for="signupPass2">Confirmar senha</label>
+   <input id="signupPass2" type="password" placeholder="Repita a senha" autocomplete="new-password">
+   <label>Escolha seu avatar</label>
+   <div id="authAvatars"></div>
+   <label for="signupEmail">E-mail</label>
+   <input id="signupEmail" type="email" placeholder="seu@email.com" autocomplete="email">
+   <div class="auth-err" id="signupErr"></div>
+   <div class="welcome-btns">
+    <button class="gold" id="signupBtn">Criar conta</button>
+    <button class="auth-link" data-auth-back>← Voltar</button>
+   </div>
+   <p class="auth-note">O nome de usuário é único no jogo: se outro jogador já tiver esse nome, o Mitorya avisa. O e-mail serve para entrar e para recuperar a senha pelo link que o Firebase envia.</p>
+  </div>
+  <div id="authGoogleName" style="display:none">
+   <div class="wlogo">MITORYA</div>
+   <h2>Escolha seu nome</h2>
+   <p>Sua conta Google entrou. Agora escolha o nome de jogador que vai aparecer no jogo — ele é único.</p>
+   <label for="googleName">Nome de jogador</label>
+   <input id="googleName" type="text" maxlength="16" placeholder="Ex.: Sidney_950" autocomplete="username">
+   <p class="auth-avail" id="googleAvail"></p>
+   <label>Escolha seu avatar</label>
+   <div id="googleAvatars"></div>
+   <div class="auth-err" id="googleErr"></div>
+   <div class="welcome-btns">
+    <button class="gold" id="googleNameBtn">Salvar e entrar</button>
+   </div>
+  </div>
+  <div id="welcomeStep1" style="display:none">
+   <div class="wlogo">MITORYA</div>
+   <h2>Bem-vindo! 🎴</h2>
+   <p>Jogando como convidado: diz pra gente quem você é. Fica salvo só neste aparelho — depois, se criar conta, esse progresso sobe pra nuvem.</p>
    <label for="welcomeName">Seu nome de jogador</label>
    <input id="welcomeName" maxlength="24" placeholder="Ex.: Sidney" autocomplete="off">
    <label>Escolha seu avatar</label>
@@ -1596,6 +1732,20 @@ img{-webkit-user-drag:none;user-select:none}
 </script>
 <script>
 "use strict";
+/* ============================================================
+   FIREBASE_CONFIG — cole aqui a configuração do seu projeto
+   (o bloco firebaseConfig que o console do Firebase mostra).
+   Vazio = jogo local, exatamente como a v16.4.
+   ============================================================ */
+const FIREBASE_CONFIG={
+  // apiKey: "",
+  // authDomain: "",
+  // databaseURL: "",
+  // projectId: "",
+  // storageBucket: "",
+  // messagingSenderId: "",
+  // appId: ""
+};
 /* ===== ARTES DAS CARTAS (v8) =====
    Como colocar a arte de uma carta: cole a imagem (link ou data URI)
    neste mapa usando o id da carta. Ex.:
@@ -5027,7 +5177,7 @@ if(typeof module!=="undefined"&&module.exports){
     defaultState,loadState,saveState,ensureV14State,sacrificeCost,renderDesc,avatarInnerHTML,
     PRICE,SELL_PRICE,PACK_PRICE,PACK_WEIGHT,SHOP_CAP,REWARDS,rewardFor,packEligible,packChance,drawPackCard,sellCard,
     awardMatch,recordMatchHistory,summonBlockReason,tributeToggle,botEffectPlan,DECK_MAX,
-    get G(){return G;},setPhase:v=>{G.phase=v;},get S(){return S;},set S(v){S=v;},get tutorialStep(){return tutorialStep;}};
+    get G(){return G;},setPhase:v=>{G.phase=v;},get S(){return S;},set S(v){S=v;},get tutorialStep(){return tutorialStep;},get CLOUD(){return CLOUD;},cloudInit,cloudConfigured,cloudLogged,cloudEnsureAccount,cloudLoadAccount,cloudTransact,cloudClaimOnce,cloudQueueSearch,cloudQueueCancel,cloudPickOpponent,cloudReportRanked,cloudApplyRankedIfAgreed,rankedDelta,cloudLoadLeaderboard,cloudValidateGuestAction,cloudValidateHostState,cloudInvalidMatchEnd,cloudCheckPeerIdentity,mitoryaCardHash,MITORYA_RULES_VERSION,get FIREBASE_CONFIG(){return FIREBASE_CONFIG;},validateUsername,cloudCheckUsername,cloudSignupUsername,cloudLoginUsername,cloudClaimUsername,authShowChoice,authCloseOverlay,cloudForgotPassword};
 }
 
 /* ================= v16.3: sons por arquivo (assets/sons) =================
@@ -5251,6 +5401,7 @@ async function tutorialBotTurn(tok){
 let _welcomeAvatar=null;
 function showWelcome(){
   const ov=document.getElementById("welcomeOv");if(!ov)return;
+  if(typeof authShowChoice==="function")authShowChoice();
   _welcomeAvatar=(S&&S.avatar)||AVATARS[0];
   const inp=document.getElementById("welcomeName");
   if(inp)inp.value=(S&&S.name&&S.name!=="Jogador")?S.name:"";
@@ -5258,10 +5409,8 @@ function showWelcome(){
   if(grid)grid.innerHTML=AVATARS.map(a=>'<button type="button" data-wav="'+a+'" class="'+(a===_welcomeAvatar?"sel":"")+'" aria-label="Avatar '+a+'">'+a+"</button>").join("");
   if(grid)grid.querySelectorAll("[data-wav]").forEach(b=>b.onclick=()=>{_welcomeAvatar=b.dataset.wav;
     grid.querySelectorAll("[data-wav]").forEach(x=>x.classList.toggle("sel",x===b));});
-  document.getElementById("welcomeStep1").style.display="";
   document.getElementById("welcomeStep2").style.display="none";
   ov.classList.add("on");
-  if(inp)setTimeout(()=>inp.focus(),60);
 }
 function welcomeContinue(){
   const inp=document.getElementById("welcomeName");
@@ -5422,6 +5571,1077 @@ document.addEventListener("click",e=>{
   setTimeout(_spotPlace,680);
 },true);
 window.addEventListener("resize",()=>{if(G&&G.tutorial)_spotPlace();});
+
+
+/* ================= v16.5: conta, nuvem, fila, ranked e amigos =================
+   Firebase gratuito (Spark), sem Cloud Functions e sem plano pago.
+   A partida continua navegador x navegador (PeerJS). O Firebase guarda
+   conta, patrimônio, fila, perfil público, ranking, amigos e registros.
+   Sem FIREBASE_CONFIG, nada disto liga e o jogo é exatamente o local. */
+const MITORYA_RULES_VERSION="16.6";
+function mitoryaCardHash(){
+  const raw=ALL_CARDS.map(c=>[c.n,c.t,c.r||"",c.c||"",c.atk||0,c.def||0,c.fx||"",c.set||""].join("|")).join(";");
+  let h=5381;for(let i=0;i<raw.length;i++)h=((h<<5)+h+raw.charCodeAt(i))>>>0;
+  return "cards-"+h.toString(16);
+}
+const MITORYA_CARD_HASH=mitoryaCardHash();
+const CLOUD={configured:!!(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId),
+  ready:false,loading:null,fb:null,auth:null,db:null,rtdb:null,user:null,profile:null,
+  queueMode:null,queueRef:null,queueTimer:null,queueStartedAt:0,queueMatchId:null,
+  presenceRef:null,inviteRef:null,friendPresenceRefs:[],leaderboard:[],cloudFriends:[],
+  lastError:"",imported:false,setupInProgress:false,pendingProfile:null,ensuring:null,username:""};
+function cloudConfigured(){return CLOUD.configured||!!(typeof window!=="undefined"&&window.MITORYA_FIREBASE_MOCK);}
+function cloudLogged(){return !!(CLOUD.user&&!CLOUD.user.isAnonymous);}
+function cloudStatusText(){
+  if(!cloudConfigured())return "Nuvem não configurada ainda. O jogo local funciona normalmente; conta, fila e ranking ligam quando a configuração do Firebase for colada.";
+  if(!CLOUD.ready)return "Conectando à nuvem…";
+  if(cloudLogged())return "Conta conectada: "+(CLOUD.username||S.name)+" · pontos ranked: "+((CLOUD.profile&&CLOUD.profile.pontosRanked)||1000);
+  return "Você está jogando localmente (convidado). Entre para salvar na nuvem, procurar partida e entrar no ranking.";
+}
+function cloudRender(){
+  const st=$("cloudStatus");if(st)st.textContent=cloudStatusText();
+  const box=$("cloudAccountBox");
+  if(box){
+    if(!cloudConfigured())box.innerHTML='<p class="note">☁️ Nuvem não configurada ainda.</p>';
+    else if(cloudLogged())box.innerHTML=`<p class="note">☁️ Conta: <b>${esc(CLOUD.username||S.name)}</b> · 🏆 ${esc(String((CLOUD.profile&&CLOUD.profile.pontosRanked)||1000))} pontos ranked</p>
+      <div class="modalbtns" style="justify-content:flex-start"><button onclick="cloudLogout()">Sair da conta</button>
+      <button class="primary" onclick="cloudLoadAccount(true)">Atualizar da nuvem</button></div>`;
+    else box.innerHTML=`<p class="note">Você está como convidado local. Entre com nome e senha, ou crie sua conta, para salvar na nuvem.</p>
+      <div class="modalbtns" style="justify-content:flex-start">
+      <button class="primary" onclick="showWelcome()">Entrar / Criar conta</button>
+      <button onclick="cloudLoginGoogle()">Entrar com Google</button></div>`;
+  }
+  const q=$("queueStatus");
+  if(q&&!CLOUD.queueMode)q.textContent=cloudConfigured()?"Procure um oponente casual ou ranked. A partida roda direto entre os navegadores.":"☁️ Nuvem não configurada ainda — fila e ranking ligam depois da configuração do Firebase.";
+  renderLeaderboard();renderCloudFriends();
+}
+function cloudLoadScript(src){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+  });
+}
+async function cloudInit(){
+  if(CLOUD.ready)return true;
+  if(CLOUD.loading)return CLOUD.loading;
+  if(!cloudConfigured()){cloudRender();return false;}
+  CLOUD.loading=(async()=>{
+    try{
+      let fb=(typeof window!=="undefined"&&window.MITORYA_FIREBASE_MOCK)||null;
+      if(!fb){
+        const base="https://www.gstatic.com/firebasejs/10.12.2/";
+        for(const f of ["firebase-app-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js","firebase-database-compat.js"])
+          await cloudLoadScript(base+f);
+        fb=window.firebase;
+        if(!fb.apps.length)fb.initializeApp(FIREBASE_CONFIG);
+      }
+      CLOUD.fb=fb;CLOUD.auth=fb.auth();CLOUD.db=fb.firestore();
+      try{CLOUD.rtdb=fb.database();}catch(e){CLOUD.rtdb=null;}
+      CLOUD.ready=true;
+      CLOUD.auth.onAuthStateChanged(async user=>{
+        CLOUD.user=user||null;
+        if(user&&!user.isAnonymous){
+          if(!CLOUD.setupInProgress){await cloudEnsureAccount();cloudPresenceStart();cloudInvitesListen();
+            if(CLOUD.username)authCloseOverlay();}
+        }
+        else if(user){cloudPresenceStart();}
+        cloudRender();
+      });
+      cloudRender();return true;
+    }catch(e){CLOUD.lastError=String(e&&e.message||e);CLOUD.loading=null;cloudRender();return false;}
+  })();
+  return CLOUD.loading;
+}
+function cloudNeedConfig(){
+  if(cloudConfigured())return false;
+  toast("☁️ Nuvem não configurada ainda. O jogo local continua normal.");
+  cloudRender();return true;
+}
+async function cloudLoginEmail(){
+  if(cloudNeedConfig()||!(await cloudInit()))return;
+  const email=($("cloudEmail")||{}).value||"",pass=($("cloudPass")||{}).value||"";
+  try{await CLOUD.auth.signInWithEmailAndPassword(email.trim(),pass);toast("Conta conectada! Seus dados agora moram na nuvem. ☁️");}
+  catch(e){toast("Não consegui entrar: confira e-mail e senha.");}
+}
+async function cloudRegisterEmail(){
+  if(cloudNeedConfig()||!(await cloudInit()))return;
+  const email=($("cloudEmail")||{}).value||"",pass=($("cloudPass")||{}).value||"";
+  if(pass.length<6){toast("A senha precisa de pelo menos 6 caracteres.");return;}
+  try{await CLOUD.auth.createUserWithEmailAndPassword(email.trim(),pass);toast("Conta criada! Seu progresso local foi importado para a nuvem. ☁️");}
+  catch(e){toast("Não consegui criar a conta: esse e-mail já pode estar em uso.");}
+}
+async function cloudLoginGoogle(){
+  if(cloudNeedConfig()||!(await cloudInit()))return;
+  try{const provider=new CLOUD.fb.auth.GoogleAuthProvider();await CLOUD.auth.signInWithPopup(provider);toast("Conta Google conectada! ☁️");}
+  catch(e){toast("Login com Google cancelado ou bloqueado pelo navegador.");}
+}
+async function cloudLogout(){
+  await cloudQueueCancel(true);
+  if(CLOUD.auth)await CLOUD.auth.signOut();
+  CLOUD.user=null;CLOUD.profile=null;CLOUD.username="";cloudRender();toast("Você saiu da conta. O jogo local continua aqui.");
+}
+function cloudPublicProfile(){
+  ensureV14State();
+  return {nome:S.name,nomeLower:String(CLOUD.username||S.name||"").toLowerCase(),username:CLOUD.username||S.name,avatar:S.avatar,avatarPhoto:(S.avatarPhoto||"").slice(0,90000),
+    conquistas:cloudAchievements(),pontosRanked:(CLOUD.profile&&CLOUD.profile.pontosRanked)||1000,
+    vitorias:S.wins||0,derrotas:S.losses||0,empates:S.draws||0,partidas:S.matches||0};
+}
+function cloudAchievements(){
+  const a=[];
+  if((S.wins||0)>=1)a.push("Primeira vitória");
+  if((S.wins||0)>=10)a.push("10 vitórias");
+  if((S.wins||0)>=50)a.push("50 vitórias");
+  if(ownedCount()>=10)a.push("Colecionador: 10 expansões");
+  if(ownedCount()>=60)a.push("Coleção completa");
+  if(S.tutorialDone)a.push("Tutorial concluído");
+  return a;
+}
+function cloudPrivateState(){
+  ensureV14State();
+  return {credits:S.credits,owned:{...S.owned},deckActive:S.deckActive,cosmetics:JSON.parse(JSON.stringify(S.cosmetics)),
+    missions:JSON.parse(JSON.stringify(S.missions)),lastDaily:S.lastDaily||"",eventClaimed:!!S.eventClaimed,
+    historySummary:(S.history||[]).slice(0,30),recordedMatches:(S.recordedMatches||[]).slice(-200),
+    rewardedMatches:S.rewardedMatches||{},rankedDaily:S.rankedDaily||{date:"",count:0,byOpponent:{}},tutorialDone:!!S.tutorialDone,onboarded:!!S.onboarded,recoveryEmail:S.recoveryEmail||""};
+}
+function cloudApplyPrivate(d){
+  if(!d)return;
+  S.credits=typeof d.credits==="number"?d.credits:S.credits;
+  S.owned=d.owned||{};S.deckActive=d.deckActive||null;
+  if(d.cosmetics)S.cosmetics=d.cosmetics;
+  if(d.missions)S.missions=d.missions;
+  S.lastDaily=d.lastDaily||"";S.eventClaimed=!!d.eventClaimed;
+  if(Array.isArray(d.historySummary)&&d.historySummary.length)S.history=d.historySummary;
+  if(Array.isArray(d.recordedMatches))S.recordedMatches=d.recordedMatches;
+  S.rewardedMatches=d.rewardedMatches||{};S.rankedDaily=d.rankedDaily||{date:"",count:0,byOpponent:{}};
+  if(d.tutorialDone)S.tutorialDone=true;if(d.onboarded)S.onboarded=true;if(d.recoveryEmail)S.recoveryEmail=d.recoveryEmail;
+  deckDraft=null;ensureV14State();saveState();
+}
+async function cloudEnsureAccount(){
+  if(CLOUD.ensuring)return CLOUD.ensuring;
+  CLOUD.ensuring=cloudEnsureAccountInner().finally(()=>{CLOUD.ensuring=null;});
+  return CLOUD.ensuring;
+}
+async function cloudEnsureAccountInner(){
+  if(!cloudLogged()||!CLOUD.db)return false;
+  if(CLOUD.pendingProfile){S.name=CLOUD.pendingProfile.nome;S.avatar=CLOUD.pendingProfile.avatar||S.avatar;
+    if(CLOUD.pendingProfile.recoveryEmail)S.recoveryEmail=CLOUD.pendingProfile.recoveryEmail;saveState();}
+  const uid=CLOUD.user.uid;
+  const userRef=CLOUD.db.collection("users").doc(uid);
+  const profRef=CLOUD.db.collection("profiles").doc(uid);
+  let imported=false;
+  await CLOUD.db.runTransaction(async tx=>{
+    const u=await tx.get(userRef),p=await tx.get(profRef);
+    if(!u.exists){
+      imported=true;
+      tx.set(userRef,{...cloudPrivateState(),importedLocalAt:CLOUD.fb.firestore.FieldValue.serverTimestamp(),
+        createdAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()});
+      tx.set(profRef,{...cloudPublicProfile(),pontosRanked:1000,
+        createdAt:CLOUD.fb.firestore.FieldValue.serverTimestamp(),updatedAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()});
+    }else if(!p.exists){
+      tx.set(profRef,{...cloudPublicProfile(),pontosRanked:1000,updatedAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()});
+    }
+  });
+  CLOUD.imported=imported;CLOUD.pendingProfile=null;
+  await cloudLoadAccount(false);
+  return true;
+}
+async function cloudLoadAccount(notify){
+  if(!cloudLogged()||!CLOUD.db)return false;
+  const uid=CLOUD.user.uid;
+  const [u,p]=await Promise.all([CLOUD.db.collection("users").doc(uid).get(),
+    CLOUD.db.collection("profiles").doc(uid).get()]);
+  if(u.exists)cloudApplyPrivate(u.data());
+  if(p.exists){CLOUD.profile=p.data();CLOUD.username=p.data().username||p.data().nome||CLOUD.username;
+    if(p.data().nome)S.name=p.data().nome;
+    if(p.data().avatar)S.avatar=p.data().avatar;
+    if(typeof p.data().avatarPhoto==="string")S.avatarPhoto=p.data().avatarPhoto;
+    S.wins=p.data().vitorias||S.wins;S.losses=p.data().derrotas||S.losses;
+    S.draws=p.data().empates||S.draws;S.matches=p.data().partidas||S.matches;
+    saveState();}
+  renderApp();cloudRender();cloudLoadLeaderboard();cloudLoadFriends();
+  if(notify)toast("Dados atualizados da nuvem. ☁️");
+  return true;
+}
+/* Transação de patrimônio: lê, confere e escreve atomicamente.
+   mutate(priv,prof) devolve {ok,reason,...} e altera os objetos. */
+async function cloudTransact(mutate){
+  if(!cloudLogged())return {ok:false,reason:"sem-conta"};
+  const uid=CLOUD.user.uid;
+  const userRef=CLOUD.db.collection("users").doc(uid);
+  const profRef=CLOUD.db.collection("profiles").doc(uid);
+  let result={ok:false,reason:"falha"};
+  await CLOUD.db.runTransaction(async tx=>{
+    const u=await tx.get(userRef),p=await tx.get(profRef);
+    const priv=u.exists?JSON.parse(JSON.stringify(u.data())):cloudPrivateState();
+    const prof=p.exists?JSON.parse(JSON.stringify(p.data())):{...cloudPublicProfile(),pontosRanked:1000};
+    result=mutate(priv,prof)||{ok:false,reason:"negado"};
+    if(!result.ok)return;
+    priv.updatedAt=CLOUD.fb.firestore.FieldValue.serverTimestamp();
+    prof.updatedAt=CLOUD.fb.firestore.FieldValue.serverTimestamp();
+    tx.set(userRef,priv);tx.set(profRef,prof);
+    result._priv=priv;result._prof=prof;
+  });
+  if(result.ok){cloudApplyPrivate(result._priv);CLOUD.profile=result._prof;renderApp();cloudRender();}
+  return result;
+}
+async function cloudClaimOnce(key,amount,apply){
+  return cloudTransact((priv,prof)=>{
+    priv.claims=priv.claims||{};
+    if(priv.claims[key])return {ok:false,reason:"ja-resgatado"};
+    if(apply){const r=apply(priv,prof);if(r&&!r.ok)return r;}
+    priv.claims[key]=Date.now();priv.credits=(priv.credits||0)+amount;
+    return {ok:true,credits:priv.credits};
+  });
+}
+async function cloudSyncMissions(){
+  if(!cloudLogged())return;
+  ensureMissions();
+  await cloudTransact(priv=>{
+    const cur=priv.missions&&priv.missions.date===todayKey()?priv.missions:{date:todayKey(),progress:{},claimed:{}};
+    for(const k in S.missions.progress)cur.progress[k]=Math.max(cur.progress[k]||0,S.missions.progress[k]||0);
+    priv.missions=cur;return {ok:true};
+  }).catch(()=>{});
+}
+async function cloudSyncProfile(){
+  if(!cloudLogged())return {ok:false};
+  return cloudTransact((priv,prof)=>{Object.assign(prof,cloudPublicProfile(),{pontosRanked:prof.pontosRanked||1000});return {ok:true};});
+}
+async function cloudValidateDeck(){
+  const names=myDeckNames();
+  if(!validDeckNames(names))return {ok:false,reason:"Deck ativo inválido: monte de 30 a 40 cartas suas em Meu deck."};
+  if(cloudLogged()){
+    const snap=await CLOUD.db.collection("users").doc(CLOUD.user.uid).get();
+    if(snap.exists){
+      const owned=snap.data().owned||{},used={};
+      for(const n of names){const c=cardByName(n);if(c&&c.set!=="base"){used[n]=(used[n]||0)+1;
+        if(used[n]>(owned[n]||0))return {ok:false,reason:"Seu deck tem carta que não está na sua conta: "+n};}}
+    }
+  }
+  return {ok:true,deck:names};
+}
+/* ---------- fila de partida ---------- */
+function cloudPickOpponent(entries,myUid){
+  const others=Object.entries(entries||{}).filter(([uid,e])=>uid!==myUid&&e&&e.roomCode)
+    .sort((a,b)=>(a[1].quando||0)-(b[1].quando||0));
+  return others.length?{uid:others[0][0],...others[0][1]}:null;
+}
+async function cloudQueueSearch(mode){
+  if(cloudNeedConfig())return;
+  if(!(await cloudInit())){toast("Não consegui ligar na nuvem agora.");return;}
+  if(mode==="ranked"&&!cloudLogged()){toast("Ranked pede conta: entre ou crie sua conta no Perfil.");showView("profile");return;}
+  if(!CLOUD.user){try{await CLOUD.auth.signInAnonymously();}catch(e){toast("Ative o login anônimo no Firebase para a fila casual.");return;}}
+  const deckCheck=await cloudValidateDeck();
+  if(!deckCheck.ok){toast(deckCheck.reason);return;}
+  await cloudQueueCancel(true);
+  CLOUD.queueMode=mode;CLOUD.queueStartedAt=Date.now();
+  const uid=CLOUD.user.uid;
+  const node=mode==="ranked"?"filaRanked":"filaCasual";
+  CLOUD.queueRef=CLOUD.rtdb.ref(node+"/"+uid);
+  const entry={uid,nome:S.name,avatar:S.avatar,chave:S.playerId,roomCode:"",mode,
+    pontos:(CLOUD.profile&&CLOUD.profile.pontosRanked)||1000,quando:Date.now(),matchId:""};
+  /* quem já espera é o dono da sala; quem chega entra no código dele */
+  const snap=await CLOUD.rtdb.ref(node).once("value");
+  const opp=cloudPickOpponent(snap.val()||{},uid);
+  if(opp){
+    entry.roomCode=opp.roomCode;entry.matchId=opp.matchId;
+    ON.matchMode=mode;ON.cloudMatchId=opp.matchId;ON.oppCloudUid=opp.uid;
+    cloudQueueStatus("Oponente encontrado: "+opp.nome+"! Entrando na partida…");
+    await CLOUD.queueRef.set(entry);CLOUD.queueRef.onDisconnect().remove();
+    setTimeout(async()=>{await cloudQueueCancel(true);joinRoom(opp.roomCode);},350);
+    return;
+  }
+  ON.matchMode=mode;ON.cloudMatchId="match-"+uid.slice(0,8)+"-"+Date.now().toString(36);
+  entry.matchId=ON.cloudMatchId;
+  createRoom(async code=>{
+    entry.roomCode=code;
+    await CLOUD.queueRef.set(entry);CLOUD.queueRef.onDisconnect().remove();
+    cloudQueueStatus("Procurando partida "+(mode==="ranked"?"ranked":"casual")+"… 0s");
+  });
+  clearInterval(CLOUD.queueTimer);
+  CLOUD.queueTimer=setInterval(()=>{
+    const s=Math.floor((Date.now()-CLOUD.queueStartedAt)/1000);
+    cloudQueueStatus("Procurando partida "+(mode==="ranked"?"ranked":"casual")+"… "+s+"s");
+  },500);
+  cloudRenderQueueButtons();
+}
+function cloudQueueStatus(msg){const q=$("queueStatus");if(q)q.textContent=msg;}
+function cloudRenderQueueButtons(){
+  const c=$("queueCancelBtn");if(c)c.style.display=CLOUD.queueMode?"":"none";
+}
+async function cloudQueueCancel(silent){
+  clearInterval(CLOUD.queueTimer);CLOUD.queueTimer=null;
+  if(CLOUD.queueRef){try{CLOUD.queueRef.onDisconnect().cancel();await CLOUD.queueRef.remove();}catch(e){}CLOUD.queueRef=null;}
+  if(CLOUD.queueMode&&!ON.inMatch)cancelRoom(true);
+  CLOUD.queueMode=null;cloudRenderQueueButtons();
+  if(!silent)cloudQueueStatus("Busca cancelada.");
+}
+/* ---------- presença, amigos, convites ---------- */
+function cloudPresenceStart(){
+  if(!CLOUD.rtdb||!CLOUD.user)return;
+  CLOUD.presenceRef=CLOUD.rtdb.ref("presence/"+CLOUD.user.uid);
+  CLOUD.presenceRef.onDisconnect().remove();
+  CLOUD.presenceRef.set({online:true,nome:S.name,quando:Date.now()});
+}
+async function cloudLoadFriends(){
+  if(!cloudLogged()){CLOUD.cloudFriends=[];renderCloudFriends();return [];}
+  const snap=await CLOUD.db.collection("users").doc(CLOUD.user.uid).collection("friends").get();
+  CLOUD.cloudFriends=[];
+  snap.forEach(d=>CLOUD.cloudFriends.push({uid:d.id,...d.data()}));
+  renderCloudFriends();cloudWatchFriendPresence();
+  return CLOUD.cloudFriends;
+}
+function cloudWatchFriendPresence(){
+  if(!CLOUD.rtdb)return;
+  CLOUD.friendPresenceRefs.forEach(r=>r.off());CLOUD.friendPresenceRefs=[];
+  CLOUD.cloudFriends.forEach(f=>{
+    const ref=CLOUD.rtdb.ref("presence/"+f.uid);CLOUD.friendPresenceRefs.push(ref);
+    ref.on("value",snap=>{f.online=!!snap.val();renderCloudFriends();});
+  });
+}
+function renderCloudFriends(){
+  const box=$("cloudFriendsList");if(!box)return;
+  if(!cloudConfigured()){box.innerHTML='<p class="note">☁️ Nuvem não configurada ainda.</p>';return;}
+  if(!cloudLogged()){box.innerHTML='<p class="note">Entre na sua conta para buscar amigos pelo nome, ver quem está online e convidar direto.</p>';return;}
+  if(!CLOUD.cloudFriends.length){box.innerHTML='<p class="note">Nenhum amigo na conta ainda. Busque pelo nome acima.</p>';return;}
+  box.innerHTML=CLOUD.cloudFriends.map(f=>`<div class="friendrow">
+    <div class="pava">${avatarInnerHTML(f.avatarPhoto,f.avatar)}</div>
+    <div style="flex:1;min-width:0"><b>${esc(f.nome||"Amigo")}</b>
+    <div class="note"><span class="presence ${f.online?"on":""}"></span> ${f.online?"online agora":"offline"} · 🏆 ${f.pontosRanked||1000} pontos</div></div>
+    <button class="gold" onclick="cloudInviteFriend('${esc(f.uid)}')">⚔ Convidar</button>
+    <button onclick="cloudViewProfile('${esc(f.uid)}')">Perfil</button>
+    <button class="danger" onclick="cloudRemoveFriend('${esc(f.uid)}')">Remover</button></div>`).join("");
+}
+async function cloudSearchFriends(){
+  if(cloudNeedConfig())return;
+  if(!cloudLogged()){toast("Entre na sua conta para buscar amigos.");showView("profile");return;}
+  const q=(($("friendSearch")||{}).value||"").trim().toLowerCase();
+  const box=$("friendSearchResults");if(!box)return;
+  if(q.length<2){box.innerHTML='<p class="note">Digite pelo menos 2 letras do nome.</p>';return;}
+  const snap=await CLOUD.db.collection("profiles").where("nomeLower",">=",q).where("nomeLower","<=",q+"\uf8ff").limit(20).get();
+  const rows=[];snap.forEach(d=>{if(d.id!==CLOUD.user.uid)rows.push({uid:d.id,...d.data()});});
+  box.innerHTML=rows.length?rows.map(f=>`<div class="friendrow">
+    <div class="pava">${avatarInnerHTML(f.avatarPhoto,f.avatar)}</div>
+    <div style="flex:1;min-width:0"><b>${esc(f.nome||"Jogador")}</b>
+    <div class="note">🏆 ${f.pontosRanked||1000} pontos · ${f.vitorias||0} vitórias</div></div>
+    <button class="gold" onclick="cloudAddFriend('${esc(f.uid)}')">Adicionar</button>
+    <button onclick="cloudViewProfile('${esc(f.uid)}')">Perfil</button></div>`).join("")
+    :'<p class="note">Ninguém com esse nome. Confira como a pessoa escreveu o nome no perfil.</p>';
+}
+async function cloudAddFriend(uid){
+  const p=await CLOUD.db.collection("profiles").doc(uid).get();
+  if(!p.exists)return;
+  const d=p.data();
+  await CLOUD.db.collection("users").doc(CLOUD.user.uid).collection("friends").doc(uid)
+    .set({nome:d.nome,avatar:d.avatar,avatarPhoto:d.avatarPhoto||"",pontosRanked:d.pontosRanked||1000,addedAt:Date.now()});
+  toast((d.nome||"Amigo")+" adicionado! 👥");cloudLoadFriends();
+}
+async function cloudRemoveFriend(uid){
+  if(!confirm("Remover este amigo da sua conta?"))return;
+  await CLOUD.db.collection("users").doc(CLOUD.user.uid).collection("friends").doc(uid).delete();
+  cloudLoadFriends();
+}
+async function cloudViewProfile(uid){
+  const p=await CLOUD.db.collection("profiles").doc(uid).get();
+  if(!p.exists){toast("Perfil não encontrado.");return;}
+  const d=p.data();
+  appModal(`<h2>${esc(d.nome||"Jogador")}</h2>
+    <div style="display:flex;justify-content:center"><div class="pava" style="width:90px;height:90px">${avatarInnerHTML(d.avatarPhoto,d.avatar)}</div></div>
+    <p>🏆 <b>${d.pontosRanked||1000}</b> pontos ranked · ${d.vitorias||0} vitórias · ${d.derrotas||0} derrotas · ${d.partidas||0} partidas</p>
+    <p class="note">Conquistas: ${(d.conquistas||[]).length?d.conquistas.map(esc).join(" · "):"nenhuma ainda"}</p>
+    <div class="modalbtns"><button class="primary" onclick="closeAppModal()">Fechar</button></div>`);
+}
+function cloudInviteFriend(uid){
+  const f=CLOUD.cloudFriends.find(x=>x.uid===uid);if(!f)return;
+  ON.matchMode="casual";ON.cloudMatchId="match-"+CLOUD.user.uid.slice(0,8)+"-"+Date.now().toString(36);ON.oppCloudUid=uid;
+  createRoom(async code=>{
+    await CLOUD.rtdb.ref("invites/"+uid+"/"+CLOUD.user.uid).set({
+      fromUid:CLOUD.user.uid,nome:S.name,avatar:S.avatar,roomCode:code,mode:"casual",
+      matchId:ON.cloudMatchId,quando:Date.now()});
+    onlineStatus("Convite enviado para "+f.nome+". Aguardando ele aceitar…");
+    toast("Convite enviado para "+f.nome+"! ⚔");
+  });
+}
+function cloudInvitesListen(){
+  if(!CLOUD.rtdb||!cloudLogged()||CLOUD.inviteRef)return;
+  CLOUD.inviteRef=CLOUD.rtdb.ref("invites/"+CLOUD.user.uid);
+  CLOUD.inviteRef.on("child_added",snap=>{
+    const inv=snap.val();if(!inv||ON.inMatch)return;
+    appModal(`<h2>⚔ Convite de partida</h2>
+      <p><b>${esc(inv.nome||"Um amigo")}</b> ${esc(inv.avatar||"")} te convidou para um duelo.</p>
+      <div class="modalbtns"><button class="gold" id="cloudInviteAccept">Aceitar e entrar</button>
+      <button id="cloudInviteDecline">Recusar</button></div>`);
+    beep(880,.15,"triangle");
+    $("cloudInviteAccept").onclick=async()=>{closeAppModal();await snap.ref.remove();
+      ON.matchMode=inv.mode||"casual";ON.cloudMatchId=inv.matchId;ON.oppCloudUid=inv.fromUid;joinRoom(inv.roomCode);};
+    $("cloudInviteDecline").onclick=async()=>{closeAppModal();await snap.ref.remove();};
+  });
+}
+/* ---------- ranking ---------- */
+async function cloudLoadLeaderboard(){
+  if(!cloudConfigured()||!CLOUD.db)return [];
+  try{
+    const snap=await CLOUD.db.collection("profiles").orderBy("pontosRanked","desc").limit(50).get();
+    CLOUD.leaderboard=[];snap.forEach(d=>CLOUD.leaderboard.push({uid:d.id,...d.data()}));
+  }catch(e){CLOUD.leaderboard=[];}
+  renderLeaderboard();return CLOUD.leaderboard;
+}
+function renderLeaderboard(){
+  const box=$("leaderboardList");if(!box)return;
+  if(!cloudConfigured()){box.innerHTML='<p class="note">☁️ Nuvem não configurada ainda.</p>';return;}
+  if(!CLOUD.leaderboard.length){box.innerHTML='<p class="note">Ranking ainda vazio ou carregando. Jogue uma partida ranked para aparecer.</p>';return;}
+  box.innerHTML=CLOUD.leaderboard.map((p,i)=>`<div class="friendrow">
+    <b style="min-width:34px">${i+1}º</b><div class="pava">${avatarInnerHTML(p.avatarPhoto,p.avatar)}</div>
+    <div style="flex:1;min-width:0"><b>${esc(p.nome||"Jogador")}</b>
+    <div class="note">${p.vitorias||0} vitórias · ${p.derrotas||0} derrotas</div></div>
+    <b style="color:var(--gold)">🏆 ${p.pontosRanked||1000}</b></div>`).join("");
+}
+function rankedDelta(myPoints,oppPoints,won){
+  const diff=Math.max(-400,Math.min(400,(oppPoints||1000)-(myPoints||1000)));
+  const base=Math.round(20+diff/40); /* 10..30, limitado abaixo */
+  const d=Math.max(15,Math.min(25,base));
+  return won?d:-d;
+}
+async function cloudReportRanked(result){
+  if(!cloudLogged()||ON.matchMode!=="ranked"||!ON.cloudMatchId||!ON.oppCloudUid)return {ok:false,reason:"nao-ranked"};
+  const uid=CLOUD.user.uid,matchId=ON.cloudMatchId;
+  const matchRef=CLOUD.db.collection("matches").doc(matchId);
+  const myReport={uid,opponentUid:ON.oppCloudUid,result,score:result==="win"?"1-0":result==="loss"?"0-1":"0.5-0.5",
+    mode:"ranked",reportedAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()};
+  await matchRef.set({players:[uid,ON.oppCloudUid].sort(),mode:"ranked",
+    createdAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()},{merge:true});
+  await matchRef.collection("reports").doc(uid).set(myReport);
+  return cloudApplyRankedIfAgreed(matchId);
+}
+async function cloudApplyRankedIfAgreed(matchId){
+  const uid=CLOUD.user.uid;
+  const matchRef=CLOUD.db.collection("matches").doc(matchId);
+  let outcome={ok:false,reason:"aguardando-oponente"};
+  await CLOUD.db.runTransaction(async tx=>{
+    const m=await tx.get(matchRef);
+    if(!m.exists)return;
+    const data=m.data();
+    if(data.applied){outcome={ok:true,reason:"ja-aplicado"};return;}
+    if(data.divergence){outcome={ok:false,reason:"divergencia"};return;}
+    const players=data.players||[];
+    if(players.length!==2)return;
+    const reports=[];
+    for(const p of players)reports.push(await tx.get(matchRef.collection("reports").doc(p)));
+    if(reports.some(r=>!r.exists)){outcome={ok:false,reason:"aguardando-oponente"};return;}
+    const [r0,r1]=reports.map(r=>r.data());
+    const agree=(r0.result==="win"&&r1.result==="loss")||(r0.result==="loss"&&r1.result==="win")||
+      (r0.result==="draw"&&r1.result==="draw");
+    if(!agree){outcome={ok:false,reason:"relatos-divergentes"};return;}
+    const profs=[],users=[];
+    for(const p of players){
+      profs.push(await tx.get(CLOUD.db.collection("profiles").doc(p)));
+      users.push(await tx.get(CLOUD.db.collection("users").doc(p)));
+    }
+    const today=todayKey();
+    for(let i=0;i<2;i++){
+      const priv=users[i].exists?users[i].data():{};
+      const daily=priv.rankedDaily&&priv.rankedDaily.date===today?priv.rankedDaily:{date:today,count:0,byOpponent:{}};
+      if(daily.count>=10){outcome={ok:false,reason:"limite-diario"};return;}
+      if((daily.byOpponent[players[1-i]]||0)>=3){outcome={ok:false,reason:"limite-mesmo-oponente"};return;}
+    }
+    const pts=profs.map(p=>p.exists?(p.data().pontosRanked||1000):1000);
+    const winnerIdx=r0.result==="draw"?-1:(r0.result==="win"?0:1);
+    for(let i=0;i<2;i++){
+      const prof=profs[i].exists?profs[i].data():{pontosRanked:1000,vitorias:0,derrotas:0,empates:0,partidas:0};
+      const priv=users[i].exists?users[i].data():{};
+      const daily=priv.rankedDaily&&priv.rankedDaily.date===today?priv.rankedDaily:{date:today,count:0,byOpponent:{}};
+      daily.count++;daily.byOpponent[players[1-i]]=(daily.byOpponent[players[1-i]]||0)+1;
+      priv.rankedDaily=daily;
+      if(winnerIdx===-1){prof.empates=(prof.empates||0)+1;}
+      else{
+        const won=winnerIdx===i;
+        prof.pontosRanked=Math.max(100,(prof.pontosRanked||1000)+rankedDelta(pts[i],pts[1-i],won));
+        if(won)prof.vitorias=(prof.vitorias||0)+1;else prof.derrotas=(prof.derrotas||0)+1;
+      }
+      prof.partidas=(prof.partidas||0)+1;
+      prof.updatedAt=CLOUD.fb.firestore.FieldValue.serverTimestamp();
+      tx.set(CLOUD.db.collection("profiles").doc(players[i]),prof);
+      tx.set(CLOUD.db.collection("users").doc(players[i]),priv);
+      if(players[i]===uid)outcome={ok:true,points:prof.pontosRanked};
+    }
+    tx.update(matchRef,{applied:true,status:"concluida",
+      appliedAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()});
+  });
+  if(outcome.ok){await cloudLoadAccount(false);cloudLoadLeaderboard();}
+  return outcome;
+}
+/* ---------- validação entre navegadores (sem penalidade) ---------- */
+function cloudIdentityExtra(){
+  return {rulesVersion:MITORYA_RULES_VERSION,cardHash:MITORYA_CARD_HASH,
+    cloudUid:cloudLogged()?CLOUD.user.uid:"",matchMode:ON.matchMode||"casual",
+    cloudMatchId:ON.cloudMatchId||"",pontosRanked:(CLOUD.profile&&CLOUD.profile.pontosRanked)||1000};
+}
+function cloudCheckPeerIdentity(peer){
+  if(!peer)return "identidade ausente";
+  if(peer.rulesVersion&&peer.rulesVersion!==MITORYA_RULES_VERSION)
+    return "versões diferentes do jogo ("+peer.rulesVersion+" x "+MITORYA_RULES_VERSION+")";
+  if(peer.cardHash&&peer.cardHash!==MITORYA_CARD_HASH)
+    return "dados das cartas diferentes";
+  return "";
+}
+function cloudValidateGuestAction(a){
+  if(!G||G.over)return "partida encerrada";
+  if(G.current!==1)return "ação fora do turno";
+  if(!a||typeof a!=="object")return "ação malformada";
+  const hand=P(1).hand;
+  if(a.kind==="summon"){
+    const c=hand[a.handIdx];
+    if(!c||c.t!=="unidade")return "invocação de carta inválida";
+    if(G.phase!==1)return "invocação fora da fase";
+    if(!canSummon(1,c))return "invocação além do limite ou sem tributo";
+    const cost=sacrificeCost(c),sac=Array.isArray(a.sacSel)?a.sacSel:[];
+    if(sac.length!==cost||new Set(sac).size!==sac.length)return "tributos inválidos";
+    const elig=eligibleSacrifices(1);
+    if(sac.some(i=>!elig.includes(i)))return "tributo não elegível";
+    return "";
+  }
+  if(a.kind==="effect"){
+    const c=hand[a.handIdx];
+    if(!c||(c.t!=="magia"&&c.t!=="armadilha"))return "efeito inválido";
+    if(G.phase!==2)return "efeito fora da fase";
+    if(c.t==="armadilha"&&!P(1).traps.some(t=>!t))return "sem espaço para armadilha";
+    return "";
+  }
+  if(a.kind==="reveal"){
+    if(G.phase!==3)return "revelação fora da fase";
+    const u=P(1).units[a.slot];
+    if(!u||u.faceUp)return "revelação inválida";
+    return "";
+  }
+  if(a.kind==="attack"){
+    if(G.phase!==4)return "ataque fora da fase";
+    const u=P(1).units[a.slot];
+    if(!eligibleAttacker(u))return "atacante inválido";
+    if(a.target==="direct"){if(P(0).units.some(Boolean))return "ataque direto com Unidades em campo";}
+    else if(!P(0).units[a.target])return "alvo inválido";
+    return "";
+  }
+  if(a.kind==="advance"||a.kind==="timeout"||a.kind==="discard")return "";
+  return "ação desconhecida";
+}
+function cloudValidateHostState(state){
+  if(!state||typeof state!=="object")return "estado ausente";
+  if(![0,1,2,3,4].includes(state.phase))return "fase inválida";
+  if(![0,1].includes(state.current))return "turno inválido";
+  if((state.summonCount||0)>2)return "invocações além do limite";
+  if(!Array.isArray(state.players)||state.players.length!==2)return "jogadores inválidos";
+  for(const pl of state.players){
+    if(typeof pl.hp!=="number"||pl.hp>12)return "vida acima do teto";
+    if(!Array.isArray(pl.hand)||pl.hand.length>12)return "mão inválida";
+    for(const u of (pl.units||[])){
+      if(!u||!u.faceUp)continue;
+      const def=DEFS.find(c=>c.n===u.n);
+      if(!def)return "Unidade desconhecida: "+u.n;
+      if(u.atk!==def.atk||u.def!==def.def)return "valores alterados em "+u.n;
+    }
+  }
+  if(Array.isArray(state.deckNames)&&state.deckNames.some(n=>!ALL_CARDS.some(c=>c.n===n)))
+    return "carta desconhecida no deck";
+  return "";
+}
+async function cloudRecordDivergence(playerName,reason){
+  if(!cloudLogged()||!ON.cloudMatchId)return;
+  try{
+    await CLOUD.db.collection("matches").doc(ON.cloudMatchId).set({
+      players:[CLOUD.user.uid,ON.oppCloudUid||""].filter(Boolean).sort(),mode:ON.matchMode||"casual",
+      divergence:{player:playerName,reason,at:Date.now()},applied:false,status:"encerrada-divergencia"
+    },{merge:true});
+  }catch(e){}
+}
+function cloudInvalidMatchEnd(playerName,reason,notifyPeer){
+  if(G&&G.divergence)return;
+  if(G){G.divergence=true;G.over=true;G.winner=null;}
+  if(notifyPeer)sendOnline({type:"invalid",player:playerName,reason});
+  cloudRecordDivergence(playerName,reason);
+  cloudQueueCancel(true);
+  const es=$("endScreen");if(es)es.classList.remove("on");
+  appModal(`<h2>⚠️ Partida encerrada</h2>
+    <p>A partida foi encerrada: ação inválida detectada do jogador <b>${esc(playerName||"adversário")}</b>.</p>
+    <p class="note">Motivo conferido pelos dois navegadores: ${esc(reason||"divergência de regras")}. Nenhum ponto foi contabilizado e ninguém foi penalizado — pode ter sido bug ou erro de conexão.</p>
+    <div class="modalbtns">
+      <button class="gold" onclick="closeAppModal();leaveOnlineMatch(true);showView('online')">Voltar para a fila</button>
+      <button class="primary" onclick="closeAppModal();leaveOnlineMatch(true);goHome()">Início</button>
+    </div>`);
+  setTimeout(()=>{if(ON.conn){try{ON.conn.close();}catch(e){}}ON.inMatch=false;},600);
+}
+/* ---------- ligações com o jogo existente ---------- */
+const _origMyIdentity=myIdentity;
+myIdentity=function(){return {..._origMyIdentity(),...cloudIdentityExtra()};};
+const _origSendOnline=sendOnline;
+sendOnline=function(msg){
+  if(msg&&msg.type==="accepted")msg={...msg,...cloudIdentityExtra(),from:myIdentity()};
+  return _origSendOnline(msg);
+};
+const _origHostReceiveHello=hostReceiveHello;
+hostReceiveHello=function(conn,data){
+  const guest=(data&&data.from)||{};
+  const problem=cloudCheckPeerIdentity(guest);
+  if(problem){
+    try{conn.send({type:"refused",reason:"Não dá para começar: "+problem+". Atualizem para a mesma versão (v16.5)."});}catch(e){}
+    onlineStatus("Entrada recusada: "+problem+".");
+    return;
+  }
+  if(guest.cloudUid)ON.oppCloudUid=guest.cloudUid;
+  if(guest.matchMode)ON.matchMode=guest.matchMode;
+  if(guest.cloudMatchId)ON.cloudMatchId=guest.cloudMatchId;
+  if(CLOUD.queueMode&&guest.id)ON.invitedFriendId=guest.id; /* fila: aceita direto, sem modal */
+  return _origHostReceiveHello(conn,data);
+};
+const _origGuestReceiveMessage=guestReceiveMessage;
+guestReceiveMessage=function(data){
+  if(data&&data.type==="invalid"){cloudInvalidMatchEnd(data.player||ON.oppName,data.reason,false);return;}
+  if(data&&data.type==="accepted"){
+    const problem=cloudCheckPeerIdentity(data.from||data);
+    if(problem){onlineStatus("Não dá para começar: "+problem+".");toast("Versões diferentes: atualizem para a v16.5.");return;}
+    if(data.cloudUid)ON.oppCloudUid=data.cloudUid;
+    if(data.matchMode)ON.matchMode=data.matchMode;
+    if(data.cloudMatchId)ON.cloudMatchId=data.cloudMatchId;
+  }
+  return _origGuestReceiveMessage(data);
+};
+const _origHostReceiveMessage=hostReceiveMessage;
+hostReceiveMessage=function(data){
+  if(data&&data.type==="invalid"){cloudInvalidMatchEnd(data.player||ON.oppName,data.reason,false);return;}
+  return _origHostReceiveMessage(data);
+};
+const _origHostExecuteAction=hostExecuteAction;
+hostExecuteAction=async function(a){
+  const problem=cloudValidateGuestAction(a);
+  if(problem){cloudInvalidMatchEnd(ON.oppName||"adversário",problem,true);return;}
+  return _origHostExecuteAction(a);
+};
+const _origApplyOnlineState=applyOnlineState;
+applyOnlineState=function(state,isCoin){
+  const problem=cloudValidateHostState(state);
+  if(problem&&ON.inMatch){cloudInvalidMatchEnd(ON.oppName||"adversário",problem,true);return Promise.resolve();}
+  return _origApplyOnlineState(state,isCoin);
+};
+const _origStartOnlineMatchHost=startOnlineMatchHost;
+startOnlineMatchHost=function(){
+  const r=_origStartOnlineMatchHost();
+  if(G){G.cloudMode=ON.matchMode||"casual";G.cloudMatchId=ON.cloudMatchId||G.matchId;}
+  cloudQueueCancel(true);
+  return r;
+};
+const _origAwardMatch=awardMatch;
+awardMatch=function(){
+  if(G&&G.divergence)return "";
+  const msg=_origAwardMatch();
+  if(cloudLogged()&&G&&G.over&&!G.tutorial){
+    const me=G.mode==="online"?viewer():0;
+    const result=G.winner===-1?"draw":(G.mode==="2p"?"win":G.winner===me?"win":"loss");
+    const surrendered=G.surrenderedBy!==null&&G.surrenderedBy!==undefined&&(G.mode==="2p"||G.surrenderedBy===me);
+    const credits=rewardFor(G.mode,result,surrendered);
+    const matchId=G.cloudMatchId||G.matchId;
+    cloudClaimOnce("match-reward:"+matchId,credits).then(r=>{
+      if(r.ok)renderApp();
+    }).catch(()=>{});
+    if(G.mode==="online"&&ON.matchMode==="ranked"&&!surrendered){
+      cloudReportRanked(result).then(r=>{
+        if(r.ok)toast("🏆 Ranked confirmado pelos dois: você está com "+r.points+" pontos.");
+        else if(r.reason==="aguardando-oponente")toast("🏆 Resultado enviado. Os pontos entram quando o oponente confirmar também.");
+      }).catch(()=>{});
+    }
+    cloudSyncProfile().catch(()=>{});
+  }
+  return msg;
+};
+/* patrimônio: quando logado, a nuvem confere antes de mudar */
+const _origClaimDaily=claimDaily;
+claimDaily=function(){
+  if(!cloudLogged())return _origClaimDaily();
+  const today=todayKey();
+  cloudClaimOnce("daily:"+today,DAILY_BONUS,priv=>{
+    if(priv.lastDaily===today)return {ok:false,reason:"ja-resgatado"};
+    priv.lastDaily=today;return {ok:true};
+  }).then(r=>{toast(r.ok?"🎁 +"+DAILY_BONUS+" créditos do dia!":"Você já resgatou o bônus de hoje. 🎁");renderApp();});
+};
+const _origClaimEvent=claimEvent;
+claimEvent=function(){
+  if(!cloudLogged())return _origClaimEvent();
+  cloudClaimOnce("event:semana-dragao",EVENT_BONUS,priv=>{
+    if(priv.eventClaimed)return {ok:false,reason:"ja-resgatado"};
+    priv.eventClaimed=true;return {ok:true};
+  }).then(r=>{toast(r.ok?"🐲 Semana do Dragão: +"+EVENT_BONUS+" créditos!":"Recompensa já resgatada. 🐲");renderApp();});
+};
+const _origClaimMission=claimMission;
+claimMission=function(id){
+  if(!cloudLogged())return _origClaimMission(id);
+  ensureMissions();
+  const m=dailyMissions().find(x=>x.id===id);if(!m)return false;
+  cloudSyncMissions().then(()=>cloudClaimOnce("mission:"+todayKey()+":"+id,m.reward,priv=>{
+    const cur=priv.missions&&priv.missions.date===todayKey()?priv.missions:{date:todayKey(),progress:{},claimed:{}};
+    if(cur.claimed[id])return {ok:false,reason:"ja-resgatado"};
+    if((cur.progress[id]||0)<m.goal)return {ok:false,reason:"missao-incompleta"};
+    cur.claimed[id]=true;priv.missions=cur;return {ok:true};
+  })).then(r=>{toast(r.ok?"🎯 Missão cumprida: +"+m.reward+" créditos!":"Recompensa não disponível: já resgatada ou missão incompleta.");renderApp();});
+  return true;
+};
+const _origMissionProgress=missionProgress;
+missionProgress=function(id,amount){const r=_origMissionProgress(id,amount);if(cloudLogged())cloudSyncMissions();return r;};
+const _origDoBuy=doBuy;
+doBuy=function(name){
+  if(!cloudLogged())return _origDoBuy(name);
+  const c=cardByName(name);if(!c)return;
+  const p=PRICE(c);
+  cloudTransact(priv=>{
+    priv.owned=priv.owned||{};
+    if((priv.owned[c.n]||0)>=SHOP_CAP)return {ok:false,reason:"limite"};
+    if((priv.credits||0)<p)return {ok:false,reason:"sem-creditos"};
+    priv.credits-=p;priv.owned[c.n]=(priv.owned[c.n]||0)+1;
+    return {ok:true,credits:priv.credits,qty:priv.owned[c.n]};
+  }).then(r=>{
+    if(!r.ok){toast(r.reason==="sem-creditos"?"Créditos insuficientes na conta.":"Limite de cópias atingido.");renderApp();return;}
+    appModal(`<h2>🎉 Carta nova na sua coleção!</h2><div class="reveal"><div class="mc">${cardFace(c)}</div></div>
+      <p><b>${esc(c.n)}</b> entrou na sua coleção (×${r.qty}). Saldo: ● ${r.credits.toLocaleString("pt-BR")}.</p>
+      <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('deck')">Montar meu deck</button>
+      <button onclick="closeAppModal()">Continuar na loja</button></div>`);
+  });
+};
+const _origBuyPack=buyPack;
+buyPack=function(){
+  if(!cloudLogged())return _origBuyPack();
+  let got=[];
+  cloudTransact(priv=>{
+    priv.owned=priv.owned||{};
+    if((priv.credits||0)<PACK_PRICE)return {ok:false,reason:"sem-creditos"};
+    const sim={...priv.owned};got=[];
+    for(let i=0;i<3;i++){const c=drawPackCard(Math.random,sim);if(!c)break;got.push(c);sim[c.n]=(sim[c.n]||0)+1;}
+    if(got.length<3)return {ok:false,reason:"colecao-completa"};
+    priv.credits-=PACK_PRICE;priv.owned=sim;
+    return {ok:true,credits:priv.credits};
+  }).then(r=>{
+    if(!r.ok){toast(r.reason==="sem-creditos"?"Créditos insuficientes na conta.":"Coleção completa no limite. Nada foi cobrado.");renderApp();return;}
+    appModal(`<h2>🎴 Pacote de Expansão aberto!</h2>
+      <div class="reveal">${got.map(c=>`<div class="mc">${cardFace(c)}</div>`).join("")}</div>
+      <p>${got.map(c=>"<b>"+esc(c.n)+"</b>").join(" · ")} entraram na sua coleção. Saldo: ● ${r.credits.toLocaleString("pt-BR")}.</p>
+      <div class="modalbtns"><button class="gold" onclick="buyPack()">Abrir outro (● ${PACK_PRICE})</button>
+      <button class="primary" onclick="closeAppModal();showView('collection')">Ver minha coleção</button>
+      <button onclick="closeAppModal()">Fechar</button></div>`);
+  });
+};
+const _origSellCard=sellCard;
+sellCard=function(name,qty){
+  if(!cloudLogged())return _origSellCard(name,qty);
+  const c=cardByName(name);
+  if(!c||c.set==="base")return {ok:false,reason:"Carta não vendável."};
+  /* venda na nuvem é assíncrona; doSell abaixo espera o resultado */
+  return {ok:false,reason:"cloud",async:cloudTransact(priv=>{
+    priv.owned=priv.owned||{};
+    const owned=priv.owned[c.n]||0;
+    const q=Math.max(0,Math.min(owned,Math.floor(qty)||0));
+    if(!q)return {ok:false,reason:"Você não tem cópias para vender."};
+    const total=SELL_PRICE(c)*q;
+    priv.credits=(priv.credits||0)+total;
+    priv.owned[c.n]=owned-q;if(priv.owned[c.n]<=0)delete priv.owned[c.n];
+    if(Array.isArray(priv.deckActive)){
+      let left=q;
+      for(let i=priv.deckActive.length-1;i>=0&&left>0;i--)
+        if(priv.deckActive[i]===c.n){priv.deckActive.splice(i,1);left--;}
+      if(priv.deckActive.length<30)priv.deckActive=null;
+    }
+    return {ok:true,qty:q,total,credits:priv.credits,owned:priv.owned[c.n]||0};
+  })};
+};
+const _origDoSell=doSell;
+doSell=async function(name){
+  if(!cloudLogged())return _origDoSell(name);
+  const r=await sellCard(name,sellQty).async;
+  if(!r.ok){toast(r.reason);closeAppModal();renderApp();return;}
+  sellQty=1;
+  appModal(`<h2>💰 Venda feita!</h2>
+    <p>Você vendeu <b>${r.qty} cópia(s)</b> de <b>${esc(name)}</b> por <b style="color:var(--gold)">● ${r.total.toLocaleString("pt-BR")}</b>.</p>
+    <p>Saldo: ● ${r.credits.toLocaleString("pt-BR")} · restam ×${r.owned} na coleção.</p>
+    <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('shop')">Voltar à loja</button>
+    <button onclick="closeAppModal()">Fechar</button></div>`);
+};
+const _origBuyCosmetic=buyCosmetic;
+buyCosmetic=function(id){
+  if(!cloudLogged())return _origBuyCosmetic(id);
+  ensureV14State();const c=cosmeticById(id);if(!c)return false;
+  if(ownsCosmetic(id)){equipCosmetic(id);cloudSyncCosmetics();return true;}
+  cloudTransact(priv=>{
+    priv.cosmetics=priv.cosmetics||{owned:[],equipped:{emotes:[]}};
+    if(priv.cosmetics.owned.includes(id))return {ok:false,reason:"ja-tem"};
+    if((priv.credits||0)<c.price)return {ok:false,reason:"sem-creditos"};
+    priv.credits-=c.price;priv.cosmetics.owned.push(id);
+    return {ok:true,credits:priv.credits};
+  }).then(r=>{
+    if(!r.ok){toast("Créditos insuficientes na conta.");renderApp();return;}
+    equipCosmetic(id);cloudSyncCosmetics();
+    toast(c.icon+" "+c.n+" comprado e equipado! Saldo: ● "+r.credits.toLocaleString("pt-BR"));
+  });
+  return true;
+};
+function cloudSyncCosmetics(){
+  if(!cloudLogged())return;
+  cloudTransact(priv=>{priv.cosmetics=JSON.parse(JSON.stringify(S.cosmetics));return {ok:true};}).catch(()=>{});
+}
+const _origEquipCosmetic=equipCosmetic;
+equipCosmetic=function(id){const r=_origEquipCosmetic(id);if(r&&cloudLogged()){cloudSyncCosmetics();cloudSyncProfile();}return r;};
+const _origApplyAvatarPhoto=applyAvatarPhoto;
+applyAvatarPhoto=function(dataUrl){
+  if(!cloudLogged())return _origApplyAvatarPhoto(dataUrl);
+  cloudTransact((priv,prof)=>{
+    if((priv.credits||0)<PHOTO_COST)return {ok:false,reason:"sem-creditos"};
+    priv.credits-=PHOTO_COST;prof.avatarPhoto=String(dataUrl).slice(0,90000);prof.avatar=S.avatar;
+    return {ok:true,credits:priv.credits};
+  }).then(r=>{
+    if(!r.ok){toast("Foto de perfil custa ● "+PHOTO_COST+" e seu saldo na conta não cobre.");renderApp();return;}
+    S.avatarPhoto=dataUrl;saveState();renderApp();
+    toast("📸 Foto de perfil atualizada na nuvem! −● "+PHOTO_COST);
+  });
+  return true;
+};
+const _origDeckSave=deckSave;
+deckSave=function(){
+  const r=_origDeckSave();
+  if(r&&cloudLogged())cloudTransact(priv=>{priv.deckActive=S.deckActive;return {ok:true};}).catch(()=>{});
+  return r;
+};
+const _origSaveProfile=saveProfile;
+saveProfile=function(){const r=_origSaveProfile();if(cloudLogged())cloudSyncProfile();return r;};
+const _origPickAvatar=pickAvatar;
+pickAvatar=function(a){const r=_origPickAvatar(a);if(cloudLogged())cloudSyncProfile();return r;};
+const _origRenderApp=renderApp;
+renderApp=function(){const r=_origRenderApp();cloudRender();return r;};
+
+/* ================= v16.6: entrar / criar conta com nome único =================
+   Cadastro: usuário único + e-mail real + senha (Firebase Auth).
+   O nome único mora em usernames/{nomeMinusculo} {uid,nome,loginEmail},
+   criado em transação: se já existir, o cadastro é barrado. As regras
+   permitem ler UM documento (conferir nome e resolver usuário->e-mail
+   no login), mas proíbem listar a coleção, então os e-mails não são
+   enumeráveis em massa. Entrar aceita usuário ou e-mail. Esqueci a
+   senha usa sendPasswordResetEmail: o Firebase gratuito envia um LINK
+   de redefinição (código numérico exigiria servidor pago).
+   Sem FIREBASE_CONFIG, a tela mostra o aviso e o convidado joga local. */
+const USERNAME_TAKEN_MSG="Esse jogador já existe no jogo, escolha outro nome.";
+function validateUsername(name){
+  const n=String(name||"").trim();
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(n))
+    return {ok:false,msg:"Nome de 3 a 16 caracteres, só letras, números e _ (sem espaços)."};
+  return {ok:true,nome:n,lower:n.toLowerCase()};
+}
+let _authAvatar=null;
+function authViews(){return ["authChoice","authLogin","authForgot","authSignup","authGoogleName","welcomeStep1","welcomeStep2"];}
+function authShow(view){
+  authViews().forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=(id===view?"":"none");});
+  const note=document.getElementById("authCloudNote");
+  if(note)note.style.display=cloudConfigured()?"none":"";
+  ["authGoLogin","authGoSignup","authGoGoogle"].forEach(id=>{
+    const b=document.getElementById(id);if(b)b.disabled=!cloudConfigured();});
+}
+function authShowChoice(){authShow("authChoice");}
+function authCloseOverlay(){
+  const ov=document.getElementById("welcomeOv");if(ov)ov.classList.remove("on");
+  if(S){S.onboarded=true;saveState();}
+}
+function authErr(id,msg){const el=document.getElementById(id);if(el){el.textContent=msg||"";el.classList.toggle("on",!!msg);}}
+function authAvatarGrid(gridId){
+  const grid=document.getElementById(gridId);if(!grid)return;
+  if(!_authAvatar)_authAvatar=(S&&S.avatar)||AVATARS[0];
+  grid.innerHTML=AVATARS.map(a=>'<button type="button" data-aav="'+a+'" class="'+(a===_authAvatar?"sel":"")+'" aria-label="Avatar '+a+'">'+a+"</button>").join("");
+  grid.querySelectorAll("[data-aav]").forEach(b=>b.onclick=()=>{_authAvatar=b.dataset.aav;
+    grid.querySelectorAll("[data-aav]").forEach(x=>x.classList.toggle("sel",x===b));});
+}
+async function cloudCheckUsername(name){
+  const v=validateUsername(name);
+  if(!v.ok)return {ok:false,available:false,msg:v.msg};
+  if(!cloudConfigured())return {ok:true,available:null,msg:"☁️ Nuvem não configurada ainda."};
+  if(!(await cloudInit()))return {ok:false,available:null,msg:"Não consegui ligar na nuvem agora."};
+  try{
+    const doc=await CLOUD.db.collection("usernames").doc(v.lower).get();
+    if(doc.exists)return {ok:true,available:false,msg:USERNAME_TAKEN_MSG};
+    return {ok:true,available:true,msg:"✓ Nome livre!"};
+  }catch(e){return {ok:false,available:null,msg:"Não consegui conferir o nome agora."};}
+}
+let _availTimer=null;
+function authWireAvailability(inputId,availId){
+  const inp=document.getElementById(inputId),av=document.getElementById(availId);
+  if(!inp||!av)return;
+  inp.addEventListener("input",()=>{
+    clearTimeout(_availTimer);
+    const val=inp.value.trim();
+    if(!val){av.textContent="";av.className="auth-avail";return;}
+    av.textContent="Conferindo…";av.className="auth-avail";
+    _availTimer=setTimeout(async()=>{
+      const r=await cloudCheckUsername(val);
+      if(inp.value.trim()!==val)return;
+      av.textContent=r.msg;av.className="auth-avail "+(r.available===true?"ok":(r.available===false?"bad":""));
+    },450);
+  });
+}
+/* Reserva o nome atomicamente. Lança {code:"username-taken"} se ocupado. */
+async function cloudClaimUsername(nome,avatar,loginEmail){
+  const v=validateUsername(nome);if(!v.ok)throw {code:"username-invalid",msg:v.msg};
+  const uid=CLOUD.user.uid;
+  const ref=CLOUD.db.collection("usernames").doc(v.lower);
+  await CLOUD.db.runTransaction(async tx=>{
+    const doc=await tx.get(ref);
+    if(doc.exists&&doc.data().uid!==uid)throw {code:"username-taken",msg:USERNAME_TAKEN_MSG};
+    if(!doc.exists)tx.set(ref,{uid,nome:v.nome,loginEmail:String(loginEmail||"").trim().toLowerCase(),createdAt:CLOUD.fb.firestore.FieldValue.serverTimestamp()});
+  });
+  CLOUD.username=v.nome;
+  CLOUD.pendingProfile={nome:v.nome,avatar:avatar||_authAvatar||S.avatar,recoveryEmail:String(loginEmail||"").trim().toLowerCase()};
+  await cloudEnsureAccount();
+  return v;
+}
+function authAfterNewAccount(){
+  if(S&&S.tutorialDone){authCloseOverlay();showView("home");return;}
+  const ov=document.getElementById("welcomeOv");if(ov)ov.classList.add("on");
+  document.getElementById("welcomeHello").textContent="Pronto, "+S.name+"! "+(S.avatar||"");
+  authShow("welcomeStep2");
+}
+async function cloudSignupUsername(nome,email,pass,pass2,avatar){
+  const v=validateUsername(nome);
+  if(!v.ok)return {ok:false,msg:v.msg};
+  email=String(email||"").trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return {ok:false,msg:"Digite um e-mail válido — ele serve para entrar e recuperar a senha."};
+  if(!pass||pass.length<6)return {ok:false,msg:"A senha precisa de pelo menos 6 caracteres."};
+  if(pass!==pass2)return {ok:false,msg:"As senhas não conferem."};
+  if(cloudNeedConfig()||!(await cloudInit()))return {ok:false,msg:"☁️ Nuvem não configurada ainda."};
+  const check=await cloudCheckUsername(v.nome);
+  if(check.available===false)return {ok:false,msg:USERNAME_TAKEN_MSG};
+  CLOUD.setupInProgress=true;
+  try{
+    const cred=await CLOUD.auth.createUserWithEmailAndPassword(email,pass);
+    CLOUD.user=cred.user;
+    try{
+      await cloudClaimUsername(v.nome,avatar,email);
+    }catch(e){
+      try{await cred.user.delete();}catch(_){}
+      CLOUD.user=null;
+      if(e&&e.code==="username-taken")return {ok:false,msg:USERNAME_TAKEN_MSG};
+      throw e;
+    }
+    cloudPresenceStart();cloudInvitesListen();cloudRender();
+    toast("Conta criada, "+v.nome+"! Seu progresso subiu pra nuvem. ☁️");
+    authAfterNewAccount();
+    return {ok:true};
+  }catch(e){
+    if(e&&e.code==="auth/email-already-in-use")return {ok:false,msg:"Esse e-mail já tem conta no Mitorya. Tente entrar, ou use outro e-mail."};
+    if(e&&e.code==="auth/invalid-email")return {ok:false,msg:"Digite um e-mail válido."};
+    if(e&&e.code==="auth/weak-password")return {ok:false,msg:"Senha fraca: use pelo menos 6 caracteres."};
+    return {ok:false,msg:"Não consegui criar a conta agora. Confira a internet e tente de novo."};
+  }finally{CLOUD.setupInProgress=false;}
+}
+async function cloudLoginUsername(id,pass){
+  id=String(id||"").trim();
+  if(!id||!pass)return {ok:false,msg:"Confira o usuário/e-mail e a senha."};
+  if(cloudNeedConfig()||!(await cloudInit()))return {ok:false,msg:"☁️ Nuvem não configurada ainda."};
+  let email=id.toLowerCase();
+  if(!id.includes("@")){
+    const v=validateUsername(id);
+    if(!v.ok)return {ok:false,msg:"Confira o usuário/e-mail e a senha."};
+    try{
+      const doc=await CLOUD.db.collection("usernames").doc(v.lower).get();
+      if(!doc.exists||!doc.data().loginEmail)
+        return {ok:false,msg:"Usuário ou senha não conferem. Confira e tente de novo."};
+      email=doc.data().loginEmail;
+    }catch(e){return {ok:false,msg:"Não consegui ligar na nuvem agora."};}
+  }
+  try{
+    const cred=await CLOUD.auth.signInWithEmailAndPassword(email,pass);
+    CLOUD.user=cred.user;
+    await cloudEnsureAccount();cloudPresenceStart();cloudInvitesListen();cloudRender();
+    authCloseOverlay();showView("home");
+    toast("Bem-vindo de volta, "+(CLOUD.username||S.name)+"! ☁️");
+    return {ok:true};
+  }catch(e){
+    return {ok:false,msg:"Usuário/e-mail ou senha não conferem. Confira e tente de novo."};
+  }
+}
+async function cloudForgotPassword(email){
+  email=String(email||"").trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return {ok:false,msg:"Digite o e-mail da sua conta."};
+  if(cloudNeedConfig()||!(await cloudInit()))return {ok:false,msg:"☁️ Nuvem não configurada ainda."};
+  try{await CLOUD.auth.sendPasswordResetEmail(email);}catch(e){/* não revela se o e-mail existe */}
+  return {ok:true,msg:"Se esse e-mail tiver conta no Mitorya, o link de redefinição está a caminho. Confira a caixa de entrada e o spam."};
+}
+/* Google: primeiro login escolhe nome único + avatar. */
+const _origCloudLoginGoogle=cloudLoginGoogle;
+cloudLoginGoogle=async function(){
+  if(cloudNeedConfig()||!(await cloudInit()))return;
+  CLOUD.setupInProgress=true;
+  try{
+    const provider=new CLOUD.fb.auth.GoogleAuthProvider();
+    const cred=await CLOUD.auth.signInWithPopup(provider);
+    CLOUD.user=cred.user;
+    const prof=await CLOUD.db.collection("profiles").doc(cred.user.uid).get();
+    if(prof.exists&&prof.data().username){
+      CLOUD.username=prof.data().username;
+      await cloudEnsureAccount();cloudPresenceStart();cloudInvitesListen();cloudRender();
+      authCloseOverlay();showView("home");
+      toast("Conta Google conectada! ☁️");
+    }else{
+      const ov=document.getElementById("welcomeOv");if(ov)ov.classList.add("on");
+      authAvatarGrid("googleAvatars");authShow("authGoogleName");
+      const inp=document.getElementById("googleName");if(inp)setTimeout(()=>inp.focus(),60);
+    }
+  }catch(e){
+    toast("Login com Google cancelado ou bloqueado pelo navegador.");
+  }finally{
+    if(!document.getElementById("authGoogleName")||document.getElementById("authGoogleName").style.display==="none")
+      CLOUD.setupInProgress=false;
+  }
+};
+async function cloudGoogleClaimName(){
+  const nome=(document.getElementById("googleName")||{}).value||"";
+  authErr("googleErr","");
+  try{
+    await cloudClaimUsername(nome,_authAvatar,(CLOUD.user&&CLOUD.user.email)||"");
+    cloudPresenceStart();cloudInvitesListen();cloudRender();
+    toast("Pronto, "+CLOUD.username+"! Conta criada na nuvem. ☁️");
+    authAfterNewAccount();
+  }catch(e){
+    authErr("googleErr",(e&&e.msg)||"Não consegui salvar esse nome agora.");
+  }finally{CLOUD.setupInProgress=false;}
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("DOMContentLoaded",()=>{
+    const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.onclick=fn;};
+    on("authGoLogin",()=>{authShow("authLogin");const i=document.getElementById("loginName");if(i)setTimeout(()=>i.focus(),60);});
+    on("authGoSignup",()=>{authAvatarGrid("authAvatars");authShow("authSignup");const i=document.getElementById("signupName");if(i)setTimeout(()=>i.focus(),60);});
+    on("authGoGoogle",()=>cloudLoginGoogle());
+    on("authGoForgot",()=>{authShow("authForgot");const i=document.getElementById("forgotEmail");if(i)setTimeout(()=>i.focus(),60);});
+    on("forgotBtn",async()=>{
+      authErr("forgotErr","");const ok=document.getElementById("forgotOk");if(ok)ok.textContent="";
+      const r=await cloudForgotPassword((document.getElementById("forgotEmail")||{}).value);
+      if(r.ok){if(ok)ok.textContent=r.msg;}else authErr("forgotErr",r.msg);
+    });
+    on("authGoGuest",()=>{authShow("welcomeStep1");const i=document.getElementById("welcomeName");if(i)setTimeout(()=>i.focus(),60);});
+    document.querySelectorAll("[data-auth-back]").forEach(b=>b.onclick=authShowChoice);
+    on("loginBtn",async()=>{
+      authErr("loginErr","");
+      const r=await cloudLoginUsername((document.getElementById("loginName")||{}).value,(document.getElementById("loginPass")||{}).value);
+      if(!r.ok)authErr("loginErr",r.msg);
+    });
+    on("signupBtn",async()=>{
+      authErr("signupErr","");
+      const r=await cloudSignupUsername((document.getElementById("signupName")||{}).value,
+        (document.getElementById("signupEmail")||{}).value,
+        (document.getElementById("signupPass")||{}).value,(document.getElementById("signupPass2")||{}).value,
+        _authAvatar);
+      if(!r.ok)authErr("signupErr",r.msg);
+    });
+    on("googleNameBtn",cloudGoogleClaimName);
+    authWireAvailability("signupName","signupAvail");
+    authWireAvailability("googleName","googleAvail");
+    [["loginPass","loginBtn"],["signupPass2","signupBtn"],["googleName","googleNameBtn"],["forgotEmail","forgotBtn"]].forEach(([inp,btn])=>{
+      const i=document.getElementById(inp);
+      if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=document.getElementById(btn);if(b)b.click();}});
+    });
+  });
+}
+
+/* arranque da nuvem depois do jogo local já estar de pé */
+if(typeof document!=="undefined"){
+  document.addEventListener("DOMContentLoaded",()=>{setTimeout(()=>{cloudRender();cloudInit();},60);});
+}
 
 </script>
 </body>

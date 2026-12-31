@@ -11,7 +11,7 @@
    compara ao abrir para se atualizar sozinho no navegador
    dos jogadores, sem ninguém precisar apertar Ctrl+Shift+R.
    ============================================================ */
-const BUILD_VERSION="19";
+const BUILD_VERSION="19.1";
 function compareBuildVersions(a,b){
   const pa=String(a).replace(/^v/i,"").split(".").map(x=>parseInt(x,10)||0);
   const pb=String(b).replace(/^v/i,"").split(".").map(x=>parseInt(x,10)||0);
@@ -1946,7 +1946,10 @@ body.cardtext-pequeno #bigCard .efeito{font-size:14px}
    </section>
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
-    <div class="upd"><b>v19 — Cosméticos sorteados, configurações e códigos</b> <span>· agora</span>
+    <div class="upd"><b>v19.1 — Códigos de carta e cosméticos exclusivos</b> <span>· agora</span>
+       <p><strong>Códigos de resgate:</strong> códigos de carta já gerados no formato antigo agora resgatam certinho, e itens exclusivos de código entram direto na coleção de quem resgata (equipe no Perfil) — eles não aparecem na loja.</p>
+       <p>Os dois jogadores online precisam estar na <b>v19.1</b>.</div>
+    <div class="upd"><b>v19 — Cosméticos sorteados, configurações e códigos</b>
        <p><strong>Efeitos honestos:</strong> a fase de Efeitos só espera se houver Magia/Armadilha realmente usável (com alvo e espaço). Sem uso possível, ela avança sozinha — para você, o robô e o online.</p>
        <p><strong>Novos cosméticos na loja:</strong> 3 versos, 6 tapetes (a imagem preenche o tabuleiro) e 5 avatares. Por padrão jogamos com <b>cosméticos sorteados</b>: o verso é o do dono do deck sorteado e o tapete é o de quem começa, para os dois. Em Configurações dá para jogar sempre com os seus.</p>
        <p><strong>Moeda clara, rendição e AFK:</strong> a moeda mostra quem começa e de quem é o deck, com faces de cores diferentes. Render-se não rende créditos e, no Ranqueado, perde pontos como derrota. <b>3 turnos seguidos estourando o cronômetro (fixo em 75s) sem agir = derrota automática</b>, como rendição; agir a tempo zera a contagem.</p>
@@ -5857,11 +5860,39 @@ const COSMETICS=[
  {id:"victory-dragao",kind:"victory",icon:"🐉",n:"Vitória Dragão",price:400},
  {id:"victory-festa",kind:"victory",icon:"🎉",n:"Vitória Festa",price:250},
 ];
+/* ---------- COSMÉTICOS EXCLUSIVOS DE CÓDIGO (v19.1) ----------
+   Item com exclusivoCodigo:true NUNCA aparece na loja, nas
+   novidades nem no perfil de quem não tem — nem se tiver
+   novidade:true. Ele só entra na coleção por código de resgate
+   (codes/{CODIGO} com itemId = id do item) ou concessão do admin
+   (id na lista cosmetics.owned do jogador). Quem tem, vê e equipa
+   no Perfil e usa na partida igual a qualquer cosmético.
+   Para adicionar um futuro exclusivo, acrescente uma entrada em
+   EXCLUSIVE_COSMETICS abaixo (ela é mesclada ao catálogo COSMETICS):
+     tapete: {id:"board-exclusivo-x",kind:"board",icon:"✨",
+       n:"Tapete Exclusivo X",price:0,img:"https://link-da-imagem",
+       exclusivoCodigo:true},
+     verso:  {id:"verso-exclusivo-x",kind:"cardback",icon:"✨",
+       n:"Verso Exclusivo X",price:0,img:"https://link-da-imagem",
+       exclusivoCodigo:true},
+     avatar: {id:"avatar-exclusivo-x",kind:"avatar",icon:"✨",
+       n:"Avatar Exclusivo X",price:0,img:"https://link-da-imagem",
+       exclusivoCodigo:true},
+   kind também aceita "emote", "frame" e "victory". price:0 aqui
+   NÃO quer dizer grátis para todo mundo: exclusivo só é "seu" se
+   o id estiver em cosmetics.owned (ver ownsCosmetic abaixo). */
+const EXCLUSIVE_COSMETICS=[
+  /* vazio por enquanto — exemplos comentados acima */
+];
+EXCLUSIVE_COSMETICS.forEach(c=>{if(!COSMETICS.some(x=>x.id===c.id))COSMETICS.push(c);});
 const cosmeticById=id=>COSMETICS.find(c=>c.id===id);
-const ownsCosmetic=id=>{const c=cosmeticById(id);return !!c&&(c.price===0||S.cosmetics.owned.includes(id));};
+/* visível/comprável na loja (abas, novidades e sorteio de pacote) */
+const shopVisibleCosmetic=c=>!!c&&!c.exclusivoCodigo;
+const ownsCosmetic=id=>{const c=cosmeticById(id);return !!c&&((c.price===0&&!c.exclusivoCodigo)||S.cosmetics.owned.includes(id));};
 function buyCosmetic(id){
   ensureV14State();const c=cosmeticById(id);if(!c)return false;
   if(ownsCosmetic(id)){equipCosmetic(id);return true;}
+  if(c.exclusivoCodigo)return false; /* exclusivo de código não se compra */
   if(S.credits<c.price){toast("Créditos insuficientes: "+c.n+" custa ● "+c.price+" e você tem ● "+S.credits+". Faça as missões do dia! 🎯");return false;}
   S.credits-=c.price;S.cosmetics.owned.push(id);saveState();
   equipCosmetic(id);
@@ -5895,7 +5926,7 @@ function renderCosmetics(){
   const grid=$("cosmeticsGrid");if(!grid||!S)return;
   ensureV14State();const eq=S.cosmetics.equipped;
   const kindName={emote:"Emote (equipe até 4)",avatar:"Avatar",frame:"Moldura das cartas",board:"Tapete",victory:"Efeito de vitória"};
-  grid.innerHTML=COSMETICS.map(c=>{
+  grid.innerHTML=COSMETICS.filter(shopVisibleCosmetic).map(c=>{
     const owned=ownsCosmetic(c.id);
     const equipped=c.kind==="emote"?eq.emotes.includes(c.id):eq[c.kind]===c.id;
     const label=!owned?"Comprar · ● "+c.price:equipped?(c.kind==="emote"?"Na barra ✓ (toque p/ tirar)":"Equipado ✓ (toque p/ tirar)"):"Equipar";
@@ -6166,7 +6197,7 @@ if(typeof document!=="undefined"){
 if(typeof module!=="undefined"&&module.exports){
   module.exports={newGame,botTakeTurn,summon,playEffect,attack,revealUnit,endTurn,drawCards,damageDragon,eligibleAttacker,atkOf,defOf,canSummon,canRevealUnit,eligibleSacrifices,effectPlayable,buildDeck,DEFS,DRAGONS,CARD_ART,BASE_DECK,OPPONENT_EXPANSIONS,EXPANSION_CARDS,SETS,slugify,artFor,cardFace,filteredStateFor,genPlayerId,resolveHeldGolpes,
     ALL_CARDS,ART_EXTS,artCandidates,artFirstSrc,artImgError,artImgOk,allArtIds,DECK_MIN,ownedPoolCounts,validDeckNames,myDeckNames,deckToggle,deckSave,
-    dailyMissions,missionProgress,claimMission,COSMETICS,buyCosmetic,equipCosmetic,ownsCosmetic,PHOTO_COST,applyAvatarPhoto,
+    dailyMissions,missionProgress,claimMission,COSMETICS,EXCLUSIVE_COSMETICS,shopVisibleCosmetic,cosmeticById,buyCosmetic,equipCosmetic,ownsCosmetic,PHOTO_COST,applyAvatarPhoto,
     exportSaveCode,importSaveCode,dragDropAction,iconBtn,ACTION_ICONS,TUTORIAL_STEPS,startTutorial,skipTutorial,finishTutorial,maybeFirstTutorial,
     defaultState,loadState,saveState,ensureV14State,sacrificeCost,renderDesc,avatarInnerHTML,
     PRICE,SELL_PRICE,PACK_PRICE,PACK_WEIGHT,SHOP_CAP,REWARDS,rewardFor,packEligible,packChance,drawPackCard,sellCard,
@@ -7380,6 +7411,7 @@ buyCosmetic=function(id){
   if(!cloudLogged())return _origBuyCosmetic(id);
   ensureV14State();const c=cosmeticById(id);if(!c)return false;
   if(ownsCosmetic(id)){equipCosmetic(id);cloudSyncCosmetics();return true;}
+  if(c.exclusivoCodigo)return false; /* exclusivo de código não se compra */
   cloudTransact(priv=>{
     priv.cosmetics=priv.cosmetics||{owned:[],equipped:{emotes:[]}};
     if(priv.cosmetics.owned.includes(id))return {ok:false,reason:"ja-tem"};
@@ -8361,7 +8393,7 @@ function novidadesItems(build){
   const b=build||CURRENT_BUILD;
   const items=[];
   PACKS.filter(p=>p.novidade&&p.build===b).forEach(p=>items.push({type:"pack",id:p.id,n:p.n,icon:p.icon,img:p.img||"",price:p.price,tab:"pacotes"}));
-  COSMETICS.filter(c=>c.novidade&&c.build===b).forEach(c=>items.push({type:"cosmetic",id:c.id,n:c.n,icon:c.icon,img:c.img||"",price:c.price,
+  COSMETICS.filter(c=>shopVisibleCosmetic(c)&&c.novidade&&c.build===b).forEach(c=>items.push({type:"cosmetic",id:c.id,n:c.n,icon:c.icon,img:c.img||"",price:c.price,
     tab:c.kind==="emote"?"emotes":c.kind==="avatar"?"avatares":c.kind==="board"?"tabuleiros":c.kind==="cardback"?"versos":"novidades"}));
   ALL_CARDS.filter(c=>c.novidade&&c.build===b&&c.set!=="base").forEach(c=>items.push({type:"card",id:c.n,n:c.n,icon:"🂠",img:c.img||"",price:PRICE(c),tab:"cartas"}));
   return items;
@@ -8393,6 +8425,7 @@ function packCardHTML(p){
     <button class="gold" onclick="event.stopPropagation();openShopPreviewPack('${p.id}')">Ver e abrir</button></div>`;
 }
 function cosmeticCardHTML(c){
+  if(!shopVisibleCosmetic(c))return ""; /* exclusivo de código nunca na loja */
   const eq=S.cosmetics.equipped;
   const owned=ownsCosmetic(c.id);
   const equipped=c.kind==="emote"?eq.emotes.includes(c.id):eq[c.kind]===c.id;
@@ -8420,7 +8453,7 @@ function renderShopTabs(){
   if(packs)packs.innerHTML=PACKS.map(packCardHTML).join("");
   const byKind=(id,kinds)=>{
     const g=$(id);if(!g)return;
-    g.innerHTML=COSMETICS.filter(c=>kinds.includes(c.kind)).map(cosmeticCardHTML).join("");
+    g.innerHTML=COSMETICS.filter(c=>shopVisibleCosmetic(c)&&kinds.includes(c.kind)).map(cosmeticCardHTML).join("");
   };
   byKind("shopEmotesGrid",["emote","victory"]);
   byKind("shopAvataresGrid",["avatar"]);
@@ -8435,7 +8468,7 @@ function shopPreviewModal(inner,buttons){
     <button onclick="closeAppModal()">Cancelar</button></div></div>`);
 }
 function openShopPreviewCosmetic(id){
-  ensureV14State();const c=cosmeticById(id);if(!c)return;
+  ensureV14State();const c=cosmeticById(id);if(!c||c.exclusivoCodigo)return; /* exclusivo: equipar é no Perfil */
   const owned=ownsCosmetic(id);
   const eq=S.cosmetics.equipped;
   const equipped=c.kind==="emote"?eq.emotes.includes(id):eq[c.kind]===id;
@@ -8504,7 +8537,7 @@ function rollPackRewards(pack,ownedMap,cosmeticsOwned,rng){
   }
   let cosmetic=null,creditsBack=0;
   if(pack.cosmetic&&rng()<pack.cosmetic.chance){
-    const pool=COSMETICS.filter(c=>c.price>0&&c.price<=pack.cosmetic.maxPrice&&
+    const pool=COSMETICS.filter(c=>shopVisibleCosmetic(c)&&c.price>0&&c.price<=pack.cosmetic.maxPrice&&
       !(cosmeticsOwned||[]).includes(c.id));
     if(pool.length)cosmetic=pool[Math.floor(rng()*pool.length)];
     else creditsBack=50;
@@ -9525,6 +9558,11 @@ awardMatch=function(){
    Documento esperado (admin cria):
    codes/{CODIGO} = {itemId?, credits?, cardName?, maxUses?, uses,
                      expiresAt? (Timestamp/data), active?}
+   Carta: formato novo {itemType:"card", cardName:"Nome da Carta"};
+   formato antigo já gerado {itemType:"card", itemId:"Nome da Carta"}
+   também vale (itemId é lido como nome da carta). Cosmético
+   exclusivo de código: {itemId:"id-do-exclusivo"} concede o item
+   (ele não aparece na loja; equipe no Perfil).
    Resgate grava codes/{CODIGO}/redemptions/{uid} e incrementa uses
    na MESMA transação que credita users/{uid}. */
 function redeemNormalize(code){return String(code||"").trim().toUpperCase().replace(/\s+/g,"");}
@@ -9547,9 +9585,12 @@ function redeemValidate(data,now,alreadyRedeemed,ownedCosmetics){
   const maxRaw=data.maxUses!==undefined?data.maxUses:(data.usesLimit!==undefined?data.usesLimit:(data.limiteUsos!==undefined?data.limiteUsos:data.maxUsos));
   const maxUses=maxRaw===undefined||maxRaw===null?null:Number(maxRaw);
   if(maxUses!==null&&uses>=maxUses)return {ok:false,reason:"esgotado",msg:"Este código já atingiu o limite de resgates."};
-  const itemId=data.itemId||data.cosmeticId||data.item||data.cosmeticoId||"";
+  let itemId=data.itemId||data.cosmeticId||data.item||data.cosmeticoId||"";
   const credits=Math.max(0,Math.floor(Number(data.credits!==undefined?data.credits:(data.creditos!==undefined?data.creditos:(data.amount||0))))||0);
-  const cardName=data.cardName||data.carta||"";
+  let cardName=data.cardName||data.carta||"";
+  /* v19.1: códigos de carta já gerados no formato antigo trazem o
+     nome da carta em itemId (sem cardName) — salva esses códigos. */
+  if(String(data.itemType||"").toLowerCase()==="card"&&!cardName&&itemId){cardName=itemId;itemId="";}
   const item=itemId?cosmeticById(itemId):null;
   if(itemId&&!item&&!credits&&!cardName)return {ok:false,reason:"item-invalido",msg:"Este código está com um item inválido. Avise a administração do jogo."};
   if(cardName&&!cardByName(cardName)&&!credits&&!item)return {ok:false,reason:"item-invalido",msg:"Este código está com uma carta inválida. Avise a administração do jogo."};

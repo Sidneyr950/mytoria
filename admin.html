@@ -149,6 +149,28 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--gold2);font-weight:700}
       <p class="note" id="itemCount"></p>
       <div class="grid" id="itemGrid"></div>
 
+      <h3 style="margin-top:30px">🎟️ Cosméticos exclusivos</h3>
+      <p class="note">Itens que <b>não são vendidos na loja</b>: só entram na conta do jogador
+        por <b>código de resgate</b> gerado aqui (você escolhe quantos resgates o código permite
+        e a validade) ou dados <b>direto pra um nick</b> pelo botão de cada item.
+        Eles ficam só nesta área — não aparecem na lista normal de itens acima.</p>
+      <div class="row">
+        <div><label for="exclusiveSearch">Buscar exclusivo</label>
+          <input id="exclusiveSearch" placeholder="nome ou id do item exclusivo…"></div>
+        <div><label for="exclusiveFilter">Tipo</label>
+          <select id="exclusiveFilter">
+            <option value="todos">Todos os tipos</option>
+            <option value="board">🌌 Tapetes</option>
+            <option value="cardback">🎴 Versos de carta</option>
+            <option value="avatar">🧙 Avatares</option>
+            <option value="frame">🟨 Molduras</option>
+            <option value="emote">😂 Emotes</option>
+            <option value="victory">🏆 Efeitos de vitória</option>
+          </select></div>
+      </div>
+      <p class="note" id="exclusiveCount"></p>
+      <div class="grid" id="exclusiveGrid"></div>
+
       <h3 style="margin-top:30px">Códigos gerados</h3>
       <p class="note">Quantos resgates cada código já teve. Apagar um código impede novos resgates
         (quem já resgatou fica com o item).</p>
@@ -284,6 +306,115 @@ const FIREBASE_CONFIG = {
 /* ---------- catálogo: cartas (extraído do jogo v18.3) ---------- */
 const CARDS = [{"n": "Soldada da Guarda", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Escudeiro", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Espadachim", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Lanceira", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Arqueira da Floresta", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Caçador", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Batedora", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Aprendiz Arcana", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Ilusionista", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Iria, a Curandeira", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Mercenária", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Ladrão", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Filhote de Dragão", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Lobo Gigante", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Capitã da Guarda", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Cavaleiro Real", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Arqueira Élfica", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Feiticeira", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Assassino das Sombras", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Grifo Imperial", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Hidra Jovem", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Rainha Leonora de Aço", "t": "unidade", "r": "lendaria", "set": "base", "price": 600}, {"n": "Azrael, Arquimago Supremo", "t": "unidade", "r": "lendaria", "set": "base", "price": 600}, {"n": "Bahamut, Dragão Primordial", "t": "unidade", "r": "lendaria", "set": "base", "price": 600}, {"n": "Golpe Certeiro", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Muralha Viva", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Olho do Oráculo", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Sopro de Vida", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Troca de Destino", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Chamado do Dragão", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Emboscada", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Espinhos", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Rede de Caça", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Escudo Partido", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Último Suspiro", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Caçadora de Titãs", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Correntes do Abismo", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Virada do Destino", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Fosso de Espinhos", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Sentinela de Bronze", "t": "unidade", "r": "comum", "set": "exp1", "price": 80}, {"n": "Bruxa das Cinzas", "t": "unidade", "r": "comum", "set": "exp1", "price": 90}, {"n": "Duelista Veloz", "t": "unidade", "r": "especial", "set": "exp1", "price": 240}, {"n": "Golem de Obsidiana", "t": "unidade", "r": "especial", "set": "exp1", "price": 260}, {"n": "Fênix Renascida", "t": "unidade", "r": "lendaria", "set": "exp1", "price": 600}, {"n": "Chuva de Flechas", "t": "magia", "r": "especial", "set": "exp1", "price": 220}, {"n": "Pacto de Sangue", "t": "magia", "r": "comum", "set": "exp1", "price": 130}, {"n": "Manto de Sombras", "t": "armadilha", "r": "especial", "set": "exp1", "price": 260}, {"n": "Escudeira do Amanhecer", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Piqueiro da Muralha", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Recruta Valente", "t": "unidade", "r": "comum", "set": "exp2", "price": 70}, {"n": "Arqueira do Véu", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Batedor das Copas", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Atiradora Precisa", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Adepta das Marés", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Runista Menor", "t": "unidade", "r": "comum", "set": "exp2", "price": 80}, {"n": "Piromante Aprendiz", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Curandeira do Bosque", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Lâmina Silenciosa", "t": "unidade", "r": "comum", "set": "exp2", "price": 110}, {"n": "Saqueadora", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Espião da Corte", "t": "unidade", "r": "comum", "set": "exp2", "price": 80}, {"n": "Filhote de Grifo", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Tartaruga de Pedra", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Raposa Espectral", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Golem de Barro", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Lanceiro do Rio", "t": "unidade", "r": "comum", "set": "exp2", "price": 120}, {"n": "Cavaleira do Eclipse", "t": "unidade", "r": "especial", "set": "exp2", "price": 260}, {"n": "Mestre de Armas", "t": "unidade", "r": "especial", "set": "exp2", "price": 280}, {"n": "Arqueira da Lua", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Caçador de Dragões", "t": "unidade", "r": "especial", "set": "exp2", "price": 240}, {"n": "Arquimaga das Cinzas", "t": "unidade", "r": "especial", "set": "exp2", "price": 320}, {"n": "Oráculo Cego", "t": "unidade", "r": "especial", "set": "exp2", "price": 260}, {"n": "Druida da Floresta", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Assassina Real", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Sombra Vingativa", "t": "unidade", "r": "especial", "set": "exp2", "price": 280}, {"n": "Hidra de Gelo", "t": "unidade", "r": "especial", "set": "exp2", "price": 320}, {"n": "Grifo Ancião", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Seraphina, Lâmina do Amanhecer", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 750}, {"n": "Kael, Arqueiro do Fim", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 800}, {"n": "Morgana, Rainha das Brumas", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 850}, {"n": "Noctis, Rei Assassino", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 900}, {"n": "Leviatã Ancestral", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 900}, {"n": "Fúria Controlada", "t": "magia", "r": "comum", "set": "exp2", "price": 120}, {"n": "Escudo de Runas", "t": "magia", "r": "comum", "set": "exp2", "price": 120}, {"n": "Brisa Curativa", "t": "magia", "r": "comum", "set": "exp2", "price": 110}, {"n": "Olhar do Falcão", "t": "magia", "r": "comum", "set": "exp2", "price": 120}, {"n": "Golpe Devastador", "t": "magia", "r": "especial", "set": "exp2", "price": 260}, {"n": "Muralha de Espinhos", "t": "magia", "r": "especial", "set": "exp2", "price": 240}, {"n": "Corrente de Gelo", "t": "magia", "r": "especial", "set": "exp2", "price": 280}, {"n": "Quebra da Bênção", "t": "magia", "r": "especial", "set": "exp2", "price": 320}, {"n": "Chuva de Fogo", "t": "magia", "r": "lendaria", "set": "exp2", "price": 550}, {"n": "Renascimento", "t": "magia", "r": "lendaria", "set": "exp2", "price": 600}, {"n": "Rede Reforçada", "t": "armadilha", "r": "comum", "set": "exp2", "price": 130}, {"n": "Espinhos Venenosos", "t": "armadilha", "r": "comum", "set": "exp2", "price": 140}, {"n": "Alarme da Torre", "t": "armadilha", "r": "comum", "set": "exp2", "price": 130}, {"n": "Manto Espelhado", "t": "armadilha", "r": "especial", "set": "exp2", "price": 300}, {"n": "Armadilha de Gelo", "t": "armadilha", "r": "especial", "set": "exp2", "price": 280}, {"n": "Último Desejo", "t": "armadilha", "r": "especial", "set": "exp2", "price": 260}, {"n": "Contramagia", "t": "armadilha", "r": "lendaria", "set": "exp2", "price": 650}, {"n": "Fosso Profundo", "t": "armadilha", "r": "lendaria", "set": "exp2", "price": 600}, {"n": "Golpe no Dragão", "t": "golpe", "r": null, "set": "base", "price": 120}]; /* {n:nome, t:tipo, r:raridade, set, price} */
 
+/* ---------- artes das cartas (extraído do jogo v19, CARD_ART ~linha 2651) ----------
+   Mesma lógica do jogo: img da carta = CARD_ART[slugify(nome)]. */
+const CARD_ART={ /* v16.3: retratos The Battle for Wesnoth (GPL/CC BY-SA), commit fixado, por link */
+  "soldada-da-guarda": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/spearman-2.webp",
+  "escudeiro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/royal-guard.webp",
+  "espadachim": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/swordsman.webp",
+  "lanceira": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/javelineer.webp",
+  "arqueira-da-floresta": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/archer+female.webp",
+  "cacador": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/huntsman.webp",
+  "batedora": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/ranger+female.webp",
+  "aprendiz-arcana": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage+female.webp",
+  "ilusionista": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-silver.webp",
+  "iria-a-curandeira": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-white+female.webp",
+  "mercenaria": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/outlaw+female.webp",
+  "ladrao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/thief.webp",
+  "filhote-de-dragao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/glider.webp",
+  "lobo-gigante": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/wolves/wolf-great.webp",
+  "capita-da-guarda": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/lieutenant.webp",
+  "cavaleiro-real": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/knight.webp",
+  "arqueira-elfica": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/marksman+female.webp",
+  "feiticeira": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/sorceress.webp",
+  "assassino-das-sombras": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/assassin.webp",
+  "grifo-imperial": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/gryphon.webp",
+  "hidra-jovem": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/water-serpent.webp",
+  "rainha-leonora-de-aco": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/marshal-2.webp",
+  "azrael-arquimago-supremo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-arch.webp",
+  "bahamut-dragao-primordial": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/fire-dragon.webp",
+  "golpe-certeiro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/fencer.webp",
+  "muralha-viva": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/woses/wose.webp",
+  "olho-do-oraculo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/saurians/augur.webp",
+  "sopro-de-vida": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/shyde.webp",
+  "troca-de-destino": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-silver+female.webp",
+  "chamado-do-dragao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/dragonguard.webp",
+  "emboscada": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/footpad.webp",
+  "espinhos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/scorpion.webp",
+  "rede-de-caca": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/netcaster.webp",
+  "escudo-partido": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/heavy-infantry.webp",
+  "ultimo-suspiro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/wraith.webp",
+  "cacadora-de-titas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/assassin+female.webp",
+  "correntes-do-abismo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/lich.webp",
+  "virada-do-destino": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-light+female.webp",
+  "fosso-de-espinhos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/giant-spider.webp",
+  "sentinela-de-bronze": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/sentinel.webp",
+  "bruxa-das-cinzas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/dark-adept+female.webp",
+  "duelista-veloz": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/duelist.webp",
+  "golem-de-obsidiana": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/trolls/troll-warrior.webp",
+  "fenix-renascida": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/fire_guardian.webp",
+  "chuva-de-flechas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/master-bowman.webp",
+  "pacto-de-sangue": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/necromancer+female.webp",
+  "manto-de-sombras": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/shadow.webp",
+  "escudeira-do-amanhecer": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/swordsman-2.webp",
+  "piqueiro-da-muralha": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/pikeman.webp",
+  "recruta-valente": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/spearman.webp",
+  "arqueira-do-veu": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/banebow.webp",
+  "batedor-das-copas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/scout.webp",
+  "atiradora-precisa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/hunter.webp",
+  "adepta-das-mares": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/priestess.webp",
+  "runista-menor": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/runemaster.webp",
+  "piromante-aprendiz": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-red.webp",
+  "curandeira-do-bosque": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dunefolk/herbalist.webp",
+  "lamina-silenciosa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/thief+female.webp",
+  "saqueadora": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/footpad+female.webp",
+  "espiao-da-corte": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dunefolk/rover.webp",
+  "filhote-de-grifo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/falcon.webp",
+  "tartaruga-de-pedra": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/scuttler.webp",
+  "raposa-espectral": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/tritail-cat.webp",
+  "golem-de-barro": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/mudcrawler.webp",
+  "lanceiro-do-rio": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/merfolk/spearman.webp",
+  "cavaleira-do-eclipse": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/death-knight.webp",
+  "mestre-de-armas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/master-at-arms.webp",
+  "arqueira-da-lua": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/archer.webp",
+  "cacador-de-dragoes": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/thunderer.webp",
+  "arquimaga-das-cinzas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-arch+female.webp",
+  "oraculo-cego": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-light.webp",
+  "druida-da-floresta": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/druid.webp",
+  "assassina-real": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/nagas/dirkfang.webp",
+  "sombra-vingativa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/nightgaunt.webp",
+  "hidra-de-gelo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/big-icemonax.webp",
+  "grifo-anciao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/roc.webp",
+  "seraphina-lamina-do-amanhecer": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/lady.webp",
+  "kael-arqueiro-do-fim": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/ranger.webp",
+  "morgana-rainha-das-brumas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/sylph.webp",
+  "noctis-rei-assassino": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/orcs/sovereign.webp",
+  "leviata-ancestral": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/kraken.webp",
+  "furia-controlada": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/ulfserker.webp",
+  "escudo-de-runas": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dwarves/guard.webp",
+  "brisa-curativa": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/elves/shaman.webp",
+  "olhar-do-falcao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/dunefolk/falconer.webp",
+  "golpe-devastador": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/iron-mauler.webp",
+  "muralha-de-espinhos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/woses/ancient-wose.png",
+  "corrente-de-gelo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/small-icemonax.webp",
+  "quebra-da-bencao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/spectre.webp",
+  "chuva-de-fogo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/inferno.webp",
+  "renascimento": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/fire_wraith_A.webp",
+  "rede-reforcada": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/deep-tentacle.webp",
+  "espinhos-venenosos": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/scorpion-elder.webp",
+  "alarme-da-torre": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/sergeant.webp",
+  "manto-espelhado": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/ghost.webp",
+  "armadilha-de-gelo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/yeti.webp",
+  "ultimo-desejo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/undead/soulless.webp",
+  "contramagia": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/mage-white.webp",
+  "fosso-profundo": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/monsters/cuttlefish.webp",
+  "golpe-no-dragao": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/humans/halberdier.webp",
+  "dragao-carmesim": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/flameheart.webp",
+  "dragao-esmeralda": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/warden.webp",
+  "dragao-celeste": "https://cdn.jsdelivr.net/gh/wesnoth/wesnoth@7eb44091379031615cd58fc6e4de2da1cf3c4748/data/core/images/portraits/drakes/hurricane.webp",
+};
+const slugify=n=>String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
 /* ---------- catálogo: cosméticos atuais do jogo ---------- */
 const COSMETICS = [
  {id:"emote-boa",kind:"emote",icon:"👍",n:"Boa jogada!",price:0,img:""},
@@ -334,6 +465,29 @@ const NEW_ITEMS_V19 = [
  {id:"avatar-rainha-entediada",kind:"avatar",icon:"🧙",n:"Avatar Rainha Entediada",price:340,img:"https://i.pinimg.com/1200x/88/b9/93/88b9938c6bfc4c7c422341b1ad1ded3c.jpg"},
  {id:"avatar-vampira-gotica",kind:"avatar",icon:"🧙",n:"Avatar Vampira Gótica",price:320,img:"https://i.pinimg.com/736x/71/56/38/715638b6f7035b5d177173d66a94168f.jpg"}
 ];
+/* ---------- cosméticos EXCLUSIVOS de código ----------
+   Mesma estrutura dos cosméticos do jogo ({id,kind,icon,n,price,img}):
+   kind: "board" = tapete, "cardback" = verso de carta, "avatar" = avatar
+   (também aceita "frame", "emote", "victory"). O campo
+   exclusivoCodigo:true marca que o item NÃO é vendido na loja: ele só
+   entra na conta do jogador por código de resgate gerado aqui no painel
+   (área "Cosméticos exclusivos") ou dado direto pra um nick pelo admin.
+   Por isso esses itens ficam FORA da lista normal de itens (ALL_ITEMS).
+
+   COMO ADICIONAR UM EXCLUSIVO NOVO (Sidney):
+   mande o link da imagem pro Carlin dizendo o que é (tapete, verso ou
+   avatar), o nome e o valor em créditos. Ele adiciona a entrada aqui E
+   a mesma entrada no jogo (COSMETICS do mitorya-v19.html, com
+   exclusivoCodigo:true) — as duas precisam existir com o MESMO id,
+   senão o jogo recusa o resgate como "item inválido" e não sabe
+   equipar o item. Depois é só gerar o código nesta área do painel.
+   Exemplos (descomente e troque id/nome/valor/link pra usar):
+   {id:"board-exclusivo-exemplo",kind:"board",icon:"🖼️",n:"Tapete Exclusivo Exemplo",price:500,img:"https://exemplo.com/tapete.png",exclusivoCodigo:true},
+   {id:"verso-exclusivo-exemplo",kind:"cardback",icon:"🎴",n:"Verso Exclusivo Exemplo",price:400,img:"https://exemplo.com/verso.png",exclusivoCodigo:true},
+   {id:"avatar-exclusivo-exemplo",kind:"avatar",icon:"🧙",n:"Avatar Exclusivo Exemplo",price:350,img:"https://exemplo.com/avatar.png",exclusivoCodigo:true},
+*/
+const EXCLUSIVE_COSMETICS = [
+];
 const PACKS = [
  {id:"iniciante",icon:"🌱",n:"Pacote do Iniciante",price:150,img:""},
  {id:"expansao",icon:"🎴",n:"Pacote de Expansão",price:300,img:""},
@@ -342,12 +496,16 @@ const PACKS = [
 const KIND_LABEL = {card:"Carta",avatar:"Avatar",frame:"Moldura",board:"Tabuleiro / tapete",
   emote:"Emote",cardback:"Verso de carta",victory:"Efeito de vitória",pack:"Pacote",credits:"Créditos"};
 const ALL_ITEMS = [
-  ...CARDS.map(c=>({itemId:c.n,itemType:"card",n:c.n,icon:"🂠",price:c.price,img:"",
+  ...CARDS.map(c=>({itemId:c.n,itemType:"card",n:c.n,icon:"🂠",price:c.price,img:CARD_ART[slugify(c.n)]||"",
     meta:(c.r?c.r+" · ":"")+c.t+(c.set==="base"?" · deck base":" · "+c.set),base:c.set==="base"})),
-  ...[...COSMETICS,...NEW_ITEMS_V19].map(c=>({itemId:c.id,itemType:c.kind,n:c.n,icon:c.icon,
+  ...[...COSMETICS,...NEW_ITEMS_V19].filter(c=>!c.exclusivoCodigo).map(c=>({itemId:c.id,itemType:c.kind,n:c.n,icon:c.icon,
     price:c.price,img:c.img||"",meta:c.id+(c.pin?" · pinimg "+c.pin:""),redeemOnly:!!c.redeemOnly})),
   ...PACKS.map(p=>({itemId:p.id,itemType:"pack",n:p.n,icon:p.icon,price:p.price,img:p.img||"",meta:"pacote "+p.id}))
 ];
+/* Exclusivos de código: só aparecem na área própria do painel. */
+const EXCLUSIVE_ITEMS = EXCLUSIVE_COSMETICS.filter(c=>c.exclusivoCodigo===true)
+  .map(c=>({itemId:c.id,itemType:c.kind,n:c.n,icon:c.icon||"✨",price:c.price||0,
+    img:c.img||"",meta:c.id,redeemOnly:true,exclusivoCodigo:true}));
 
 /* ---------- elos: MESMA matemática do jogo ---------- */
 const ELOS=[{id:"sem",n:"Sem elo",lim:100},{id:"escama",n:"Escama",lim:200},
@@ -399,18 +557,26 @@ function buildCodeDoc(opts){
   const days=opts.expiryDays===""||opts.expiryDays==null?null:Number(opts.expiryDays);
   if(days!==null&&(!isFinite(days)||days<1))throw new Error("Validade: deixe vazio (sem validade) ou informe dias (1 ou mais).");
   const isCredits=opts.itemType==="credits";
+  const isCard=opts.itemType==="card";
+  /* Carta vai em cardName (nome exato) com itemId vazio: é assim que o
+     jogo resgata (owned[cardName]++). Se o nome fosse em itemId, o jogo
+     procuraria um cosmético com esse id, não acharia e recusaria o
+     código como "item inválido". */
+  const cardName=isCard?String(opts.cardName||opts.itemName||opts.itemId||""):"";
+  if(isCard&&!cardName)throw new Error("Código de carta precisa do nome exato da carta.");
   const credits=isCredits?Math.floor(Number(opts.credits)):0;
   if(isCredits&&(!credits||credits<1))throw new Error("Informe quantos créditos o código dá.");
   if(isCredits&&credits>1000)throw new Error("Máximo 1000 créditos por resgate (limite das regras do jogo). Gere mais códigos se precisar.");
   return {
-    itemId:isCredits?"credits":String(opts.itemId),
+    itemId:isCredits?"credits":(isCard?"":String(opts.itemId)),
+    cardName:cardName,
     itemType:String(opts.itemType),
     itemName:isCredits?("● "+credits+" créditos"):String(opts.itemName||opts.itemId),
     credits:credits,
     maxUses:maxUses,
     uses:0,
     expiresAtMs:days===null?null:(opts.nowMs||Date.now())+days*86400000,
-    exclusiveRedeemOnly:!!opts.exclusiveRedeemOnly,
+    exclusiveRedeemOnly:!!opts.exclusiveRedeemOnly||!!opts.exclusivoCodigo,
     active:true,
     createdBy:String(opts.createdBy||""),
     createdByEmail:String(opts.createdByEmail||"")
@@ -504,7 +670,7 @@ async function onUser(user){
   $("adminWho").textContent=user.email||user.uid;
   $("adminUid").textContent="UID: "+user.uid;
   show("panelBox");
-  renderItems();loadCodes();fillPlayerSelects();
+  renderItems();renderExclusiveItems();loadCodes();fillPlayerSelects();
 }
 
 /* ---------- itens ---------- */
@@ -530,6 +696,99 @@ function renderItems(){
     b.onclick=()=>openCodeModal(ALL_ITEMS[Number(b.dataset.gen)]));
 }
 
+
+/* ---------- cosméticos exclusivos de código ---------- */
+function renderExclusiveItems(){
+  const q=($("exclusiveSearch").value||"").trim().toLowerCase();
+  const f=$("exclusiveFilter").value;
+  const list=EXCLUSIVE_ITEMS.filter(it=>
+    (f==="todos"||it.itemType===f)&&
+    (!q||it.n.toLowerCase().includes(q)||String(it.itemId).toLowerCase().includes(q)));
+  $("exclusiveCount").textContent=EXCLUSIVE_ITEMS.length
+    ?list.length+" exclusivo(s) de "+EXCLUSIVE_ITEMS.length+" no total."
+    :"";
+  if(!EXCLUSIVE_ITEMS.length){
+    $("exclusiveGrid").innerHTML=`<div class="item" style="grid-column:1/-1">
+      <b>Nenhum cosmético exclusivo ainda</b>
+      <div class="meta">Pra criar o primeiro: mande o link da imagem pro Carlin dizendo o que é
+        (tapete, verso de carta ou avatar), o nome e o valor em créditos. Ele cadastra o item
+        no jogo e aqui no painel com o mesmo id, marcado como exclusivo de código — aí ele
+        aparece nesta área, fora da loja, e você gera o código de resgate (quantos resgates
+        permite + validade) ou dá o item direto pra um nick.</div>
+    </div>`;
+    return;
+  }
+  $("exclusiveGrid").innerHTML=list.map(it=>{
+    const idx=EXCLUSIVE_ITEMS.indexOf(it);
+    return `<div class="item">
+      <div class="thumb">${it.img?`<img src="${esc(it.img)}" alt="" onerror="this.remove()">`:esc(it.icon)}</div>
+      <b>${esc(it.n)}</b>
+      <div><span class="badge resgate">exclusivo de código</span> <span class="badge">${esc(KIND_LABEL[it.itemType]||it.itemType)}</span></div>
+      <div class="meta">${esc(it.meta)}</div>
+      <div class="price">● ${it.price} <span class="note">(valor; não vendido na loja)</span></div>
+      <button class="gold small" data-gen-exclusive="${idx}">🎟️ Gerar código</button>
+      <button class="small" data-grant-exclusive="${idx}">🧙 Dar direto pra um nick</button>
+    </div>`;
+  }).join("")||'<p class="note">Nenhum exclusivo com essa busca.</p>';
+  $("exclusiveGrid").querySelectorAll("[data-gen-exclusive]").forEach(b=>
+    b.onclick=()=>openCodeModal(EXCLUSIVE_ITEMS[Number(b.dataset.genExclusive)]));
+  $("exclusiveGrid").querySelectorAll("[data-grant-exclusive]").forEach(b=>
+    b.onclick=()=>openGrantExclusiveModal(EXCLUSIVE_ITEMS[Number(b.dataset.grantExclusive)]));
+}
+/* Mesmo fluxo de dar cosmético da aba Jogador: soma o id em
+   users/{uid}.cosmetics.owned numa transação. Retorna true se já tinha. */
+async function grantCosmeticOwned(uid,id){
+  const ref=db.collection("users").doc(uid);
+  let already=false;
+  await db.runTransaction(async tx=>{
+    const snap=await tx.get(ref);
+    const cosm={...((snap.exists&&snap.data().cosmetics)||{})};
+    const owned=new Set(cosm.owned||[]);
+    already=owned.has(id);owned.add(id);
+    cosm.owned=[...owned];
+    if(!cosm.equipped)cosm.equipped={emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]};
+    tx.set(ref,{cosmetics:cosm},{merge:true});
+  });
+  return already;
+}
+function openGrantExclusiveModal(item){
+  requireAdmin();
+  $("modalBox").innerHTML=`
+    <h3>🧙 Dar exclusivo direto: ${esc(item.n)}</h3>
+    <p class="note">${esc(KIND_LABEL[item.itemType]||item.itemType)} · valor ● ${item.price} · id <code>${esc(item.itemId)}</code>.
+      Sem código: o item entra direto na conta do nick abaixo.
+      Peça pro jogador <b>fechar o jogo</b> antes (ou sair e entrar de novo depois),
+      pra o jogo não salvar por cima.</p>
+    <label for="gNick">Nick exato do jogador</label>
+    <input id="gNick" placeholder="ex.: sidney" value="${esc(currentPlayer?currentPlayer.nick:"")}">
+    <p class="err" id="gErr"></p>
+    <p class="ok" id="gOk"></p>
+    <div class="row">
+      <button id="gCancel">Fechar</button>
+      <button class="gold" id="gGive">Dar item</button>
+    </div>`;
+  $("modal").classList.add("on");
+  $("gCancel").onclick=closeModal;
+  $("gGive").onclick=async()=>{
+    $("gErr").textContent="";$("gOk").textContent="";$("gGive").disabled=true;
+    try{
+      const nick=$("gNick").value.trim();
+      if(!nick)throw new Error("Digite o nick do jogador.");
+      const u=await db.collection("usernames").doc(nick.toLowerCase()).get();
+      if(!u.exists)throw new Error("Jogador “"+nick+"” não encontrado. Confira o nick exato.");
+      const target={uid:u.data().uid,nick:u.data().nome||nick};
+      const already=await grantCosmeticOwned(target.uid,item.itemId);
+      if(already){$("gOk").textContent=target.nick+" já tinha "+item.n+" — nada mudou.";}
+      else{
+        await audit("jogador.cosmetico.exclusivo",item.itemId+" ("+item.n+") dado direto, sem código",target);
+        $("gOk").textContent="✅ "+target.nick+" ganhou "+item.n+".";
+        if(currentPlayer&&currentPlayer.uid===target.uid)refreshPlayer();
+      }
+    }catch(e){$("gErr").textContent=e.message||"Não consegui dar o item. Tente de novo.";}
+    finally{$("gGive").disabled=false;}
+  };
+}
+
 /* ---------- gerar código ---------- */
 function openCodeModal(item){ /* item null = código de créditos */
   requireAdmin();
@@ -537,7 +796,7 @@ function openCodeModal(item){ /* item null = código de créditos */
   $("modalBox").innerHTML=`
     <h3>${isCredits?"● Código de créditos":"🎟️ Código: "+esc(item.n)}</h3>
     <p class="note">${isCredits?"O jogador resgata e recebe os créditos na conta."
-      :esc(KIND_LABEL[item.itemType]||item.itemType)+" · valor ● "+item.price+" · id <code>"+esc(item.itemId)+"</code>"}</p>
+      :esc(KIND_LABEL[item.itemType]||item.itemType)+" · valor ● "+item.price+(item.itemType==="card"?" · carta <code>"+esc(item.n)+"</code>":" · id <code>"+esc(item.itemId)+"</code>")}</p>
     ${isCredits?`<label for="mCredits">Quantos créditos por resgate? (máx. 1000)</label>
       <input id="mCredits" type="number" min="1" max="1000" step="1" value="300">`:""}
     <label for="mUses">Quantos resgates esse código permite? *</label>
@@ -548,7 +807,7 @@ function openCodeModal(item){ /* item null = código de créditos */
     <input id="mCustom" placeholder="ex.: DRAGAO2027" style="text-transform:uppercase">
     <label style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--txt)">
       <input type="checkbox" id="mRedeemOnly" style="width:auto;min-height:auto;margin-top:3px"
-        ${item&&item.redeemOnly?"checked":""}>
+        ${item&&(item.redeemOnly||item.exclusivoCodigo)?"checked":""}>
       <span>Marcar como <b>só resgate</b> (item exclusivo de código, não vendido na loja)</span></label>
     <p class="err" id="mErr"></p>
     <div class="row">
@@ -566,7 +825,8 @@ function openCodeModal(item){ /* item null = código de créditos */
         itemId:item?item.itemId:"credits",itemType:item?item.itemType:"credits",
         itemName:item?item.n:"",credits:isCredits?$("mCredits").value:0,
         maxUses:$("mUses").value,expiryDays:$("mDays").value,
-        exclusiveRedeemOnly:$("mRedeemOnly").checked,
+        exclusiveRedeemOnly:$("mRedeemOnly").checked||!!(item&&item.exclusivoCodigo),
+        exclusivoCodigo:!!(item&&item.exclusivoCodigo),
         createdBy:adminUser.uid,createdByEmail:adminUser.email||""
       });
       const ref=db.collection("codes").doc(code);
@@ -574,7 +834,7 @@ function openCodeModal(item){ /* item null = código de créditos */
         const snap=await tx.get(ref);
         if(snap.exists)throw new Error("Esse código já existe. Escolha outro.");
         tx.set(ref,{
-          itemId:docData.itemId,itemType:docData.itemType,itemName:docData.itemName,
+          itemId:docData.itemId,cardName:docData.cardName||"",itemType:docData.itemType,itemName:docData.itemName,
           credits:docData.credits,maxUses:docData.maxUses,uses:0,
           expiresAt:docData.expiresAtMs?firebase.firestore.Timestamp.fromMillis(docData.expiresAtMs):null,
           exclusiveRedeemOnly:docData.exclusiveRedeemOnly,active:true,
@@ -583,7 +843,7 @@ function openCodeModal(item){ /* item null = código de créditos */
         });
       });
       await audit("codigo.criar",
-        code+" → "+docData.itemName+" ("+docData.itemType+"/"+docData.itemId+"), "+
+        code+" → "+docData.itemName+" ("+docData.itemType+"/"+(docData.cardName||docData.itemId)+"), "+
         docData.maxUses+" resgate(s)"+(docData.expiresAtMs?", validade "+fmtDate(docData.expiresAtMs):", sem validade")+
         (docData.exclusiveRedeemOnly?", só resgate":""));
       $("modalBox").innerHTML=`
@@ -677,7 +937,7 @@ async function refreshPlayer(){
   $("playerCards").innerHTML=expOwned.length
     ?expOwned.map(c=>`<span class="chip">${esc(c.n)} ×${owned[c.n]}</span>`).join("")
     :'<span class="note">Nenhuma carta de expansão ainda.</span>';
-  const cosmName=id=>{const c=[...COSMETICS,...NEW_ITEMS_V19].find(x=>x.id===id);return c?c.icon+" "+c.n:id;};
+  const cosmName=id=>{const c=[...COSMETICS,...NEW_ITEMS_V19,...EXCLUSIVE_COSMETICS].find(x=>x.id===id);return c?(c.icon||"✨")+" "+c.n:id;};
   $("playerCosm").innerHTML=cosmOwned.length
     ?cosmOwned.map(id=>`<span class="chip">${esc(cosmName(id))}</span>`).join("")
     :'<span class="note">Nenhum cosmético comprado ainda (os grátis ele já tem).</span>';
@@ -775,15 +1035,7 @@ function wirePlayer(){
   });
   $("btnUnlockCosm").onclick=()=>playerAction(async()=>{
     const id=$("cosmSel").value;
-    const ref=db.collection("users").doc(currentPlayer.uid);
-    await db.runTransaction(async tx=>{
-      const snap=await tx.get(ref);
-      const cosm={...((snap.exists&&snap.data().cosmetics)||{})};
-      const owned=new Set(cosm.owned||[]);owned.add(id);
-      cosm.owned=[...owned];
-      if(!cosm.equipped)cosm.equipped={emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]};
-      tx.set(ref,{cosmetics:cosm},{merge:true});
-    });
+    await grantCosmeticOwned(currentPlayer.uid,id);
     await audit("jogador.cosmetico",id,currentPlayer);
     playerDone(currentPlayer.nick+" ganhou o cosmético "+id+".");
   });
@@ -828,6 +1080,8 @@ function init(){
   });
   $("itemSearch").addEventListener("input",renderItems);
   $("itemFilter").addEventListener("change",renderItems);
+  $("exclusiveSearch").addEventListener("input",renderExclusiveItems);
+  $("exclusiveFilter").addEventListener("change",renderExclusiveItems);
   $("btnCreditsCode").onclick=()=>openCodeModal(null);
   $("btnReloadCodes").onclick=loadCodes;
   $("btnReloadLogs").onclick=loadLogs;
@@ -842,7 +1096,7 @@ if(typeof document!=="undefined"&&document.getElementById&&document.getElementBy
 /* exposto só pros testes automáticos */
 if(typeof window!=="undefined")window.__MITORYA_ADMIN_TEST__={
   ELOS,applyEloDelta,eloFields,rankedStateFromProfile,buildCodeDoc,normalizeCode,randomCode,
-  gateDecision,ALL_ITEMS,CARDS,COSMETICS,NEW_ITEMS_V19,PACKS};
+  gateDecision,ALL_ITEMS,CARDS,COSMETICS,NEW_ITEMS_V19,PACKS,CARD_ART,slugify,EXCLUSIVE_COSMETICS,EXCLUSIVE_ITEMS};
 </script>
 </body>
 </html>

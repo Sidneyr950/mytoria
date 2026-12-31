@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitorya — v14</title>
+<title>Mitorya — v16</title>
 <style>
 /* Mitorya v14 (base v11 UI/UX overhaul)
    Spacing scale (8pt): 4 8 12 16 24 32 · Type scale: 11 12 13 14 16 18 22 28
@@ -518,7 +518,7 @@ main{flex:1;min-height:0;display:grid;gap:var(--s2);padding:var(--s2);
 
 /* ================= tablet / janela estreita ================= */
 @media(max-width:1180px){
- :root{--uw:min(calc((82.5dvh - 362px)/4.2),128px,calc((100vw - 430px)/3))}
+ :root{--uw:min(calc((82.5dvh - 362px)/4.2),112px,calc((100vw - 760px)/4))}
  main{grid-template-columns:216px minmax(0,1fr) 216px}
  #phaseBox{flex-wrap:wrap}
  #hint{flex:1 1 100%}
@@ -759,6 +759,303 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
 .artids{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;word-break:break-all;background:rgba(7,7,26,.7);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px;max-height:180px;overflow:auto}
 .savecode{width:100%;min-height:84px;border-radius:var(--r-sm);background:rgba(7,7,26,.8);color:var(--txt);border:1px solid var(--border2);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
 
+/* ============================================================
+   v15 — identidade da captura de referência do Sidney
+   Fundo azul-marinho profundo, arena azul-petróleo escura com
+   borda dourada fina e cantos ornamentais, painéis quase pretos
+   azulados, títulos serifados dourados, Dragão verde-esmeralda
+   vibrante com anel de runas ciano girando, PASSAR TURNO
+   azul-marinho com borda dourada. Design das cartas intacto.
+   Sem fonte externa: Cinzel só se já existir no sistema,
+   senão serifada clássica local. Textos Inter/system.
+   ============================================================ */
+:root{
+ --bg:#0b0e1a;--panel:rgba(10,16,30,.82);--panel2:rgba(7,12,24,.92);
+ --border:rgba(214,178,110,.38);--border2:rgba(214,178,110,.62);
+ --blue:#1d4e89;--blue2:#0e2c52;
+ --gold:#d6b26e;--gold2:#f4d896;--txt:#f2f4fa;--mut:#a9b4c9;
+ --red:#ff4757;--green:#2ee6a8;
+ --serif:Cinzel,"Playfair Display",Georgia,"Times New Roman",serif;
+ --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --uw:min(calc((84dvh - 372px)/4.2),118px,calc((100vw - 820px)/4));
+ --hw:clamp(84px,13dvh,136px);
+}
+body{font-family:var(--sans);color:var(--txt);
+ background:radial-gradient(1200px 700px at 50% -12%,#12294d 0%,#0b1626 46%,var(--bg) 100%) fixed,var(--bg)}
+h1,h2,h3,.logo,.hero h1,.viewhead h2,.panel h3.ptitle,#endTitle,.dname,.dname2,
+.loghead h3,#tutorialCoach h3,.settings-box h2,.pop-box h2,.box h2,.roomcode,
+.modecard h3,.packbanner h3{font-family:var(--serif);color:var(--gold2);letter-spacing:.03em}
+.logo{color:var(--gold2);letter-spacing:.14em}
+.logo small{color:var(--mut);letter-spacing:.42em}
+.panel{background:linear-gradient(165deg,rgba(16,26,46,.88),rgba(7,12,24,.92));
+ border:1px solid var(--border);border-radius:16px;
+ box-shadow:inset 0 1px 0 rgba(244,216,150,.08),0 14px 36px rgba(0,0,0,.5);
+ backdrop-filter:blur(8px)}
+button{background:linear-gradient(180deg,rgba(24,38,64,.95),rgba(10,18,36,.95));
+ border:1px solid var(--border);color:var(--txt);border-radius:12px}
+button:hover{border-color:var(--gold);color:#fff}
+button.primary{background:linear-gradient(180deg,#1d4e89,#0e2c52);border-color:var(--gold);
+ color:#fff;box-shadow:0 6px 22px rgba(20,80,160,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+button.gold{background:linear-gradient(180deg,#f4d896,#d6b26e 55%,#b98f45);color:#241a05;
+ border-color:#ffe9b8;box-shadow:0 6px 22px rgba(214,178,110,.35)}
+input,select,textarea{background:rgba(7,12,24,.92)!important;color:var(--txt)!important;
+ border:1px solid var(--border)!important;border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;outline:2px solid rgba(214,178,110,.35)}
+.note{color:var(--mut)}
+.topbar,.appbar{background:rgba(6,10,20,.94);border-bottom:1px solid var(--border)}
+.appnav button{background:transparent;border-color:transparent;color:var(--mut)}
+.appnav button:hover{color:var(--gold2)}
+.appnav button.on,.nav span.on{background:linear-gradient(180deg,#16345e,#0c2142);
+ color:var(--gold2);border:1px solid var(--border2)}
+.nav span{color:var(--mut)}.nav span:hover{color:var(--gold2)}
+.chip,.creditchip,.profilechip{background:rgba(7,12,24,.92);border:1px solid var(--border);color:var(--txt)}
+.chip b,.creditchip{color:var(--gold2)}
+.chip.collection{color:#7dd3fc}
+.hero{border:1px solid var(--border2);border-radius:24px;
+ background:radial-gradient(640px 340px at 86% 8%,rgba(16,185,129,.28),transparent 62%),
+ radial-gradient(700px 380px at 12% 0%,rgba(29,78,137,.5),transparent 60%),
+ linear-gradient(120deg,rgba(13,26,48,.97),rgba(7,12,24,.97));
+ box-shadow:inset 0 0 0 1px rgba(244,216,150,.07),0 18px 44px rgba(0,0,0,.55)}
+.hero h1{color:var(--gold2);letter-spacing:.1em;text-shadow:0 4px 28px rgba(214,178,110,.35)}
+.hero .sub{color:var(--gold);letter-spacing:.5em}
+.hero p{color:#dbe4f2}
+.hero .dragonArt{color:#34f5b0;filter:drop-shadow(0 0 26px rgba(16,185,129,.65))}
+.event,.friendrow,.histrow,.mission{border-color:rgba(214,178,110,.22)}
+.tag.ativo{background:rgba(16,185,129,.2);color:#6ff2c2;border:1px solid rgba(16,185,129,.55)}
+.modecard{background:linear-gradient(165deg,rgba(16,26,46,.92),rgba(7,12,24,.95));border:1px solid var(--border)}
+.modecard:hover{border-color:var(--gold)}
+.roomcode{border:2px dashed var(--border2);background:rgba(214,178,110,.07);color:var(--gold2)}
+.stat{background:rgba(7,12,24,.75);border:1px solid rgba(214,178,110,.22)}
+.stat b{color:var(--gold2)}
+.xpbar{background:#0a1428;border:1px solid var(--border)}
+.xpbar i{background:linear-gradient(90deg,#b98f45,#f4d896)}
+.avatar,.pava{background:radial-gradient(circle at 35% 30%,#1d4e89,#0a1830 78%);border:2px solid var(--gold)}
+.life .lbl{color:var(--mut);letter-spacing:.12em}
+.life .name{color:#fff}
+.life .lvl,.life .handcount{background:rgba(7,12,24,.85);border:1px solid rgba(214,178,110,.3);color:var(--mut)}
+.life .hpnum{color:#fff}.life .hpnum .heart{color:var(--red)}
+.lifebar{background:#160b18;border:1px solid rgba(255,71,87,.45)}
+.lifebar i{background:linear-gradient(90deg,#c81e2e,#ff6b7a)}
+#oppPanel,#mePanel{border-radius:14px}
+/* ---- arena ---- */
+#board{border:1px solid rgba(214,178,110,.75);border-radius:28px;padding:10px 14px;
+ background:radial-gradient(560px 340px at 50% 50%,rgba(13,92,72,.5),rgba(8,24,40,.35) 46%,transparent 72%),
+ radial-gradient(900px 520px at 50% 42%,#102a44 0%,#0a1a2e 58%,#071222 100%);
+ box-shadow:inset 0 0 0 1px rgba(244,216,150,.1),inset 0 0 90px rgba(0,0,0,.55),0 20px 50px rgba(0,0,0,.5)}
+#board::before,#board::after{content:"";position:absolute;width:34px;height:34px;z-index:5;pointer-events:none;
+ border-color:var(--gold2);border-style:solid;opacity:.95}
+#board::before{left:10px;top:10px;border-width:2px 0 0 2px;border-top-left-radius:14px}
+#board::after{right:10px;bottom:10px;border-width:0 2px 2px 0;border-bottom-right-radius:14px}
+#board .row,#board .trapwrap,#midRow{position:relative;z-index:2}
+.row.units{grid-template-columns:repeat(2,var(--uw)) clamp(128px,24dvh,196px) repeat(2,var(--uw))}
+.row.traps{grid-template-columns:repeat(3,calc(var(--uw)*.52))}
+.dragon-gap{min-width:0}
+.zonelabel{color:var(--mut);letter-spacing:.14em}
+.slot.empty{border:1.5px dashed rgba(169,180,201,.4);background:rgba(6,12,24,.55);color:var(--mut);border-radius:12px}
+.slot.empty .shield{opacity:.45}
+.slot .sub{background:rgba(6,10,20,.92);border-color:var(--border);color:var(--gold2)}
+/* anel de runas girando atrás do Dragão */
+.rune-ring{position:absolute;left:50%;top:50%;width:min(52dvh,440px);aspect-ratio:1;z-index:1;
+ transform:translate(-50%,-50%);pointer-events:none;opacity:.85}
+.rune-ring svg{width:100%;height:100%;display:block;animation:runeSpin 70s linear infinite}
+.rune-ring text{fill:rgba(94,234,212,.75);font-size:15px;letter-spacing:7px;font-family:Georgia,serif}
+.rune-ring circle{fill:none;stroke:rgba(94,234,212,.35);stroke-width:1}
+.rune-ring .dash{stroke-dasharray:3 9}
+@keyframes runeSpin{to{transform:rotate(360deg)}}
+/* pedestal do Dragão no centro da arena */
+#dragonCol #dragonBox{display:none}
+#descBox{flex:1;min-height:0;overflow:auto}
+#dragonStrip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+.dragonpedestal{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0;min-height:0}
+.pedestal-circle{position:relative;width:clamp(112px,21dvh,168px);aspect-ratio:1;border-radius:50%;
+ border:2px solid var(--gold2);overflow:hidden;color:#eafff5;
+ background:radial-gradient(circle at 50% 38%,#2ee6a8 0%,#0da678 42%,#065f46 74%,#043f31 100%);
+ box-shadow:0 0 0 5px rgba(6,20,32,.85),0 0 42px rgba(16,185,129,.75),inset 0 0 34px rgba(0,0,0,.35);
+ display:flex;align-items:center;justify-content:center}
+.pedestal-circle svg{width:76%;height:76%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.pedestal-circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pedestal-plate{margin-top:-14px;position:relative;z-index:2;max-width:230px;text-align:center;
+ background:linear-gradient(180deg,rgba(10,18,34,.97),rgba(6,10,20,.97));
+ border:1px solid var(--border2);border-radius:12px;padding:7px 14px 8px;
+ box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.pedestal-plate .pname{font-family:var(--serif);color:var(--gold2);font-weight:700;
+ letter-spacing:.06em;font-size:15px;line-height:1.15;text-transform:uppercase}
+.pedestal-plate .psub{color:#5eead4;font-size:9.5px;font-weight:900;letter-spacing:.3em;margin:2px 0 4px}
+.pedestal-plate .markers{justify-content:center}
+.pedestal-plate .php{color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.1em;margin-top:3px}
+.pedestal-plate .pfx{color:var(--mut);font-size:10.5px;line-height:1.35;margin-top:3px}
+.dragonpedestal.dead .pedestal-circle{filter:grayscale(.9);opacity:.6;box-shadow:0 0 0 5px rgba(6,20,32,.85)}
+.dragonpedestal.exposed .pedestal-circle{animation:exposedPulse 1.1s ease-in-out infinite}
+@keyframes exposedPulse{0%,100%{box-shadow:0 0 0 5px rgba(6,20,32,.85),0 0 30px rgba(255,71,87,.55)}
+ 50%{box-shadow:0 0 0 5px rgba(6,20,32,.85),0 0 58px rgba(255,71,87,.95)}}
+.markers i{border-color:rgba(255,107,122,.8);background:#2a0d16}
+.markers i.on{background:radial-gradient(circle at 40% 35%,#ff8a94,#d81f36 72%);border-color:#ffb3ba;
+ box-shadow:0 0 9px rgba(255,71,87,.8)}
+#deckInfo{position:absolute;right:12px;top:12px;z-index:6}
+#midRow{min-height:34px;width:100%}
+/* inspetor (esquerda) e registro (direita) */
+#descBox h3,.loghead h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+#descBox .thumb{width:min(100%,230px);margin:0 auto}
+.dname2{color:#fff;font-family:var(--sans)}
+.dmeta{color:#5eead4}
+.dtxt{color:#dbe4f2}
+.inspect-placeholder{border:1px dashed rgba(214,178,110,.4);color:var(--mut);background:rgba(6,12,24,.5)}
+#logBox{background:linear-gradient(180deg,rgba(10,16,30,.92),rgba(6,10,20,.95))}
+#lastAction{background:rgba(214,178,110,.12);border:1px solid var(--border);color:var(--gold2);border-radius:10px}
+.logentry{background:rgba(13,22,40,.72);border:1px solid rgba(120,140,180,.18);color:#dbe4f2;border-radius:10px}
+.logentry.latest{border-color:var(--border2);color:#fff}
+/* fases + dica + PASSAR TURNO */
+#phaseBox{background:rgba(6,10,20,.88);border:1px solid var(--border);border-radius:999px;padding:6px 14px}
+.phase{color:var(--mut);border-radius:999px;width:auto;padding:6px 12px}
+.phase.on{background:rgba(214,178,110,.16);border-color:var(--gold);color:var(--gold2);
+ box-shadow:0 0 16px rgba(214,178,110,.35)}
+.phase.done{color:#7dd3fc}
+#hint{background:transparent;border:0;color:#dbe4f2}
+#advBtn{right:14px;bottom:14px;top:auto;transform:none;width:186px;height:auto;min-height:58px;
+ border-radius:999px;padding:8px 18px;background:linear-gradient(180deg,#16345e,#0a1e3c);
+ border:1.5px solid var(--gold);color:var(--gold2);
+ box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 22px rgba(29,78,137,.55)}
+#advBtn .adv-main{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.1}
+#advBtn small{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--mut);text-transform:none}
+#advBtn:active{transform:translateY(1px)}
+#advBtn:disabled{opacity:.55}
+#actions{background:rgba(6,10,20,.96);border:1px solid var(--gold);border-radius:16px}
+/* mãos */
+#handWrap,#oppHandWrap{background:transparent;border:0}
+.handlbl{color:var(--mut);letter-spacing:.16em}
+#hand .cardwrap:hover,#hand .cardwrap:focus-within{transform:translateY(-20px) rotate(0deg)!important}
+/* overlays / modais / tutorial / fim / moeda */
+.overlay{background:rgba(3,6,14,.78)}
+.overlay .box,#actionPop .pop-box,#tutorialCoach,.settings-box,.coin-box,.end-box{
+ background:linear-gradient(165deg,rgba(16,26,46,.98),rgba(6,10,20,.98));
+ border:1.5px solid var(--border2);border-radius:20px;box-shadow:0 26px 70px rgba(0,0,0,.65)}
+#showcase{background:radial-gradient(circle at 50% 45%,rgba(13,92,72,.4),rgba(3,6,14,.8) 70%)}
+#showcase .show-label{font-family:var(--serif);color:var(--gold2)}
+#phaseBanner .banner-txt{font-family:var(--serif);color:var(--gold2)}
+#toast{background:rgba(6,10,20,.96);border:1px solid var(--gold);color:var(--gold2)}
+.ccell .qty{background:rgba(6,10,20,.92);color:var(--gold2);border:1px solid var(--border)}
+.coscard,.coscards{background:linear-gradient(165deg,rgba(16,26,46,.92),rgba(7,12,24,.95));border:1px solid var(--border)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#24365a;border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+@media(max-width:900px){.row.units{grid-template-columns:repeat(2,var(--uw)) clamp(104px,20dvh,150px) repeat(2,var(--uw))}}
+/* ---- mobile: mesma identidade, sem rolar ---- */
+@media(max-width:640px){
+ :root{--hw:clamp(70px,20vw,90px)}
+ #board{padding:6px;border-radius:20px;grid-template-columns:1.55fr 3.4fr}
+ .row.units{grid-template-columns:repeat(4,1fr)}
+ .row.traps{grid-template-columns:repeat(3,1fr)}
+ .dragon-gap{display:none}
+ .rune-ring{width:min(64vw,300px);opacity:.6}
+ #dragonStrip{position:static;transform:none}
+ .pedestal-circle{width:66px}
+ .pedestal-plate{margin-top:-8px;padding:4px 10px 5px;max-width:210px}
+ .pedestal-plate .pname{font-size:11.5px}
+ .pedestal-plate .pfx{display:none}
+ .pedestal-plate .markers i{width:10px;height:10px}
+ #deckInfo{position:static}
+ #midRow{min-height:0;justify-content:center;gap:8px}
+ #advBtn{right:8px;bottom:8px;width:132px;min-height:52px;padding:6px 10px}
+ #advBtn .adv-main{font-size:13.5px}
+ #phaseBox{border-radius:16px}
+ .hero h1{letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){.rune-ring svg,.dragonpedestal.exposed .pedestal-circle{animation:none!important}}
+
+/* ============================================================
+   v16 — fundo/tabuleiro em assets/imagens, fluxo de tributo,
+   render, emotes no inspetor, loja expandida.
+   fundo.webp = nebulosa (área ao redor/site); tabuleiro.webp =
+   pedra (fundo da área das cartas/mesa). Fallback elegante:
+   gradientes da v15 ficam embaixo das imagens — se o arquivo
+   faltar, a camada da imagem é transparente e o gradiente
+   aparece, sem quebrar o layout.
+   ============================================================ */
+body{background:
+ linear-gradient(rgba(4,7,18,.62),rgba(4,7,18,.78)),
+ url("assets/imagens/fundo.webp") center/cover no-repeat fixed,
+ radial-gradient(1200px 700px at 50% -12%,#12294d 0%,#0b1626 46%,var(--bg) 100%) fixed,
+ var(--bg)}
+#board{background:
+ linear-gradient(rgba(5,10,22,.38),rgba(5,10,22,.55)),
+ url("assets/imagens/tabuleiro.webp") center/cover no-repeat,
+ radial-gradient(560px 340px at 50% 50%,rgba(13,92,72,.5),rgba(8,24,40,.35) 46%,transparent 72%),
+ radial-gradient(900px 520px at 50% 42%,#102a44 0%,#0a1a2e 58%,#071222 100%)}
+#board.board-floresta{background:linear-gradient(rgba(10,60,35,.45),rgba(5,25,16,.6)),url("assets/imagens/tabuleiro.webp") center/cover no-repeat,radial-gradient(720px 420px at 50% 50%,rgba(20,83,45,.55),rgba(6,32,22,.7) 72%)}
+#board.board-vulcao{background:linear-gradient(rgba(90,25,18,.45),rgba(35,8,8,.62)),url("assets/imagens/tabuleiro.webp") center/cover no-repeat,radial-gradient(720px 420px at 50% 50%,rgba(127,29,29,.55),rgba(42,8,8,.72) 72%)}
+#board.board-oceano{background:linear-gradient(rgba(3,70,110,.42),rgba(3,25,48,.6)),url("assets/imagens/tabuleiro.webp") center/cover no-repeat,radial-gradient(720px 420px at 50% 50%,rgba(3,105,161,.5),rgba(4,32,58,.72) 72%)}
+.topbar,.appbar{background:rgba(6,10,20,.78);backdrop-filter:blur(8px)}
+/* item 9: unidades laterais afastadas da descrição do Dragão —
+   coluna central (vão do pedestal) mais larga e placa mais estreita */
+.row.units{grid-template-columns:repeat(2,var(--uw)) clamp(214px,27dvh,252px) repeat(2,var(--uw))}
+.pedestal-plate{max-width:202px}
+.pedestal-plate .pfx{font-size:10px}
+@media(max-width:900px){.row.units{grid-template-columns:repeat(2,var(--uw)) clamp(196px,24dvh,224px) repeat(2,var(--uw))}}
+/* item 2: botão render, menor, à esquerda do avançar fase */
+#surrenderBtn{position:absolute;right:210px;bottom:14px;z-index:26;min-height:44px;
+ padding:7px 16px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.04em;
+ color:#ffb3ba;border:1.5px solid rgba(255,90,106,.75);
+ background:linear-gradient(180deg,rgba(70,16,28,.94),rgba(38,8,18,.94));
+ box-shadow:0 10px 26px rgba(0,0,0,.55)}
+#surrenderBtn:hover{border-color:#ff8a94;color:#fff}
+#surrenderBtn:disabled{opacity:.45}
+/* item 5: emotes no canto inferior esquerdo do inspetor */
+#descBox{display:flex;flex-direction:column;overflow:hidden;position:relative}
+#descContent{flex:1;min-height:0;overflow:auto}
+#emoteBar{position:static;flex:0 0 auto;display:flex;gap:6px;justify-content:flex-start;
+ align-items:center;padding-top:8px;margin-top:8px;border-top:1px solid rgba(214,178,110,.25)}
+#emoteBar button{width:44px;height:44px;border-radius:50%;font-size:21px;padding:0;background:rgba(7,12,24,.92)}
+#emoteBar:empty{display:none}
+/* item 3/4: popup de estilo de invocação + barra de tributo */
+#summonPop{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;
+ background:rgba(3,6,14,.55);padding:16px}
+#summonPop.on{display:flex}
+.summon-box{width:min(94vw,430px);text-align:center;padding:20px 22px;border-radius:20px;
+ background:linear-gradient(165deg,rgba(16,26,46,.98),rgba(6,10,20,.98));
+ border:1.5px solid var(--border2);box-shadow:0 26px 70px rgba(0,0,0,.65);animation:popIn .3s cubic-bezier(.2,1.4,.35,1)}
+.summon-box h2{margin:0 0 6px;font-size:23px}
+.summon-box p{margin:0 0 16px;color:var(--mut);line-height:1.5}
+.summon-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.summon-btns button{min-height:56px;padding:12px 20px;font-size:16px;font-weight:900;border-radius:14px}
+#tributeBar{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:97;display:none;
+ max-width:94vw;text-align:center;padding:10px 20px;border-radius:999px;font-weight:900;font-size:15px;
+ color:var(--gold2);background:rgba(6,10,20,.96);border:1.5px solid var(--gold);
+ box-shadow:0 16px 44px rgba(0,0,0,.65)}
+#tributeBar.on{display:block}
+/* item 4: tela escurece, só as tributáveis em cor normal piscando */
+body.tribute-mode .topbar,body.tribute-mode #oppRow,body.tribute-mode #bottomRow,
+body.tribute-mode #phaseBox,body.tribute-mode #dragonCol,body.tribute-mode #logBox,
+body.tribute-mode #dragonStrip,body.tribute-mode #deckInfo,body.tribute-mode #advBtn,
+body.tribute-mode #surrenderBtn,body.tribute-mode .trapwrap,body.tribute-mode #oppUnits .card,
+body.tribute-mode #myUnits .card:not(.tributable),body.tribute-mode .rune-ring{
+ filter:brightness(.38) saturate(.45)}
+body.tribute-mode #myUnits .card.tributable{filter:none;cursor:pointer;z-index:6;
+ outline:4px solid var(--gold2)!important;animation:tributeBlink .85s ease-in-out infinite}
+body.tribute-mode #myUnits .card.tributable.sac{outline-color:#2ee6a8!important;animation:none;
+ box-shadow:0 0 0 3px rgba(0,0,0,.65),0 0 26px rgba(46,230,168,.95)}
+@keyframes tributeBlink{0%,100%{box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 10px rgba(244,216,150,.55)}
+ 50%{box-shadow:0 0 0 3px rgba(0,0,0,.65),0 0 30px rgba(244,216,150,1)}}
+@media(prefers-reduced-motion:reduce){body.tribute-mode #myUnits .card.tributable{animation:none}}
+/* loja v16: preço/chance/venda */
+.shopmeta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:11.5px;font-weight:800;color:var(--mut)}
+.shopmeta .rar-comum{color:#cbd5e1}.shopmeta .rar-especial{color:#7dd3fc}.shopmeta .rar-lendaria{color:var(--gold2)}
+.sellbtn{width:100%;font-weight:900;padding:9px;border-radius:13px;min-height:44px;color:#a7f3d0;border-color:rgba(46,230,168,.55)}
+.qtyrow{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;font-size:18px;font-weight:900}
+.qtyrow button{width:48px;height:48px;border-radius:50%;font-size:22px;padding:0}
+.qtyrow .qnum{min-width:64px;text-align:center}
+.colbar-wrap{height:10px;border-radius:99px;background:#0a1428;border:1px solid var(--border);overflow:hidden;margin:8px 0 4px}
+.colbar-wrap i{display:block;height:100%;background:linear-gradient(90deg,#b98f45,#f4d896);border-radius:99px;transition:width .4s}
+img{-webkit-user-drag:none;user-select:none}
+@media(max-width:640px){
+ .row.units{grid-template-columns:repeat(4,1fr)}
+ #surrenderBtn{right:148px;bottom:8px;min-height:44px;padding:6px 12px;font-size:12px}
+ #descBox{flex-direction:row;overflow:hidden}
+ #descContent{flex:1;min-width:0;overflow:hidden}
+ #emoteBar{order:-1;flex-direction:column;justify-content:flex-end;gap:4px;padding:0 6px 0 0;margin:0;border-top:0}
+ #emoteBar button{width:36px;height:36px;min-height:36px;font-size:17px}
+ #tributeBar{top:58px;font-size:13px;padding:8px 14px}
+}
+
 </style>
 
 </head>
@@ -779,7 +1076,7 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
  <div class="creditchip" title="Créditos para comprar cartas"><small>Créditos</small>● <span class="js-credits">0</span></div>
  <button class="profilechip" onclick="showView('profile')" title="Meu perfil">
   <span class="pava js-avatar">🧙</span>
-  <span><b class="js-name">Jogador</b><span class="js-level">Nv. 1</span></span>
+  <span><b class="js-name">Jogador</b></span>
  </button>
 </header>
 <div class="appcontent">
@@ -801,26 +1098,25 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
      <div class="pava js-avatar">🧙</div>
      <div style="flex:1;min-width:0">
       <div class="pname js-name">Jogador</div>
-      <div class="plvl"><span class="js-level">Nv. 1</span> · <span class="js-xp">0 XP</span></div>
-      <div class="xpbar"><i class="js-xpbar" style="width:0%"></i></div>
+      <div class="plvl">Coleção de expansão: <span class="js-ownedcount">0/60</span></div>
      </div>
     </div>
     <div class="statrow">
      <div class="stat"><b class="js-wins">0</b><span>Vitórias</span></div>
      <div class="stat"><b class="js-matches">0</b><span>Partidas</span></div>
-     <div class="stat"><b class="js-ownedcount">0/8</b><span>Cartas</span></div>
+     <div class="stat"><b class="js-ownedcount">0/60</b><span>Cartas</span></div>
     </div>
    </section>
    <section class="panel span4">
     <h3 class="ptitle">Créditos <button onclick="showView('shop')">Ir à loja</button></h3>
     <div class="creditbig">● <span class="js-credits">0</span> <small>créditos</small></div>
-    <p class="note">Use na loja para comprar cartas de expansão, pacotes e cosméticos. Faça as missões do dia para ganhar mais. Vença partidas contra o robô para ganhar mais: <b>+100</b> na vitória, <b>+30</b> na derrota.</p>
+    <p class="note">Use na loja para comprar cartas de expansão, pacotes e cosméticos. Faça as missões do dia para ganhar mais. Recompensas fixas: robô <b>+120</b> vitória / <b>+60</b> empate / <b>+30</b> derrota; online <b>+150</b> / <b>+75</b> / <b>+40</b>; 2 jogadores no mesmo aparelho <b>+60</b>. Render-se não rende créditos.</p>
     <button class="gold" id="dailyBtn" onclick="claimDaily()">🎁 Resgatar bônus do dia (+150)</button>
    </section>
    <section class="panel span4">
     <h3 class="ptitle">Minhas cartas <button onclick="showView('collection')">Ver todas</button></h3>
-    <div class="progressline"><span>Coleção</span><span class="js-ownedcount">0/8</span></div>
-    <div class="xpbar"><i class="js-colbar" style="width:0%"></i></div>
+    <div class="progressline"><span>Coleção</span><span class="js-ownedcount">0/60</span></div>
+    <div class="colbar-wrap"><i class="js-colbar" style="width:0%"></i></div>
     <div class="minicards" id="homeCollection" style="margin-top:11px"></div>
    </section>
    <section class="panel span6">
@@ -846,13 +1142,13 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
    <section class="panel span6">
     <h3 class="ptitle">🛒 Loja de expansões <button onclick="showView('shop')">Abrir loja</button></h3>
     <div class="event"><div class="eic">🎴</div><div style="flex:1">
-      <b>Pacote Expansão I</b>
-      <p>3 cartas de expansão aleatórias por ● 250. Carta comprada entra na sua coleção; você monta o deck ativo em Meu deck.</p>
+      <b>Pacote de Expansão</b>
+      <p>3 cartas de expansão aleatórias por ● 300 (pode repetir; carta com 5 cópias sai do sorteio). Carta comprada entra na sua coleção; você monta o deck ativo em Meu deck.</p>
       <button class="primary" style="padding:7px 16px" onclick="showView('shop')">Comprar pacote</button>
     </div></div>
     <div class="event"><div class="eic">⭐</div><div>
       <b>Lançamentos de expansão</b>
-      <p>O deck base já vem completo. Na loja ficam só as cartas de expansão: comuns ● 80 · magias/armadilhas ● 150 · especiais ● 220 · lendárias ● 600.</p>
+      <p>O deck base já vem completo. Na loja ficam 60 cartas de expansão (Expansão I + II): comuns a partir de ● 70, especiais a partir de ● 220 e lendárias a partir de ● 550 — quanto mais rara, menor a chance no pacote e maior o preço. Máximo de 5 cópias por carta vindas da loja; você pode vender cópias de volta por 40% do preço.</p>
     </div></div>
    </section>
    <section class="panel span6">
@@ -867,8 +1163,12 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
    </section>
    <section class="panel span12">
     <h3 class="ptitle">📜 Atualizações</h3>
+    <div class="upd"><b>v16 — Loja expandida, tributo guiado e arena nova</b> <span>· agora</span>
+      <p>Fundo de nebulosa e mesa de pedra (pasta assets/imagens ao lado do arquivo; sem ela, o jogo usa os gradientes). Em partida os menus somem: sair é pelo botão Render-se, pela tela de fim ou pelo menu da partida. Invocar agora pergunta o estilo no meio da tela e, se pedir tributo, a tela escurece e só as Unidades tributáveis piscam — clique fora para cancelar sem custo (online, o adversário só vê a invocação final). Arrastar carta no PC é com o botão direito do mouse; o esquerdo seleciona e invoca. Emotes foram para o canto inferior esquerdo do inspetor. Loja com 52 cartas novas (60 de expansão no total), pacote de ● 300 com chances por raridade, teto de 5 cópias por carta e venda de cópias por 40% do preço. Recompensas fixas por modo e histórico registrado uma única vez por partida. Os dois jogadores online precisam da v16.</p></div>
+    <div class="upd"><b>v15 — Nova identidade e balanceamento</b> <span>· agora</span>
+      <p>Site inteiro na identidade azul-marinho/dourada da referência (arena com Dragão em pedestal verde e anel de runas girando, inspetor à esquerda, registro à direita, mão em leque, botão PASSAR TURNO) — design das cartas intacto. No PC, clicar/arrastar mostra a carta no inspetor, sem carta grande (carta grande só no celular). Campo maior: 4 Unidades + 3 Efeitos/armadilhas. Vida 20 → 15 e até 2 invocações por turno (pelo menos uma Comum). Deck base de 32 com 3 lendárias (Leonora, Azrael e Bahamut). Dragão com 3 de vida: golpe final compra 2, dá a Bênção do Dragão (+1 ATK permanente para todo o time) e o efeito dele; com 1 de vida ele fica EXPOSTO e o golpe final é disputado. Na v15 os dois jogadores online precisavam da mesma versão.</p></div>
     <div class="upd"><b>v14 — Mitorya</b> <span>· agora</span>
-      <p>O jogo ganhou nome: <b>Mitorya</b> (código de sala agora é MITORYA-0000; os dois jogadores precisam da v14). Montador de deck (Meu deck separado de Minhas cartas, mínimo 30, resto sobressalente), tutorial na primeira abertura com botão para refazer, arrastar carta para o campo, botões só de ícone, bolinhas de tributo no canto da carta, missões diárias, cosméticos na loja (emotes na partida, avatares, molduras, tabuleiros, vitória), foto de perfil do seu computador por ● 100, exportar/importar salvamento e artes da pasta <b>cards/</b> em qualquer formato comum.</p></div>
+      <p>O jogo ganhou nome: <b>Mitorya</b> (código de sala agora é MITORYA-0000; os dois jogadores precisam da mesma versão). Montador de deck (Meu deck separado de Minhas cartas, mínimo 30, resto sobressalente), tutorial na primeira abertura com botão para refazer, arrastar carta para o campo, botões só de ícone, bolinhas de tributo no canto da carta, missões diárias, cosméticos na loja (emotes na partida, avatares, molduras, tabuleiros, vitória), foto de perfil do seu computador por ● 100, exportar/importar salvamento e artes da pasta <b>cards/</b> em qualquer formato comum.</p></div>
     <div class="upd"><b>v13 — Animações online sincronizadas</b> <span>· agora</span>
       <p>Online refeito como fluxo de eventos: quem joga anima na hora, sem esperar o outro navegador, e a mesma animação toca nas duas telas ao mesmo tempo. Carta virada pra baixo continua mostrando só o verso pro adversário.</p></div>
       <div class="upd"><b>v12 — Online com amigos</b>
@@ -876,7 +1176,7 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
     <div class="upd"><b>v11 — Nova tela de duelo profissional</b>
       <p>Grade limpa em três colunas: carta selecionada e Dragão à esquerda, tabuleiro maior no centro, registro à direita. Fases, dica e botão de avançar numa barra só, mão inteira visível e nada cortado ou sobreposto no PC e no celular.</p></div>
     <div class="upd"><b>v10 — Decks próprios, moeda e Expansão I</b>
-      <p>Cada jogador tem seu deck: o base vem pronto e balanceado, cartas de expansão compradas entram na sua coleção e você monta o deck ativo (mínimo 30). Ao começar, a moeda sorteia de quem é o deck da partida e quem começa.</p></div>
+      <p>Cada jogador tem seu deck: o base vem pronto e balanceado, cartas de expansão compradas entram na sua coleção e você monta o deck ativo (30 a 40). Ao começar, a moeda sorteia de quem é o deck da partida e quem começa.</p></div>
     <div class="upd"><b>v9 — Respostas e nova tela de duelo</b>
       <p>Quatro cartas novas contra o bola de neve do sacrifício (Caçadora de Titãs, Correntes do Abismo, Virada do Destino e Fosso de Espinhos), carta selecionada grande à esquerda, histórico à direita e roda de fases.</p></div>
     <div class="upd"><b>v8 — Cartas em destaque</b>
@@ -886,7 +1186,7 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
     <div class="upd"><b>v5 — Correção no celular</b>
       <p>O botão "Avançar etapa" não some mais no mobile; a partida roda até o fim nos dois tamanhos de tela.</p></div>
     <div class="upd"><b>Balanceamento em observação</b>
-      <p>Em 10 mil partidas simuladas, quem começa vence 59,6%. Estamos testando compensações para o segundo jogador antes de mexer nas regras.</p></div>
+      <p>Balanceamento refeito na v15 a partir do playtest: vida 15, campo 4+3, 3 lendárias no deck base e Dragão disputável com Bênção permanente.</p></div>
    </section>
   </div>
  </section>
@@ -900,17 +1200,17 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
   <div class="modegrid">
    <button class="modecard" onclick="startMatch('bot')">
     <span class="mic">🤖</span><h3>Contra o robô</h3>
-    <p>Treine e farme créditos: +100 por vitória, +30 por derrota, +50 no empate. O robô joga o turno dele sozinho.</p>
+    <p>Treine e farme créditos: +120 por vitória, +60 no empate, +30 por derrota (render-se: 0). O robô joga o turno dele sozinho.</p>
     <span class="tag ativo go">Jogar agora →</span>
    </button>
    <button class="modecard" onclick="startMatch('2p')">
     <span class="mic">👥</span><h3>2 jogadores</h3>
-    <p>Dois jogadores no mesmo aparelho, passando de mão em mão. A tela de passagem esconde a mão de quem não está jogando.</p>
+    <p>Dois jogadores no mesmo aparelho, passando de mão em mão. A tela de passagem esconde a mão de quem não está jogando. Recompensa fixa de +60 créditos ao terminar.</p>
     <span class="tag ativo go">Jogar agora →</span>
    </button>
    <button class="modecard" onclick="showView('online')">
     <span class="mic">🌐</span><h3>Online</h3>
-    <p>Crie uma sala e mande o código para um amigo, ou entre com o código dele. Amigos salvos podem ser convidados com um toque.</p>
+    <p>Crie uma sala e mande o código para um amigo, ou entre com o código dele. Amigos salvos podem ser convidados com um toque. Recompensa: +150 vitória, +75 empate, +40 derrota.</p>
     <span class="tag ativo go">Criar ou entrar numa sala →</span>
    </button>
   </div>
@@ -968,7 +1268,7 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
  <section class="view" id="view-collection">
   <div class="viewhead">
    <button class="backbtn" onclick="showView('home')">← Início</button>
-   <div><h2>Minhas cartas</h2><p>Deck base completo + <span class="js-ownedcount">0/8</span> cartas de expansão · toque numa carta para ver grande.</p></div>
+   <div><h2>Minhas cartas</h2><p>Deck base completo + <span class="js-ownedcount">0/60</span> cartas de expansão · toque numa carta para ver grande.</p></div>
   </div>
   <div class="filters">
    <input id="colSearch" type="search" placeholder="🔍 Buscar carta…" oninput="renderCollection()">
@@ -984,11 +1284,11 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
     <option value="">Todas as raridades</option><option value="comum">Comum</option>
     <option value="especial">Especial</option><option value="lendaria">Lendária</option>
    </select>
-   <select id="colSet" onchange="renderCollection()"><option value="">Base + expansão</option><option value="base">Só deck base</option><option value="exp1">Só Expansão I</option></select>
+   <select id="colSet" onchange="renderCollection()"><option value="">Base + expansão</option><option value="base">Só deck base</option><option value="exp1">Só Expansão I</option><option value="exp2">Só Expansão II</option></select>
    <label style="font-weight:700;font-size:14px"><input type="checkbox" id="colOwned" onchange="renderCollection()"> Só as que tenho</label>
   </div>
   <div class="cardgrid" id="collectionGrid"></div>
-  <p class="note" style="margin-top:14px">Esta é sua coleção inteira. Quem entra na partida é o <b>deck ativo</b> que você monta em <b>Meu deck</b> (mínimo 30 cartas); o resto fica sobressalente.</p>
+  <p class="note" style="margin-top:14px">Esta é sua coleção inteira. Quem entra na partida é o <b>deck ativo</b> que você monta em <b>Meu deck</b> (30 a 40 cartas); o resto fica sobressalente.</p>
  </section>
 
  <!-- ===== MEU DECK ===== -->
@@ -999,7 +1299,7 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
   </div>
   <div id="deckSummary" class="decksummary"></div>
   <p class="note">Na partida, a moeda sorteia se os dois jogadores compram do <b>seu deck ativo</b> ou do <b>deck do adversário</b>. <b>Minhas cartas</b> é sua coleção inteira; <b>Meu deck</b> é só o que entra na partida. Carta de expansão comprada entra na coleção e você decide se põe no deck.</p>
-  <h3>Deck ativo (mínimo 30)</h3><div class="cardgrid" id="deckGrid"></div>
+  <h3>Deck ativo (30 a 40)</h3><div class="cardgrid" id="deckGrid"></div>
   <h3 style="margin-top:22px">Sobressalentes (suas, fora do deck)</h3><div class="cardgrid" id="deckMissingGrid"></div>
  </section>
 
@@ -1012,11 +1312,11 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
   <div class="packbanner">
    <div class="dragonArt"></div>
    <div>
-    <h3>🎴 Pacote Expansão I — Chamas do Abismo</h3>
-    <p>3 cartas de expansão aleatórias, reveladas na hora. Todas entram no seu deck.</p>
+    <h3>🎴 Pacote de Expansão — I + II</h3>
+    <p>3 cartas aleatórias das 60 de expansão, reveladas na hora (pode repetir). Chance por carta no pacote: comum ≈2,6% · especial ≈1,0% · lendária ≈0,3%. Carta com 5 cópias sai do sorteio. Compradas entram na coleção; monte o deck ativo em Meu deck (30 a 40 cartas).</p>
    </div>
    <div class="packbuy">
-    <div class="price">● 250</div>
+    <div class="price">● 300</div>
     <button class="gold" style="font-size:17px;padding:12px 26px" onclick="buyPack()">Abrir pacote</button>
    </div>
   </div>
@@ -1047,7 +1347,7 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
     <div class="profrow" style="margin-bottom:16px">
      <div class="pava js-avatar">🧙</div>
      <div><div class="pname js-name">Jogador</div>
-     <div class="plvl"><span class="js-level">Nv. 1</span> · <span class="js-xp">0 XP</span></div></div>
+     <div class="plvl">Coleção de expansão: <span class="js-ownedcount">0/60</span></div></div>
     </div>
     <div class="field"><label for="profileName">Nome de jogador</label>
      <input id="profileName" maxlength="24" placeholder="Seu nome no jogo" oninput="this.dataset.dirty=1">
@@ -1067,10 +1367,10 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
      <div class="stat"><b class="js-wins">0</b><span>Vitórias</span></div>
      <div class="stat"><b class="js-losses">0</b><span>Derrotas</span></div>
      <div class="stat"><b class="js-matches">0</b><span>Partidas</span></div>
-     <div class="stat"><b class="js-ownedcount">0/8</b><span>Coleção</span></div>
+     <div class="stat"><b class="js-ownedcount">0/60</b><span>Coleção</span></div>
     </div>
     <p class="note" style="margin-top:14px">Créditos: <b style="color:var(--gold)">● <span class="js-credits">0</span></b>.
-    Cada vitória contra o robô rende +100 créditos e 30 XP; derrota rende +30 créditos e 10 XP.</p>
+    Recompensas fixas: robô +120/+60/+30 (vitória/empate/derrota), online +150/+75/+40, 2 jogadores +60. Render-se não rende créditos.</p>
     <div class="modalbtns" style="justify-content:flex-start">
      <button class="primary" onclick="showView('history')">📜 Ver histórico de partidas</button>
      <button onclick="showView('online')">👥 Amigos e online</button>
@@ -1091,17 +1391,16 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
 </div>
 <div id="screenMatch" class="screen">
 <header class="topbar">
- <div class="logo" style="cursor:pointer" title="Voltar ao início" onclick="goHome()">MITORYA<small>JOGO DE CARTAS</small></div>
- <nav class="nav"><span style="cursor:pointer" onclick="goHome()">Início</span><span class="on" style="cursor:pointer" onclick="showView('modes')">Jogo</span><span style="cursor:pointer" onclick="showView('collection')">Coleção</span><span style="cursor:pointer" onclick="showView('shop')">Loja</span></nav>
+ <div class="logo">MITORYA<small>JOGO DE CARTAS</small></div>
  <div class="topright">
-  <span class="chip credits" id="matchCredits" title="Seus créditos">● 0</span><span class="chip collection" id="matchCollection" title="Sua coleção">◆ 0/8</span>
+  <span class="chip credits" id="matchCredits" title="Seus créditos">● 0</span><span class="chip collection" id="matchCollection" title="Sua coleção">◆ 0/60</span>
   <button id="settingsBtn" title="Menu da partida" aria-label="Menu da partida" onclick="toggleSettings()">☰</button>
  </div>
 </header>
 <main>
  <aside id="dragonCol">
   <section class="panel" id="dragonBox"></section>
-  <section class="panel" id="descBox"><div id="descContent"></div></section>
+  <section class="panel" id="descBox"><div id="descContent"></div><div id="emoteBar" aria-label="Emotes"></div></section>
  </aside>
  <section id="centerCol">
   <div id="oppRow">
@@ -1109,14 +1408,15 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
    <section id="oppHandWrap"><span class="handlbl">Mão do adversário</span><div id="oppHand"></div></section>
   </div>
   <section id="board">
+   <div class="rune-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="runePath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs><circle cx="100" cy="100" r="96"/><circle class="dash" cx="100" cy="100" r="72"/><text><textPath href="#runePath">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</textPath></text></svg></div>
    <div class="trapwrap"><div class="zonelabel">Armadilhas do adversário</div><div class="row traps" id="oppTraps"></div></div>
    <div class="row units" id="oppUnits"></div>
    <div id="midRow"><div id="dragonStrip"></div><div id="deckInfo"></div></div>
    <div class="row units" id="myUnits"></div>
    <div class="trapwrap"><div class="zonelabel">Suas armadilhas</div><div class="row traps" id="myTraps"></div></div>
    <div id="actions"></div>
-   <div id="emoteBar"></div>
-   <button id="advBtn" class="primary" title="Avançar para a próxima fase" aria-label="Avançar para a próxima fase"></button>
+   <button id="surrenderBtn" class="danger" title="Render-se e encerrar a partida" aria-label="Render-se" onclick="surrenderMatch()">🏳 Render-se</button>
+    <button id="advBtn" class="primary" title="Avançar para a próxima fase" aria-label="Avançar para a próxima fase"></button>
   </section>
   <section class="panel" id="phaseBox">
    <div id="phases"></div>
@@ -1137,11 +1437,6 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
 </div>
 <div id="settingsMenu" role="dialog" aria-modal="true"><div class="settings-box">
  <h2>☰ Menu da partida</h2>
- <div class="settings-btns">
-  <button id="newGame">↻ Nova partida</button>
-  <button id="modeBot" class="modebtn">🤖 Contra o robô</button>
-  <button id="mode2p" class="modebtn">👥 2 jogadores</button>
- </div>
  <h3>Partida</h3>
  <div class="settings-btns">
   <button id="logBtn" title="Registro da partida">🕐 Registro da partida</button>
@@ -1149,10 +1444,17 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
   <button title="Tutorial" onclick="toggleSettings(false);startTutorial()">🎓 Tutorial</button>
   <button id="speedBtn" title="Velocidade das animações" onclick="toggleSpeed()">⏩ Animações: normal</button>
   <button id="soundBtn" title="Sons do jogo" onclick="toggleSound()">🔊 Som ligado</button>
-  <button class="danger" onclick="surrenderMatch()">🏳 Desistir da partida</button>
-  <button id="homeBtn" title="Sair para a tela inicial" onclick="toggleSettings(false);goHome()">🏠 Voltar ao início</button>
+  <button class="danger" onclick="surrenderMatch()">🏳 Render-se</button>
   <button class="primary" onclick="toggleSettings(false)">Fechar</button>
  </div></div></div></div>
+<div id="summonPop" role="dialog" aria-modal="true" aria-label="Estilo de invocação"><div class="summon-box">
+  <h2 id="summonTitle">Invocar</h2><p id="summonText"></p>
+  <div class="summon-btns">
+   <button class="primary" id="summonFaceUpBtn">👁 Face pra cima</button>
+   <button id="summonFaceDownBtn">🙈 Oculta (blefe)</button>
+   <button id="summonCancelBtn">Cancelar</button>
+  </div></div></div>
+<div id="tributeBar" role="status" aria-live="polite"></div>
 <div id="toast"></div>
 <div id="emotePop"></div>
 <div id="tutorialCoach"></div>
@@ -1192,17 +1494,19 @@ body.frame-sangue .card{border-color:#e0263c;box-shadow:0 0 14px rgba(224,38,60,
 <div class="overlay" id="rulesOv"><div class="box panel">
  <h2>Regras do protótipo</h2>
  <ul>
-  <li>20 de vida cada. Cada jogador tem seu deck (base de 30 cartas + expansões). A moeda sorteia de quem é o deck usado na partida — os dois compram dele — e quem começa. Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
+  <li>15 de vida cada. Campo de 4 Unidades + 3 Efeitos/armadilhas por jogador. Cada jogador tem seu deck (base de 32 cartas, deck ativo de 30 a 40 no montador, + expansões). A moeda sorteia de quem é o deck usado na partida — os dois compram dele — e quem começa. Quem começa tem 5 cartas e não compra no primeiríssimo turno; o outro começa com 6.</li>
   <li>Turno em 5 etapas: Compra, Invocação, Efeitos, Revelação, Ataque.</li>
   <li>Unidade pode entrar face pra cima ou oculta (blefe). Oculta não ataca nem é sacrificada; ao ser atacada, revela.</li>
-  <li>Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2.</li>
+  <li>Até 2 invocações por turno, desde que pelo menos uma seja Comum (ritmo v15). Especial sacrifica 1 Unidade sua face pra cima, Lendária sacrifica 2 — quem acabou de entrar não pode ser sacrificado no mesmo turno.</li>
   <li>Combate: ATK &gt; DEF, defensora morre e o dono perde a diferença. ATK = DEF, as duas morrem e ninguém perde vida. ATK &lt; DEF, nada acontece.</li>
   <li>Ataque direto só se o adversário não tiver Unidade em campo.</li>
-  <li>Dragão neutro com 5 de vida: ao comprar Golpe no Dragão, ele fica guardado e só acerta no começo do próximo turno de quem comprou, causando 1 de dano. Vários Golpes guardados acertam um atrás do outro. Quem der o golpe final compra 2 cartas e ganha o efeito do Dragão.</li>
+  <li>Dragão neutro com 3 de vida, no pedestal no centro da arena: ao comprar Golpe no Dragão, ele fica guardado (público, todo mundo vê) e só acerta no começo do próximo turno de quem comprou, causando 1 de dano. Com 1 de vida o Dragão fica EXPOSTO: é a janela de disputa — conteste dando o golpe final antes (Chamado do Dragão ou seu próprio Golpe). Quem der o golpe final compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o time, inclusive quem entrar depois) e o efeito do Dragão sorteado.</li>
   <li>Limite de mão: 7 no fim do turno; o excesso volta ao fundo do deck da partida. Tudo que sai de campo volta ao fundo dele, então o deck recicla e não acaba no meio.</li>
-  <li>Loja: cartas de expansão e cosméticos. Carta comprada entra na coleção; o deck ativo (mínimo 30) você monta em Meu deck, o resto fica sobressalente.</li>
+  <li>Loja: 60 cartas de expansão e cosméticos. Pacote de 3 cartas por ● 300 (pode repetir; chance por carta: comum ≈2,6%, especial ≈1,0%, lendária ≈0,3%). Máximo de 5 cópias por carta vindas da loja — com 5, ela sai do sorteio do pacote e a compra unitária trava. Venda cópias de volta por 40% do preço, escolhendo a quantidade. Carta comprada entra na coleção; o deck ativo (30 a 40 cartas) você monta em Meu deck, o resto fica sobressalente.</li>
+   <li>Recompensas fixas: robô +120/+60/+30, online +150/+75/+40 (vitória/empate/derrota), 2 jogadores +60. Render-se não rende créditos. Em partida não há menu de navegação: sair é pelo botão Render-se ou pela tela de fim.</li>
+   <li>Invocar: clique na carta e escolha o estilo no meio da tela. Se pedir tributo, a tela escurece e só as Unidades tributáveis piscam; selecione as necessárias ou clique fora das destacadas para cancelar sem custo. No PC, arrastar é com o botão direito do mouse; o esquerdo seleciona/invoca. No celular, toque como antes.</li>
   <li>Botões de ícone: olho aberto = invocar face pra cima; olho fechado = invocar oculta; setinhas = avançar fase; bandeirinha = encerrar turno; espadas = ataque direto. Segure o botão (ou passe o mouse) para ver o nome.</li>
-  <li>Bolinhas no canto da carta = tributo: 1 bolinha pede 1 sacrifício, 2 bolinhas pedem 2. Arraste a carta da mão para o campo, ou clique do jeito antigo.</li>
+  <li>Bolinhas no canto da carta = tributo: 1 bolinha pede 1 sacrifício, 2 bolinhas pedem 2. No PC arraste com o botão direito do mouse (o esquerdo clica/invoca); no celular arraste com o toque. Ou clique do jeito antigo.</li>
   <li>Artes: pasta <b>cards</b> ao lado do arquivo, nome = id da carta (ex.: cards/soldada-da-guarda.jpg), formatos .jpg .jpeg .png .webp .avif .gif .svg .bmp. Lista completa de ids na tela inicial.</li>
   <li>Cartas de resposta (v9): Caçadora de Titãs enfraquece a maior Unidade adversária; Correntes do Abismo devolve Especial/Lendária adversária à mão; Virada do Destino ajuda quem está atrás; Fosso de Espinhos anula o ataque de Especial/Lendária e reduz o ATK dela.</li>
  </ul>
@@ -1282,6 +1586,60 @@ const CARD_ART={
   "dragao-carmesim": "https://static.vecteezy.com/system/resources/previews/029/566/101/original/cute-dragon-cartoon-icon-illustration-animal-nature-icon-concept-isolated-premium-flat-cartoon-style-vector.jpg",
   "dragao-esmeralda": "https://masterpiecer-images.s3.yandex.net/f66cdce98e3d11ee90f7da477c0f1ee2:upscaled",
   "dragao-celeste": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/b8aaf4bf-53e4-4b3f-9e30-2d64ba3600cd/width=700,original=false/Chibi_Dragon_e000010_00_20240719163331.jpeg",
+
+  /* Expansão II (v16): ilustração de personagem por link, mesmo esquema das 51; sem carregar, cai no ícone da classe. */
+  "escudeira-do-amanhecer": "https://api.dicebear.com/9.x/personas/svg?seed=escudeira-do-amanhecer&backgroundColor=12294d",
+  "piqueiro-da-muralha": "https://api.dicebear.com/9.x/personas/svg?seed=piqueiro-da-muralha&backgroundColor=12294d",
+  "recruta-valente": "https://api.dicebear.com/9.x/personas/svg?seed=recruta-valente&backgroundColor=12294d",
+  "arqueira-do-veu": "https://api.dicebear.com/9.x/adventurer/svg?seed=arqueira-do-veu&backgroundColor=12294d",
+  "batedor-das-copas": "https://api.dicebear.com/9.x/adventurer/svg?seed=batedor-das-copas&backgroundColor=12294d",
+  "atiradora-precisa": "https://api.dicebear.com/9.x/adventurer/svg?seed=atiradora-precisa&backgroundColor=12294d",
+  "adepta-das-mares": "https://api.dicebear.com/9.x/lorelei/svg?seed=adepta-das-mares&backgroundColor=12294d",
+  "runista-menor": "https://api.dicebear.com/9.x/lorelei/svg?seed=runista-menor&backgroundColor=12294d",
+  "piromante-aprendiz": "https://api.dicebear.com/9.x/lorelei/svg?seed=piromante-aprendiz&backgroundColor=12294d",
+  "curandeira-do-bosque": "https://api.dicebear.com/9.x/lorelei/svg?seed=curandeira-do-bosque&backgroundColor=12294d",
+  "lamina-silenciosa": "https://api.dicebear.com/9.x/avataaars/svg?seed=lamina-silenciosa&backgroundColor=12294d",
+  "saqueadora": "https://api.dicebear.com/9.x/avataaars/svg?seed=saqueadora&backgroundColor=12294d",
+  "espiao-da-corte": "https://api.dicebear.com/9.x/avataaars/svg?seed=espiao-da-corte&backgroundColor=12294d",
+  "filhote-de-grifo": "https://robohash.org/filhote-de-grifo.png?set=set2&bgset=bg2&size=512x512",
+  "tartaruga-de-pedra": "https://robohash.org/tartaruga-de-pedra.png?set=set2&bgset=bg2&size=512x512",
+  "raposa-espectral": "https://robohash.org/raposa-espectral.png?set=set2&bgset=bg2&size=512x512",
+  "golem-de-barro": "https://robohash.org/golem-de-barro.png?set=set2&bgset=bg2&size=512x512",
+  "lanceiro-do-rio": "https://api.dicebear.com/9.x/personas/svg?seed=lanceiro-do-rio&backgroundColor=12294d",
+  "cavaleira-do-eclipse": "https://api.dicebear.com/9.x/personas/svg?seed=cavaleira-do-eclipse&backgroundColor=12294d",
+  "mestre-de-armas": "https://api.dicebear.com/9.x/personas/svg?seed=mestre-de-armas&backgroundColor=12294d",
+  "arqueira-da-lua": "https://api.dicebear.com/9.x/adventurer/svg?seed=arqueira-da-lua&backgroundColor=12294d",
+  "cacador-de-dragoes": "https://api.dicebear.com/9.x/adventurer/svg?seed=cacador-de-dragoes&backgroundColor=12294d",
+  "arquimaga-das-cinzas": "https://api.dicebear.com/9.x/lorelei/svg?seed=arquimaga-das-cinzas&backgroundColor=12294d",
+  "oraculo-cego": "https://api.dicebear.com/9.x/lorelei/svg?seed=oraculo-cego&backgroundColor=12294d",
+  "druida-da-floresta": "https://api.dicebear.com/9.x/lorelei/svg?seed=druida-da-floresta&backgroundColor=12294d",
+  "assassina-real": "https://api.dicebear.com/9.x/avataaars/svg?seed=assassina-real&backgroundColor=12294d",
+  "sombra-vingativa": "https://api.dicebear.com/9.x/avataaars/svg?seed=sombra-vingativa&backgroundColor=12294d",
+  "hidra-de-gelo": "https://robohash.org/hidra-de-gelo.png?set=set2&bgset=bg2&size=512x512",
+  "grifo-anciao": "https://robohash.org/grifo-anciao.png?set=set2&bgset=bg2&size=512x512",
+  "seraphina-lamina-do-amanhecer": "https://api.dicebear.com/9.x/personas/svg?seed=seraphina-lamina-do-amanhecer&backgroundColor=12294d",
+  "kael-arqueiro-do-fim": "https://api.dicebear.com/9.x/adventurer/svg?seed=kael-arqueiro-do-fim&backgroundColor=12294d",
+  "morgana-rainha-das-brumas": "https://api.dicebear.com/9.x/lorelei/svg?seed=morgana-rainha-das-brumas&backgroundColor=12294d",
+  "noctis-rei-assassino": "https://api.dicebear.com/9.x/avataaars/svg?seed=noctis-rei-assassino&backgroundColor=12294d",
+  "leviata-ancestral": "https://robohash.org/leviata-ancestral.png?set=set2&bgset=bg2&size=512x512",
+  "furia-controlada": "https://api.dicebear.com/9.x/notionists/svg?seed=furia-controlada&backgroundColor=12294d",
+  "escudo-de-runas": "https://api.dicebear.com/9.x/notionists/svg?seed=escudo-de-runas&backgroundColor=12294d",
+  "brisa-curativa": "https://api.dicebear.com/9.x/notionists/svg?seed=brisa-curativa&backgroundColor=12294d",
+  "olhar-do-falcao": "https://api.dicebear.com/9.x/notionists/svg?seed=olhar-do-falcao&backgroundColor=12294d",
+  "golpe-devastador": "https://api.dicebear.com/9.x/notionists/svg?seed=golpe-devastador&backgroundColor=12294d",
+  "muralha-de-espinhos": "https://api.dicebear.com/9.x/notionists/svg?seed=muralha-de-espinhos&backgroundColor=12294d",
+  "corrente-de-gelo": "https://api.dicebear.com/9.x/notionists/svg?seed=corrente-de-gelo&backgroundColor=12294d",
+  "quebra-da-bencao": "https://api.dicebear.com/9.x/notionists/svg?seed=quebra-da-bencao&backgroundColor=12294d",
+  "chuva-de-fogo": "https://api.dicebear.com/9.x/notionists/svg?seed=chuva-de-fogo&backgroundColor=12294d",
+  "renascimento": "https://api.dicebear.com/9.x/notionists/svg?seed=renascimento&backgroundColor=12294d",
+  "rede-reforcada": "https://api.dicebear.com/9.x/croodles/svg?seed=rede-reforcada&backgroundColor=12294d",
+  "espinhos-venenosos": "https://api.dicebear.com/9.x/croodles/svg?seed=espinhos-venenosos&backgroundColor=12294d",
+  "alarme-da-torre": "https://api.dicebear.com/9.x/croodles/svg?seed=alarme-da-torre&backgroundColor=12294d",
+  "manto-espelhado": "https://api.dicebear.com/9.x/croodles/svg?seed=manto-espelhado&backgroundColor=12294d",
+  "armadilha-de-gelo": "https://api.dicebear.com/9.x/croodles/svg?seed=armadilha-de-gelo&backgroundColor=12294d",
+  "ultimo-desejo": "https://api.dicebear.com/9.x/croodles/svg?seed=ultimo-desejo&backgroundColor=12294d",
+  "contramagia": "https://api.dicebear.com/9.x/croodles/svg?seed=contramagia&backgroundColor=12294d",
+  "fosso-profundo": "https://api.dicebear.com/9.x/croodles/svg?seed=fosso-profundo&backgroundColor=12294d",
 };
 const slugify=n=>String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const artFor=c=>c?(c.art||CARD_ART[slugify(c.n)]||""):"";
@@ -1326,30 +1684,84 @@ const DEFS=[
  {n:"Virada do Destino",t:"magia",fx:"virada",txt:"Magia — Se o adversário tem Especial/Lendária e você não, ou sua vida está menor: compre 2 e recupere 2. Senão, compre 1.",art:""},
  {n:"Fosso de Espinhos",t:"armadilha",fx:"fosso",txt:"Armadilha — Especial ou Lendária adversária ataca: o ataque é anulado e ela perde 2 ATK permanente.",art:""},
  // ===== Expansão I — Chamas do Abismo (loja; entram no deck de quem compra) =====
- {n:"Sentinela de Bronze",t:"unidade",r:"comum",c:"Guerreiro",atk:2,def:4,set:"exp1",released:true,art:""},
- {n:"Bruxa das Cinzas",t:"unidade",r:"comum",c:"Mago",atk:3,def:2,fx:"cinzas",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK perde 1 ATK permanente.",set:"exp1",released:true,art:""},
- {n:"Duelista Veloz",t:"unidade",r:"especial",c:"Assassino",atk:4,def:3,fx:"compraDerrota",txt:"Ao derrotar uma Unidade: compre 1 carta.",set:"exp1",released:true,art:""},
- {n:"Golem de Obsidiana",t:"unidade",r:"especial",c:"Criatura",atk:3,def:6,set:"exp1",released:true,art:""},
- {n:"Fênix Renascida",t:"unidade",r:"lendaria",c:"Criatura",atk:6,def:4,fx:"fenix",txt:"Ao entrar/revelar: recupere 2 de vida e compre 1 carta.",set:"exp1",released:true,art:""},
- {n:"Chuva de Flechas",t:"magia",fx:"chuva",txt:"Magia — Todas as Unidades adversárias face pra cima perdem 1 ATK permanente.",set:"exp1",released:true,art:""},
- {n:"Pacto de Sangue",t:"magia",fx:"pacto",txt:"Magia — Perca 2 de vida e compre 2 cartas.",set:"exp1",released:true,art:""},
- {n:"Manto de Sombras",t:"armadilha",fx:"manto",txt:"Armadilha — Dano direto que você receberia vira 0.",set:"exp1",released:true,art:""},
+ {n:"Sentinela de Bronze",t:"unidade",r:"comum",c:"Guerreiro",atk:2,def:4,price:80,set:"exp1",released:true,art:""},
+ {n:"Bruxa das Cinzas",t:"unidade",r:"comum",c:"Mago",atk:3,def:2,price:90,fx:"cinzas",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK perde 1 ATK permanente.",set:"exp1",released:true,art:""},
+ {n:"Duelista Veloz",t:"unidade",r:"especial",c:"Assassino",atk:4,def:3,price:240,fx:"compraDerrota",txt:"Ao derrotar uma Unidade: compre 1 carta.",set:"exp1",released:true,art:""},
+ {n:"Golem de Obsidiana",t:"unidade",r:"especial",c:"Criatura",atk:3,def:6,price:260,set:"exp1",released:true,art:""},
+ {n:"Fênix Renascida",t:"unidade",r:"lendaria",c:"Criatura",atk:6,def:4,price:600,fx:"fenix",txt:"Ao entrar/revelar: recupere 2 de vida e compre 1 carta.",set:"exp1",released:true,art:""},
+ {n:"Chuva de Flechas",t:"magia",r:"especial",price:220,fx:"chuva",txt:"Magia — Todas as Unidades adversárias face pra cima perdem 1 ATK permanente.",set:"exp1",released:true,art:""},
+ {n:"Pacto de Sangue",t:"magia",r:"comum",price:130,fx:"pacto",txt:"Magia — Perca 2 de vida e compre 2 cartas.",set:"exp1",released:true,art:""},
+ {n:"Manto de Sombras",t:"armadilha",r:"especial",price:260,fx:"manto",txt:"Armadilha — Dano direto que você receberia vira 0.",set:"exp1",released:true,art:""},
+  // ===== Expansão II — Ecos de Mitorya (v16, loja; 52 cartas novas) =====
+  {n:"Escudeira do Amanhecer",t:"unidade",r:"comum",c:"Guerreiro",atk:1,def:4,price:90,fx:"classeDef",txt:"Ao entrar/revelar: se você tem outro Guerreiro em campo, +1 DEF permanente.",set:"exp2",released:true,art:""},
+  {n:"Piqueiro da Muralha",t:"unidade",r:"comum",c:"Guerreiro",atk:2,def:3,price:100,fx:"aliadoDef1",txt:"Ao entrar/revelar: outra Unidade sua +1 DEF permanente.",set:"exp2",released:true,art:""},
+  {n:"Recruta Valente",t:"unidade",r:"comum",c:"Guerreiro",atk:3,def:2,price:70,txt:"Sem efeito. Barato e direto.",set:"exp2",released:true,art:""},
+  {n:"Arqueira do Véu",t:"unidade",r:"comum",c:"Arqueiro",atk:2,def:2,price:90,fx:"cinzas",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK perde 1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Batedor das Copas",t:"unidade",r:"comum",c:"Arqueiro",atk:2,def:2,price:90,fx:"compraSeClasse",txt:"Ao entrar/revelar: se você tem outro Arqueiro em campo, compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Atiradora Precisa",t:"unidade",r:"comum",c:"Arqueiro",atk:4,def:1,price:100,fx:"elfica",txt:"Ao atacar Unidade oculta: +1 ATK nesse combate.",set:"exp2",released:true,art:""},
+  {n:"Adepta das Marés",t:"unidade",r:"comum",c:"Mago",atk:2,def:3,price:90,fx:"curaSeClasse",txt:"Ao entrar/revelar: se você tem outro Mago em campo, recupere 1 de vida.",set:"exp2",released:true,art:""},
+  {n:"Runista Menor",t:"unidade",r:"comum",c:"Mago",atk:1,def:3,price:80,fx:"ilusionista",txt:"Ao entrar/revelar: revele uma Armadilha adversária (continua armada).",set:"exp2",released:true,art:""},
+  {n:"Piromante Aprendiz",t:"unidade",r:"comum",c:"Mago",atk:3,def:1,price:90,fx:"cinzas",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK perde 1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Curandeira do Bosque",t:"unidade",r:"comum",c:"Mago",atk:2,def:2,price:100,fx:"cura1",txt:"Ao entrar/revelar: recupere 1 de vida.",set:"exp2",released:true,art:""},
+  {n:"Lâmina Silenciosa",t:"unidade",r:"comum",c:"Assassino",atk:3,def:1,price:110,fx:"compraDerrota",txt:"Ao derrotar uma Unidade: compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Saqueadora",t:"unidade",r:"comum",c:"Assassino",atk:2,def:2,price:90,fx:"aliadoAtkTemp",txt:"Ao entrar/revelar: outra Unidade sua +1 ATK neste turno.",set:"exp2",released:true,art:""},
+  {n:"Espião da Corte",t:"unidade",r:"comum",c:"Assassino",atk:1,def:3,price:80,fx:"ilusionista",txt:"Ao entrar/revelar: revele uma Armadilha adversária (continua armada).",set:"exp2",released:true,art:""},
+  {n:"Filhote de Grifo",t:"unidade",r:"comum",c:"Criatura",atk:2,def:3,price:90,fx:"lanceira",txt:"Ao entrar/revelar: revele uma Unidade sua oculta.",set:"exp2",released:true,art:""},
+  {n:"Tartaruga de Pedra",t:"unidade",r:"comum",c:"Criatura",atk:1,def:5,price:90,txt:"Sem efeito. Uma parede viva.",set:"exp2",released:true,art:""},
+  {n:"Raposa Espectral",t:"unidade",r:"comum",c:"Criatura",atk:3,def:2,price:100,fx:"classeAtk",txt:"Ao entrar/revelar: se você tem outra Criatura em campo, +1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Golem de Barro",t:"unidade",r:"comum",c:"Criatura",atk:2,def:4,price:90,txt:"Sem efeito.",set:"exp2",released:true,art:""},
+  {n:"Lanceiro do Rio",t:"unidade",r:"comum",c:"Guerreiro",atk:2,def:3,price:120,fx:"aliadoAtk1",txt:"Ao entrar/revelar: outra Unidade sua +1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Cavaleira do Eclipse",t:"unidade",r:"especial",c:"Guerreiro",atk:4,def:4,price:260,fx:"guardaClasse",txt:"Ao entrar/revelar: seus outros Guerreiros ganham +1 DEF permanente.",set:"exp2",released:true,art:""},
+  {n:"Mestre de Armas",t:"unidade",r:"especial",c:"Guerreiro",atk:5,def:3,price:280,fx:"aliadoAtk1",txt:"Ao entrar/revelar: outra Unidade sua +1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Arqueira da Lua",t:"unidade",r:"especial",c:"Arqueiro",atk:4,def:3,price:300,fx:"cacadora",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK perde 2 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Caçador de Dragões",t:"unidade",r:"especial",c:"Arqueiro",atk:4,def:3,price:240,fx:"vigiaDragao",txt:"Ao entrar/revelar: se o Dragão está EXPOSTO (1 de vida), compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Arquimaga das Cinzas",t:"unidade",r:"especial",c:"Mago",atk:4,def:4,price:320,fx:"enfraqueceTodos1",txt:"Ao entrar/revelar: todas as Unidades adversárias face pra cima perdem 1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Oráculo Cego",t:"unidade",r:"especial",c:"Mago",atk:2,def:5,price:260,fx:"azrael",txt:"Ao entrar/revelar: revela todas as ocultas do adversário.",set:"exp2",released:true,art:""},
+  {n:"Druida da Floresta",t:"unidade",r:"especial",c:"Mago",atk:3,def:4,price:300,fx:"druida",txt:"Ao entrar/revelar: recupere 1 de vida e compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Assassina Real",t:"unidade",r:"especial",c:"Assassino",atk:5,def:3,price:300,fx:"compraDerrota",txt:"Ao derrotar uma Unidade: compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Sombra Vingativa",t:"unidade",r:"especial",c:"Assassino",atk:4,def:2,price:280,fx:"compraDerrotaCura",txt:"Ao derrotar uma Unidade: compre 1 carta e recupere 1 de vida.",set:"exp2",released:true,art:""},
+  {n:"Hidra de Gelo",t:"unidade",r:"especial",c:"Criatura",atk:3,def:6,price:320,fx:"congelaEntrada",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK não pode atacar no próximo turno dela.",set:"exp2",released:true,art:""},
+  {n:"Grifo Ancião",t:"unidade",r:"especial",c:"Criatura",atk:5,def:4,price:300,fx:"aliadoDef1",txt:"Ao entrar/revelar: outra Unidade sua +1 DEF permanente.",set:"exp2",released:true,art:""},
+  {n:"Seraphina, Lâmina do Amanhecer",t:"unidade",r:"lendaria",c:"Guerreiro",atk:6,def:5,price:750,fx:"seraphina",txt:"Ao entrar/revelar: suas outras Unidades ganham +1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Kael, Arqueiro do Fim",t:"unidade",r:"lendaria",c:"Arqueiro",atk:7,def:3,price:800,fx:"kael",txt:"Ao entrar/revelar: a Unidade adversária de maior ATK perde 2 ATK permanente. Ao derrotar uma Unidade: compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Morgana, Rainha das Brumas",t:"unidade",r:"lendaria",c:"Mago",atk:5,def:6,price:850,fx:"morgana",txt:"Ao entrar/revelar: revela todas as ocultas do adversário e as Unidades dele face pra cima perdem 1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Noctis, Rei Assassino",t:"unidade",r:"lendaria",c:"Assassino",atk:7,def:4,price:900,fx:"noctis",txt:"Ao entrar/revelar: devolva uma Unidade adversária Especial ou Lendária à mão do dono.",set:"exp2",released:true,art:""},
+  {n:"Leviatã Ancestral",t:"unidade",r:"lendaria",c:"Criatura",atk:6,def:6,price:900,fx:"leviata",txt:"Ao entrar/revelar: recupere 2 de vida e outra Unidade sua +2 DEF permanente.",set:"exp2",released:true,art:""},
+  {n:"Fúria Controlada",t:"magia",r:"comum",price:120,fx:"golpe",txt:"Magia — Uma Unidade sua ganha +2 ATK neste turno.",set:"exp2",released:true,art:""},
+  {n:"Escudo de Runas",t:"magia",r:"comum",price:120,fx:"muralha",txt:"Magia — Uma Unidade sua ganha +2 DEF até o fim do turno do adversário.",set:"exp2",released:true,art:""},
+  {n:"Brisa Curativa",t:"magia",r:"comum",price:110,fx:"brisa",txt:"Magia — Recupere 2 de vida.",set:"exp2",released:true,art:""},
+  {n:"Olhar do Falcão",t:"magia",r:"comum",price:120,fx:"oraculo",txt:"Magia — Revele uma Unidade oculta ou Armadilha do adversário.",set:"exp2",released:true,art:""},
+  {n:"Golpe Devastador",t:"magia",r:"especial",price:260,fx:"golpe3",txt:"Magia — Uma Unidade sua ganha +3 ATK neste turno.",set:"exp2",released:true,art:""},
+  {n:"Muralha de Espinhos",t:"magia",r:"especial",price:240,fx:"muralha3",txt:"Magia — Uma Unidade sua ganha +3 DEF até o fim do turno do adversário.",set:"exp2",released:true,art:""},
+  {n:"Corrente de Gelo",t:"magia",r:"especial",price:280,fx:"congela",txt:"Magia — Uma Unidade adversária face pra cima não pode atacar no próximo turno dela.",set:"exp2",released:true,art:""},
+  {n:"Quebra da Bênção",t:"magia",r:"especial",price:320,fx:"quebraBencao",txt:"Magia — Resposta: o adversário perde a Bênção do Dragão e as Unidades dele face pra cima perdem 1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Chuva de Fogo",t:"magia",r:"lendaria",price:550,fx:"chuvaFogo",txt:"Magia — Todas as Unidades adversárias face pra cima perdem 2 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Renascimento",t:"magia",r:"lendaria",price:600,fx:"renascimento",txt:"Magia — Recupere 4 de vida e compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Rede Reforçada",t:"armadilha",r:"comum",price:130,fx:"rede",txt:"Armadilha — Adversário invoca face pra cima: ela entra oculta e não pode ser revelada no próximo turno dele.",set:"exp2",released:true,art:""},
+  {n:"Espinhos Venenosos",t:"armadilha",r:"comum",price:140,fx:"veneno",txt:"Armadilha — Sua Unidade derrotada: o atacante perde 2 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Alarme da Torre",t:"armadilha",r:"comum",price:130,fx:"alarme",txt:"Armadilha — Adversário invoca face pra cima: compre 1 carta.",set:"exp2",released:true,art:""},
+  {n:"Manto Espelhado",t:"armadilha",r:"especial",price:300,fx:"espelho",txt:"Armadilha — Dano direto que você receberia é refletido para o adversário.",set:"exp2",released:true,art:""},
+  {n:"Armadilha de Gelo",t:"armadilha",r:"especial",price:280,fx:"gelo",txt:"Armadilha — Uma Unidade adversária ataca: o ataque é anulado e ela perde 1 ATK permanente.",set:"exp2",released:true,art:""},
+  {n:"Último Desejo",t:"armadilha",r:"especial",price:260,fx:"suspiro2",txt:"Armadilha — Sua Unidade sacrificada: compre 2 cartas.",set:"exp2",released:true,art:""},
+  {n:"Contramagia",t:"armadilha",r:"lendaria",price:650,fx:"contramagia",txt:"Armadilha — Adversário usa uma Magia: ela é anulada.",set:"exp2",released:true,art:""},
+  {n:"Fosso Profundo",t:"armadilha",r:"lendaria",price:600,fx:"fossoProfundo",txt:"Armadilha — Especial ou Lendária adversária ataca: o ataque é anulado e ela perde 3 ATK permanente.",set:"exp2",released:true,art:""},
 ];
 DEFS.forEach(c=>{if(!c.set){c.set="base";c.released=true;}});
-const SETS={base:{n:"Deck base"},exp1:{n:"Expansão I — Chamas do Abismo"}};
+const SETS={base:{n:"Deck base",short:"BASE"},exp1:{n:"Expansão I — Chamas do Abismo",short:"EXPANSÃO I"},exp2:{n:"Expansão II — Ecos de Mitorya",short:"EXPANSÃO II"}};
 const EXPANSION_CARDS=DEFS.filter(c=>c.set!=="base"&&c.released);
-/* Deck base: mínimo completo e balanceado (30). 14 comuns (fodder/ritmo),
-   5 especiais (sacrifício 1), 1 lendária (sacrifício 2), 4 magias
-   (incl. respostas Correntes/Virada e Chamado), 3 armadilhas (incl. Fosso),
-   3 Golpe no Dragão. Reciclagem pelo fundo sustenta a partida. */
+/* Deck base v15 (32): 14 comuns, 5 especiais (sacrifício 1),
+   3 lendárias (sacrifício 2 — Leonora + Azrael + Bahamut, que já
+   existiam na coleção e agora entram no deck), 4 magias (incl.
+   respostas Correntes/Virada e Chamado), 3 armadilhas (incl. Fosso),
+   3 Golpe no Dragão. Mínimo do montador continua 30. */
 const BASE_DECK=["Soldada da Guarda","Escudeiro","Espadachim","Lanceira","Arqueira da Floresta","Caçador","Batedora","Aprendiz Arcana","Ilusionista","Iria, a Curandeira","Mercenária","Ladrão","Lobo Gigante","Caçadora de Titãs",
- "Capitã da Guarda","Cavaleiro Real","Arqueira Élfica","Feiticeira","Grifo Imperial","Rainha Leonora de Aço",
+ "Capitã da Guarda","Cavaleiro Real","Arqueira Élfica","Feiticeira","Grifo Imperial","Rainha Leonora de Aço","Azrael, Arquimago Supremo","Bahamut, Dragão Primordial",
  "Golpe Certeiro","Chamado do Dragão","Correntes do Abismo","Virada do Destino","Emboscada","Escudo Partido","Fosso de Espinhos","Golpe no Dragão","Golpe no Dragão","Golpe no Dragão"];
-const OPPONENT_EXPANSIONS=["Sentinela de Bronze","Bruxa das Cinzas","Duelista Veloz","Chuva de Flechas"];
+const OPPONENT_EXPANSIONS=["Sentinela de Bronze","Bruxa das Cinzas","Duelista Veloz","Chuva de Flechas","Arqueira do Véu","Cavaleira do Eclipse"];
 const DRAGONS=[
- {id:"carmesim",n:"Dragão Carmesim",txt:"Quem derrotar: compra 2 cartas e uma Unidade sua em campo ganha +3 ATK permanente."},
- {id:"esmeralda",n:"Dragão Esmeralda",txt:"Quem derrotar: compra 2 cartas e recupera 4 de vida."},
- {id:"celeste",n:"Dragão Celeste",txt:"Quem derrotar: compra 2 cartas e revela todas as ocultas do adversário (armadilhas reveladas vão ao fundo do baralho)."},
+ {id:"carmesim",n:"Dragão Carmesim",txt:"Quem der o golpe final: compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o seu time, inclusive quem entrar depois) e uma Unidade sua ganha +2 ATK permanente extra."},
+ {id:"esmeralda",n:"Dragão Esmeralda",txt:"Quem der o golpe final: compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o seu time, inclusive quem entrar depois) e recupera 3 de vida."},
+ {id:"celeste",n:"Dragão Celeste",txt:"Quem der o golpe final: compra 2 cartas, ganha a Bênção do Dragão (+1 ATK permanente para todo o seu time, inclusive quem entrar depois) e revela todas as ocultas do adversário (armadilhas reveladas vão ao fundo do baralho)."},
 ];
 const PHASES=["Compra","Invocação","Efeitos","Revelação","Ataque"];
 let uid=1;
@@ -1371,12 +1783,15 @@ function newGame(mode,rng,opts){
   const starter=opts.starter!==undefined?opts.starter:(rng()<0.5?0:1);
   const deckNames=deckOwner===0?playerDeck:opponentDeck;
   const deck=shuffle(buildDeck(deckNames),rng);
-  const dragon={...DRAGONS[Math.floor(rng()*3)],hp:5,alive:true};
-  G={mode,rng,deck,deckNames,playerDeck,opponentDeck,deckOwner,starter,dragon,turn:1,current:starter,phase:0,over:false,winner:null,
+  const cfg={life:opts.life||15,unitSlots:opts.unitSlots||4,trapSlots:opts.trapSlots||3,
+    dragonHp:opts.dragonHp||3,blessing:opts.blessing!==false,drawPerTurn:opts.drawPerTurn||1,pierce:opts.pierce||0,haste:!!opts.haste,extraCommon:opts.extraCommon!==undefined?opts.extraCommon:true};
+  const dragon={...DRAGONS[Math.floor(rng()*3)],hp:cfg.dragonHp,maxHp:cfg.dragonHp,alive:true};
+  G={mode,rng,matchId:opts.matchId||(mode+"-"+Date.now().toString(36)+"-"+Math.floor(rng()*1e12).toString(36)),surrenderedBy:null,deck,deckNames,playerDeck,opponentDeck,deckOwner,starter,dragon,cfg,turn:1,current:starter,phase:0,over:false,winner:null,
      summoned:false,effectUsed:false,firstTurnDone:false,log:[],minDeck:deck.length,deckEmpty:0,
      pendingDragonStrikes:[],strikeSeq:0,
-     players:[0,1].map(i=>({name:mode==="bot"?(i===0?"Você":"Robô"):("Jogador "+(i+1)),hp:20,hand:[],heldGolpes:[],units:[null,null,null],traps:[null,null]}))};
-  log("Partida nova. "+dragon.n+" no centro, com 5 de vida.");
+     players:[0,1].map(i=>({name:mode==="bot"?(i===0?"Você":"Robô"):("Jogador "+(i+1)),hp:cfg.life,hand:[],heldGolpes:[],dragonBlessing:false,
+       units:Array(cfg.unitSlots).fill(null),traps:Array(cfg.trapSlots).fill(null)}))};
+  log("Partida nova. "+dragon.n+" no centro, com "+cfg.dragonHp+" de vida. Vida dos jogadores: "+cfg.life+". Campo: "+cfg.unitSlots+" Unidades + "+cfg.trapSlots+" Efeitos/armadilhas.");
   log("Moeda: deck sorteado = "+(deckOwner===0?(mode==="bot"?"seu deck":"deck do Jogador 1"):(mode==="bot"?"deck do adversário":"deck do Jogador 2"))+" ("+deckNames.length+" cartas). Quem começa: "+G.players[starter].name+".");
   for(let i=0;i<5;i++){drawInitial(0);drawInitial(1);}
   drawInitial(opp(starter));
@@ -1412,6 +1827,7 @@ function damageDragon(p){
   if(!G.dragon.alive||G.over)return;
   G.dragon.hp--;
   log(G.dragon.n+" está com "+Math.max(0,G.dragon.hp)+" de vida.");
+  if(G.dragon.hp===1)log("⚠ "+G.dragon.n+" EXPOSTO, com 1 de vida! O próximo golpe final leva a Bênção do Dragão — Golpe guardado é público: conteste no seu turno antes que ele acerte.");
   if(G.dragon.hp>0)return;
   G.dragon.alive=false;
   log(P(p).name+" derrotou o "+G.dragon.n+"!");
@@ -1419,11 +1835,16 @@ function damageDragon(p){
   G.deck=G.deck.filter(c=>c.t!=="golpe");
   G.players.forEach(pl=>pl.hand=pl.hand.filter(c=>c.t!=="golpe"));
   drawCards(p,2,"recompensa do Dragão");
+  if(!G.cfg||G.cfg.blessing){
+    P(p).dragonBlessing=true;
+    P(p).units.forEach(u=>{if(u)u.permAtk=(u.permAtk||0)+1;});
+    log("✦ Bênção do Dragão: todo o time de "+P(p).name+" ganhou +1 ATK permanente (quem entrar depois também).");
+  }
   if(G.dragon.id==="carmesim"){
-    const u=P(p).units.find(Boolean);
-    if(u){u.permAtk=(u.permAtk||0)+3;log(u.n+" ganhou +3 ATK permanente.");}
-    else log("Sem Unidade em campo: só as 2 cartas.");
-  }else if(G.dragon.id==="esmeralda"){P(p).hp+=4;log(P(p).name+" recuperou 4 de vida ("+P(p).hp+").");}
+    const u=P(p).units.filter(Boolean).sort((a,b)=>atkOf(b)-atkOf(a))[0];
+    if(u){u.permAtk=(u.permAtk||0)+2;log(u.n+" ganhou +2 ATK permanente extra.");}
+    else log("Sem Unidade em campo para o bônus extra do Carmesim.");
+  }else if(G.dragon.id==="esmeralda"){P(p).hp+=3;log(P(p).name+" recuperou 3 de vida ("+P(p).hp+").");}
   else if(G.dragon.id==="celeste"){revealAllHidden(opp(p),true);}
 }
 function revealAllHidden(p,discardTraps){
@@ -1454,18 +1875,23 @@ function resolveHeldGolpes(p){
 function beginTurn(first){
   const p=G.current;
   resolveHeldGolpes(p);
-  G.phase=0;G.summoned=false;G.effectUsed=false;
+  G.phase=0;G.summoned=false;G.summonCount=0;G.summonedNonCommon=false;G.effectUsed=false;
   P(p).units.forEach(u=>{if(u){u.attacked=false;u.justSummoned=false;u.revealedVoluntary=false;}});
   log("— Turno de "+P(p).name+" —");
   if(first&&!G.firstTurnDone){log(P(p).name+" não compra no primeiríssimo turno.");}
-  else drawCards(p,1,"compra do turno");
+  else drawCards(p,(G.cfg&&G.cfg.drawPerTurn)||1,"compra do turno");
   G.firstTurnDone=true;
   G.phase=1;
 }
 function sacrificeCost(card){return card.r==="especial"?1:card.r==="lendaria"?2:0;}
 function eligibleSacrifices(p){return P(p).units.map((u,i)=>u&&u.faceUp&&!u.justSummoned?i:-1).filter(i=>i>=0);}
 function canSummon(p,card){
-  if(G.summoned||G.phase!==1)return false;
+  if(G.phase!==1)return false;
+  if(G.cfg&&G.cfg.extraCommon){
+    const count=G.summonCount||0;
+    if(count>=(G.cfg.extraCommon==="unlimited"?99:2))return false;
+    if(count===1&&G.summonedNonCommon&&card.r!=="comum")return false;
+  }else if(G.summoned)return false;
   const free=P(p).units.filter(u=>!u).length;
   const cost=sacrificeCost(card);
   return eligibleSacrifices(p).length>=cost && (free+cost)>0;
@@ -1479,18 +1905,18 @@ function summon(p,handIdx,faceUp,sacIdxs){
   sacIdxs.forEach(i=>{
     const s=P(p).units[i];P(p).units[i]=null;G.deck.push(s);
     log(P(p).name+" sacrificou "+s.n+".");
-    triggerTrap(p,"suspiro");
+    triggerTrap(p,"suspiro");triggerTrap(p,"suspiro2");
   });
   P(p).hand.splice(handIdx,1);
   const slot=P(p).units.findIndex(u=>!u);
-  const u={...card,faceUp,justSummoned:true,attacked:false,revealedVoluntary:false,permAtk:0,permDef:0,tempAtk:0,tempDef:0,entryDone:false,lockReveal:false};
-  P(p).units[slot]=u;G.summoned=true;
+  const u={...card,faceUp,justSummoned:true,attacked:false,revealedVoluntary:false,permAtk:P(p).dragonBlessing?1:0,permDef:0,tempAtk:0,tempDef:0,entryDone:false,lockReveal:false};
+  P(p).units[slot]=u;G.summoned=true;G.summonCount=(G.summonCount||0)+1;if(card.r!=="comum")G.summonedNonCommon=true;
   if(typeof missionProgress==="function"&&typeof S!=="undefined"&&S&&G.mode!=="2p"&&p===(G.mode==="online"?viewer():0)){missionProgress("invocar5");missionProgress("invocar10");}
   log(P(p).name+" invocou "+(faceUp?u.n:"uma Unidade oculta")+".");
   if(faceUp){
     const t=triggerTrap(opp(p),"rede");
     if(t){u.faceUp=false;u.lockReveal=true;log("Rede de Caça! "+u.n+" entrou oculta e não pode ser revelada no próximo turno.");}
-    else entryEffect(p,slot);
+    else{entryEffect(p,slot);triggerTrap(opp(p),"alarme");}
   }
   return true;
 }
@@ -1521,6 +1947,42 @@ function entryEffect(p,slot){
     case "cacadora":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
       if(foes.length){foes[0].permAtk=(foes[0].permAtk||0)-2;log("Caçadora de Titãs: "+foes[0].n+" perdeu 2 ATK permanente (agora "+atkOf(foes[0])+").");}
       else log("Caçadora de Titãs: nenhuma Unidade adversária face pra cima para enfraquecer.");break;}
+    case "classeDef":{const has=P(p).units.some((x,i)=>x&&i!==slot&&x.faceUp&&x.c===u.c);
+      if(has){u.permDef=(u.permDef||0)+1;log(u.n+": sinergia de classe, +1 DEF permanente.");}break;}
+    case "classeAtk":{const has=P(p).units.some((x,i)=>x&&i!==slot&&x.faceUp&&x.c===u.c);
+      if(has){u.permAtk=(u.permAtk||0)+1;log(u.n+": sinergia de classe, +1 ATK permanente.");}break;}
+    case "compraSeClasse":{const has=P(p).units.some((x,i)=>x&&i!==slot&&x.faceUp&&x.c===u.c);
+      if(has){log(u.n+": sinergia de classe, compra 1 carta.");drawCards(p,1,u.n);}break;}
+    case "curaSeClasse":{const has=P(p).units.some((x,i)=>x&&i!==slot&&x.faceUp&&x.c===u.c);
+      if(has){P(p).hp+=1;log(u.n+": sinergia de classe, +1 de vida ("+P(p).hp+").");}break;}
+    case "aliadoDef1":if(others.length){const t=P(p).units[others[0]];t.permDef=(t.permDef||0)+1;log(u.n+": "+t.n+" +1 DEF permanente.");}break;
+    case "aliadoAtk1":if(others.length){const t=P(p).units[others[0]];t.permAtk=(t.permAtk||0)+1;log(u.n+": "+t.n+" +1 ATK permanente.");}break;
+    case "aliadoAtkTemp":if(others.length){const t=P(p).units[others[0]];t.tempAtk=(t.tempAtk||0)+1;log(u.n+": "+t.n+" +1 ATK neste turno.");}break;
+    case "guardaClasse":{let n=0;P(p).units.forEach((x,i)=>{if(x&&i!==slot&&x.faceUp&&x.c===u.c){x.permDef=(x.permDef||0)+1;n++;}});
+      log(u.n+": "+n+" Guerreiro(s) aliado(s) +1 DEF permanente.");break;}
+    case "seraphina":{let n=0;others.forEach(i=>{P(p).units[i].permAtk=(P(p).units[i].permAtk||0)+1;n++;});
+      log(u.n+": "+n+" Unidade(s) aliada(s) +1 ATK permanente.");break;}
+    case "enfraqueceTodos1":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);
+      foes.forEach(x=>x.permAtk=(x.permAtk||0)-1);
+      log(u.n+": "+foes.length+" Unidade(s) adversária(s) perderam 1 ATK permanente.");break;}
+    case "vigiaDragao":if(G.dragon.alive&&G.dragon.hp===1){log(u.n+": o Dragão está EXPOSTO, compra 1 carta.");drawCards(p,1,u.n);}break;
+    case "druida":P(p).hp+=1;log(u.n+": +1 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,u.n);break;
+    case "congelaEntrada":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
+      if(foes.length){foes[0].noAttack=1;log(u.n+": "+foes[0].n+" não pode atacar no próximo turno dela.");}break;}
+    case "kael":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp).sort((a,b)=>atkOf(b)-atkOf(a));
+      if(foes.length){foes[0].permAtk=(foes[0].permAtk||0)-2;log(u.n+": "+foes[0].n+" perdeu 2 ATK permanente (agora "+atkOf(foes[0])+").");}
+      else log(u.n+": nenhuma Unidade adversária face pra cima para enfraquecer.");break;}
+    case "morgana":{log(u.n+" revela todas as ocultas do adversário.");revealAllHidden(opp(p),false);
+      const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);foes.forEach(x=>x.permAtk=(x.permAtk||0)-1);
+      log(u.n+": "+foes.length+" Unidade(s) adversária(s) perderam 1 ATK permanente.");break;}
+    case "noctis":{const cand=P(opp(p)).units.map((x,i)=>({x,i})).filter(y=>y.x&&y.x.faceUp&&(y.x.r==="especial"||y.x.r==="lendaria"))
+        .sort((a,b)=>(atkOf(b.x)+defOf(b.x))-(atkOf(a.x)+defOf(a.x)));
+      if(cand.length){const i=cand[0].i,back={...P(opp(p)).units[i]};P(opp(p)).units[i]=null;
+        ["faceUp","justSummoned","attacked","permAtk","permDef","tempAtk","tempDef","entryDone","lockReveal","revealedVoluntary","noAttack"].forEach(k=>delete back[k]);
+        P(opp(p)).hand.push(back);log(u.n+": "+back.n+" voltou à mão de "+P(opp(p)).name+".");}
+      else log(u.n+": nenhuma Especial/Lendária adversária para devolver.");break;}
+    case "leviata":P(p).hp+=2;log(u.n+": +2 de vida ("+P(p).hp+").");
+      if(others.length){const t=P(p).units[others[0]];t.permDef=(t.permDef||0)+2;log(u.n+": "+t.n+" +2 DEF permanente.");}break;
   }
 }
 function triggerTrap(owner,fx){
@@ -1529,6 +1991,8 @@ function triggerTrap(owner,fx){
   const t=P(owner).traps[i];P(owner).traps[i]=null;G.deck.push(t);
   log("Armadilha de "+P(owner).name+" ativou: "+t.n+"!");
   if(fx==="suspiro")drawCards(owner,1,"Último Suspiro");
+  if(fx==="suspiro2")drawCards(owner,2,"Último Desejo");
+  if(fx==="alarme")drawCards(owner,1,"Alarme da Torre");
   return t;
 }
 function playEffect(p,handIdx,target){
@@ -1543,11 +2007,15 @@ function playEffect(p,handIdx,target){
     return true;
   }
   if(card.t!=="magia")return false;
-  const needOwn=["golpe","muralha","troca"].includes(card.fx);
+  const needOwn=["golpe","muralha","troca","golpe3","muralha3"].includes(card.fx);
   if(needOwn&&!(target&&target.side===p&&P(p).units[target.slot]))return false;
   if(card.fx==="correntes"){
     const u=target&&target.side===opp(p)?P(opp(p)).units[target.slot]:null;
     if(!(u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria")))return false;
+  }
+  if(card.fx==="congela"){
+    const u=target&&target.side===opp(p)?P(opp(p)).units[target.slot]:null;
+    if(!(u&&u.faceUp))return false;
   }
   if(card.fx==="oraculo"){
     const ok=target&&target.side===opp(p)&&((target.kind==="unit"&&P(opp(p)).units[target.slot]&&!P(opp(p)).units[target.slot].faceUp)||(target.kind==="trap"&&P(opp(p)).traps[target.slot]&&!P(opp(p)).traps[target.slot].revealed));
@@ -1555,6 +2023,10 @@ function playEffect(p,handIdx,target){
   }
   P(p).hand.splice(handIdx,1);G.effectUsed=true;
   log(P(p).name+" usou "+card.n+".");
+  if(triggerTrap(opp(p),"contramagia")){
+    log("Contramagia anulou "+card.n+"!");
+    G.deck.push(card);checkEnd();return true;
+  }
   switch(card.fx){
     case "golpe":{const u=P(p).units[target.slot];u.tempAtk=(u.tempAtk||0)+2;log(u.n+" +2 ATK neste turno.");break;}
     case "muralha":{const u=P(p).units[target.slot];u.tempDef=(u.tempDef||0)+2;u.tempDefUntil=G.turn+1;log(u.n+" +2 DEF até o fim do turno do adversário.");break;}
@@ -1576,6 +2048,17 @@ function playEffect(p,handIdx,target){
       foes.forEach(x=>x.permAtk=(x.permAtk||0)-1);
       log(foes.length?"Chuva de Flechas: "+foes.length+" Unidade(s) adversária(s) perderam 1 ATK permanente.":"Chuva de Flechas: nenhuma Unidade adversária face pra cima.");break;}
     case "pacto":P(p).hp-=2;log("Pacto de Sangue: "+P(p).name+" perdeu 2 de vida ("+P(p).hp+") e compra 2 cartas.");drawCards(p,2,"Pacto de Sangue");break;
+    case "golpe3":{const u=P(p).units[target.slot];u.tempAtk=(u.tempAtk||0)+3;log(u.n+" +3 ATK neste turno.");break;}
+    case "muralha3":{const u=P(p).units[target.slot];u.tempDef=(u.tempDef||0)+3;u.tempDefUntil=G.turn+1;log(u.n+" +3 DEF até o fim do turno do adversário.");break;}
+    case "brisa":P(p).hp+=2;log(P(p).name+" recuperou 2 de vida ("+P(p).hp+").");break;
+    case "congela":{const u=P(opp(p)).units[target.slot];u.noAttack=1;log(u.n+" não pode atacar no próximo turno dela.");break;}
+    case "quebraBencao":{const had=P(opp(p)).dragonBlessing;P(opp(p)).dragonBlessing=false;
+      const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);foes.forEach(x=>x.permAtk=(x.permAtk||0)-1);
+      log("Quebra da Bênção: "+(had?P(opp(p)).name+" perdeu a Bênção do Dragão. ":"")+foes.length+" Unidade(s) adversária(s) perderam 1 ATK permanente.");break;}
+    case "chuvaFogo":{const foes=P(opp(p)).units.filter(x=>x&&x.faceUp);
+      foes.forEach(x=>x.permAtk=(x.permAtk||0)-2);
+      log(foes.length?"Chuva de Fogo: "+foes.length+" Unidade(s) adversária(s) perderam 2 ATK permanente.":"Chuva de Fogo: nenhuma Unidade adversária face pra cima.");break;}
+    case "renascimento":P(p).hp+=4;log(P(p).name+" recuperou 4 de vida ("+P(p).hp+") e compra 1 carta.");drawCards(p,1,"Renascimento");break;
     case "chamado":
       if(G.dragon.alive){log("Chamado do Dragão: 1 de dano no Dragão.");damageDragon(p);}
       else drawCards(p,1,"Chamado do Dragão");
@@ -1595,7 +2078,7 @@ function revealUnit(p,slot,voluntary){
   entryEffect(p,slot);
   return true;
 }
-function eligibleAttacker(u){return u&&u.faceUp&&!u.justSummoned&&!u.revealedVoluntary&&!u.attacked;}
+function eligibleAttacker(u){return u&&u.faceUp&&(!u.justSummoned||(G.cfg&&G.cfg.haste))&&!u.revealedVoluntary&&!u.attacked&&!(u.noAttack>0);}
 function attack(p,slot,targetSlot){
   const u=P(p).units[slot];
   if(G.phase!==4||!eligibleAttacker(u))return false;
@@ -1603,8 +2086,11 @@ function attack(p,slot,targetSlot){
   if(targetSlot==="direct"){
     if(P(o).units.some(Boolean))return false;
     u.attacked=true;
+    if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fossoProfundo")){u.permAtk=(u.permAtk||0)-3;log("Fosso Profundo anulou o ataque de "+u.n+", que perdeu 3 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
     if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fosso")){u.permAtk=(u.permAtk||0)-2;log("Fosso de Espinhos anulou o ataque de "+u.n+", que perdeu 2 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
+    if(triggerTrap(o,"gelo")){u.permAtk=(u.permAtk||0)-1;log("Armadilha de Gelo anulou o ataque de "+u.n+", que perdeu 1 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
     let dmg=atkOf(u);
+    if(triggerTrap(o,"espelho")){P(p).hp-=dmg;log("Manto Espelhado refletiu o dano direto: "+P(p).name+" perdeu "+dmg+" de vida ("+P(p).hp+").");checkEnd();return true;}
     if(triggerTrap(o,"manto"))dmg=0;
     else if(triggerTrap(o,"escudo"))dmg=1;
     P(o).hp-=dmg;
@@ -1614,7 +2100,9 @@ function attack(p,slot,targetSlot){
   const d=P(o).units[targetSlot];
   if(!d)return false;
   u.attacked=true;
+  if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fossoProfundo")){u.permAtk=(u.permAtk||0)-3;log("Fosso Profundo anulou o ataque de "+u.n+", que perdeu 3 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
   if((u.r==="especial"||u.r==="lendaria")&&triggerTrap(o,"fosso")){u.permAtk=(u.permAtk||0)-2;log("Fosso de Espinhos anulou o ataque de "+u.n+", que perdeu 2 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
+  if(triggerTrap(o,"gelo")){u.permAtk=(u.permAtk||0)-1;log("Armadilha de Gelo anulou o ataque de "+u.n+", que perdeu 1 ATK permanente (agora "+atkOf(u)+").");checkEnd();return true;}
   let bonus=0;
   if(!d.faceUp){
     d.faceUp=true;log("A Unidade oculta era "+d.n+"!");
@@ -1625,10 +2113,12 @@ function attack(p,slot,targetSlot){
   log(u.n+" (ATK "+A+") atacou "+d.n+" (DEF "+D+").");
   if(A>D){
     P(o).units[targetSlot]=null;G.deck.push(d);
-    const dmg=A-D;P(o).hp-=dmg;
+    const dmg=(A-D)+((G.cfg&&G.cfg.pierce)||0);P(o).hp-=dmg;
     log(d.n+" foi derrotada. "+P(o).name+" perdeu "+dmg+" de vida ("+P(o).hp+").");
     if(triggerTrap(o,"espinhos"))damagePlayer(p,2,"Espinhos");
-    if(u.fx==="compraDerrota"&&P(p).units[slot]===u){log(u.n+": compra 1 carta.");drawCards(p,1,u.n);}
+    if(P(p).units[slot]===u&&triggerTrap(o,"veneno")){u.permAtk=(u.permAtk||0)-2;log("Espinhos Venenosos: "+u.n+" perdeu 2 ATK permanente (agora "+atkOf(u)+").");}
+    if((u.fx==="compraDerrota"||u.fx==="kael")&&P(p).units[slot]===u){log(u.n+": compra 1 carta.");drawCards(p,1,u.n);}
+    if(u.fx==="compraDerrotaCura"&&P(p).units[slot]===u){P(p).hp+=1;log(u.n+": compra 1 carta e +1 de vida ("+P(p).hp+").");drawCards(p,1,u.n);}
   }else if(A===D){
     P(o).units[targetSlot]=null;G.deck.push(d);
     P(p).units[slot]=null;G.deck.push(u);
@@ -1651,7 +2141,7 @@ function checkEnd(){
 function endTurn(discardIdxs){
   const p=G.current;
   G.players.forEach(pl=>pl.units.forEach(u=>{if(u){u.tempAtk=0;if(u.tempDefUntil!==undefined&&u.tempDefUntil<=G.turn){u.tempDef=0;}}}));
-  P(p).units.forEach(u=>{if(u)u.lockReveal=false;});
+  P(p).units.forEach(u=>{if(u){u.lockReveal=false;if(u.noAttack>0)u.noAttack--;}});
   let excess=P(p).hand.length-7;
   if(excess>0){
     const idxs=(discardIdxs&&discardIdxs.length?discardIdxs:P(p).hand.map((_,i)=>i).slice(-excess)).slice(0,excess).sort((a,b)=>b-a);
@@ -1660,35 +2150,59 @@ function endTurn(discardIdxs){
   G.current=opp(p);G.turn++;
   if(!G.over)beginTurn(false);
 }
+
+function botEffectPlan(p,c){
+  const o=opp(p);
+  if(c.t==="armadilha")return {doIt:true,target:null};
+  if(c.fx==="sopro"&&P(p).hp<=9)return {doIt:true};
+  if(c.fx==="brisa"&&P(p).hp<=11)return {doIt:true};
+  if(c.fx==="renascimento"&&(P(p).hp<=11||P(p).hand.length<=3))return {doIt:true};
+  if(c.fx==="chamado")return {doIt:true};
+  if(c.fx==="golpe"||c.fx==="golpe3"){const s=P(p).units.findIndex(u=>eligibleAttacker(u));if(s>=0)return {doIt:true,target:{side:p,kind:"unit",slot:s}};}
+  if(c.fx==="muralha"||c.fx==="muralha3"){const cand=P(p).units.map((u,s)=>({u,s})).filter(x=>x.u&&x.u.faceUp).sort((a,b)=>defOf(a.u)-defOf(b.u));
+    if(cand.length&&P(o).units.some(u=>u&&u.faceUp))return {doIt:true,target:{side:p,kind:"unit",slot:cand[0].s}};}
+  if(c.fx==="troca"){const cand=P(p).units.map((u,s)=>({u,s})).filter(x=>x.u).sort((a,b)=>(atkOf(a.u)+defOf(a.u))-(atkOf(b.u)+defOf(b.u)));
+    if(cand.length&&P(p).hand.length<=3)return {doIt:true,target:{side:p,kind:"unit",slot:cand[0].s}};}
+  if(c.fx==="oraculo"){const s=P(o).units.findIndex(u=>u&&!u.faceUp);if(s>=0)return {doIt:true,target:{side:o,kind:"unit",slot:s}};}
+  if(c.fx==="correntes"){const cand=P(o).units.map((u,s)=>({u,s})).filter(x=>x.u&&x.u.faceUp&&(x.u.r==="especial"||x.u.r==="lendaria")).sort((a,b)=>(atkOf(b.u)+defOf(b.u))-(atkOf(a.u)+defOf(a.u)));
+    if(cand.length)return {doIt:true,target:{side:o,kind:"unit",slot:cand[0].s}};}
+  if(c.fx==="congela"){const cand=P(o).units.map((u,s)=>({u,s})).filter(x=>x.u&&x.u.faceUp&&!(x.u.noAttack>0)).sort((a,b)=>atkOf(b.u)-atkOf(a.u));
+    if(cand.length&&atkOf(cand[0].u)>=4)return {doIt:true,target:{side:o,kind:"unit",slot:cand[0].s}};}
+  if(c.fx==="virada"){const oppBig=P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));const myBig=P(p).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
+    if((oppBig&&!myBig)||P(p).hp<P(o).hp||P(p).hand.length<=2)return {doIt:true};}
+  if(c.fx==="chuva"&&P(o).units.filter(u=>u&&u.faceUp).length>=2)return {doIt:true};
+  if(c.fx==="chuvaFogo"&&(P(o).units.filter(u=>u&&u.faceUp).length>=2||P(o).units.some(u=>u&&u.faceUp&&atkOf(u)>=6)))return {doIt:true};
+  if(c.fx==="quebraBencao"&&(P(o).dragonBlessing||P(o).units.filter(u=>u&&u.faceUp).length>=2))return {doIt:true};
+  if(c.fx==="pacto"&&P(p).hp>6&&P(p).hand.length<=4)return {doIt:true};
+  return {doIt:false};
+}
 function botTakeTurn(){
   const p=G.current,o=opp(p);
   const oppBigNow=P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
   const units=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
     .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
-  if(units.length){
-    const {c,i}=units[0];
+  let guardSummon=0;
+  while(guardSummon++<5){
+    const cand=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
+      .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
+    if(!cand.length)break;
+    const {c,i}=cand[0];
     const sac=eligibleSacrifices(p).sort((a,b)=>(atkOf(P(p).units[a])+defOf(P(p).units[a]))-(atkOf(P(p).units[b])+defOf(P(p).units[b]))).slice(0,sacrificeCost(c));
     const bluff=c.r==="comum"&&!["cacadora","cinzas"].includes(c.fx)&&G.rng()<0.35;
-    summon(p,i,!bluff,sac);
+    if(!summon(p,i,!bluff,sac))break;
+    if(!(G.cfg&&G.cfg.extraCommon))break;
   }
   G.phase=2;
   const eff=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="magia"||x.c.t==="armadilha");
   for(const {c,i} of eff){
     if(G.effectUsed)break;
-    if(c.t==="armadilha"){playEffect(p,i);break;}
-    if(c.fx==="sopro"&&P(p).hp<=12){playEffect(p,i);break;}
-    if(c.fx==="chamado"){playEffect(p,i);break;}
-    if(c.fx==="golpe"){const s=P(p).units.findIndex(u=>eligibleAttacker(u));if(s>=0){playEffect(p,i,{side:p,kind:"unit",slot:s});break;}}
-    if(c.fx==="oraculo"){const s=P(o).units.findIndex(u=>u&&!u.faceUp);if(s>=0){playEffect(p,i,{side:o,kind:"unit",slot:s});break;}}
-    if(c.fx==="correntes"){const cand=P(o).units.map((u,s)=>({u,s})).filter(x=>x.u&&x.u.faceUp&&(x.u.r==="especial"||x.u.r==="lendaria")).sort((a,b)=>(atkOf(b.u)+defOf(b.u))-(atkOf(a.u)+defOf(a.u)));if(cand.length){playEffect(p,i,{side:o,kind:"unit",slot:cand[0].s});break;}}
-    if(c.fx==="virada"){const oppBig=P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));const myBig=P(p).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));if((oppBig&&!myBig)||P(p).hp<P(o).hp||P(p).hand.length<=2){playEffect(p,i);break;}}
-    if(c.fx==="chuva"&&P(o).units.filter(u=>u&&u.faceUp).length>=2){playEffect(p,i);break;}
-    if(c.fx==="pacto"&&P(p).hp>8&&P(p).hand.length<=4){playEffect(p,i);break;}
+    const plan=botEffectPlan(p,c);
+    if(plan.doIt){playEffect(p,i,plan.target||undefined);break;}
   }
   G.phase=3;
   P(p).units.forEach((u,s)=>{if(u&&!u.faceUp&&!u.lockReveal&&G.rng()<0.6)revealUnit(p,s,true);});
   G.phase=4;
-  for(let s=0;s<3;s++){
+  for(let s=0;s<P(p).units.length;s++){
     if(G.over)break;
     const u=P(p).units[s];
     if(!eligibleAttacker(u))continue;
@@ -1761,15 +2275,14 @@ function cardBack(label,onclick,opts){
 }
 function viewer(){return G.mode==="online"?(typeof ON!=="undefined"?ON.myIndex:0):G.mode==="bot"?0:G.current;}
 function lifePanel(p,title){
-  const pl=P(p),pct=Math.max(0,Math.min(100,pl.hp/20*100));
+  const pl=P(p),maxHp=(G.cfg&&G.cfg.life)||15,pct=Math.max(0,Math.min(100,pl.hp/maxHp*100));
   const mine=p===viewer();
   const face=mine&&S?avatarInnerHTML(S.avatarPhoto,S.avatar)
     :(G.mode==="online"&&typeof ON!=="undefined"&&ON.oppAvatar?avatarInnerHTML(ON.oppAvatarPhoto,ON.oppAvatar):(mine?"🧙":"👹"));
   return `<div class="life" data-panel="${p}"><div class="avatar">${face}</div>
     <div class="who"><div class="lbl">${title}</div><div class="name">${pl.name}</div>
-    <div class="sub"><span class="lvl">Nv. ${p===viewer()&&S?levelOf():(p===viewer()?14:12)}</span>
-    <span class="handcount">🂠 ${pl.hand.length} na mão</span>${pl.heldGolpes&&pl.heldGolpes.length?`<span class="heldgolpe" title="Golpe guardado: acerta no começo do turno">🔥 Golpe guardado ×${pl.heldGolpes.length}</span>`:""}</div></div>
-    <div class="hpbox"><div class="hpnum"><span class="heart">♥</span> ${Math.max(0,pl.hp)}<small>/20</small></div>
+    <div class="sub"><span class="handcount">🂠 ${pl.hand.length} na mão</span>${pl.heldGolpes&&pl.heldGolpes.length?`<span class="heldgolpe" title="Golpe guardado (público): acerta no começo do turno dele — conteste o Dragão antes">🔥 Golpe guardado ×${pl.heldGolpes.length}</span>`:""}${pl.dragonBlessing?`<span class="heldgolpe" title="Bênção do Dragão: time com +1 ATK permanente">✦ Bênção</span>`:""}</div></div>
+    <div class="hpbox"><div class="hpnum"><span class="heart">♥</span> ${Math.max(0,pl.hp)}<small>/${maxHp}</small></div>
     <div class="lifebar ${pl.hp<=6?"low":""}"><i style="width:${pct}%"></i></div></div></div>`;
 }
 function unitSlot(p,s,v){
@@ -1780,11 +2293,12 @@ function unitSlot(p,s,v){
   if(!u.faceUp)
     return `<div class="slot">${cardBack(mine?"Sua oculta":"Unidade oculta",`clickUnit(${p},${s})`,
       {playable:isPlayableUnit(p,s),targetable:isTargetableUnit(p,s),extraCls:flipCls,data:`data-unit="${p}-${s}"`})}</div>`;
-  const extra=[u.justSummoned?"chegou agora":"",u.attacked?"já atacou":""].filter(Boolean).join(" · ");
+  const extra=[u.justSummoned?"chegou agora":"",u.attacked?"já atacou":"",u.noAttack>0?"congelada":""].filter(Boolean).join(" · ");
+  const tributable=!!(typeof tributeFlow!=="undefined"&&tributeFlow&&mine&&tributeFlow.eligible.includes(s));
   return `<div class="slot">${cardFace(u,{atk:atkOf(u),def:defOf(u),
     sel:sel&&sel.kind==="attacker"&&sel.idx===s&&mine,
     sac:sacSel.includes(s)&&mine,playable:isPlayableUnit(p,s),targetable:isTargetableUnit(p,s),
-    extraCls:flipCls,data:`data-unit="${p}-${s}"`,onclick:`clickUnit(${p},${s})`})}
+    extraCls:flipCls+(tributable?" tributable":""),data:`data-unit="${p}-${s}"`,onclick:`clickUnit(${p},${s})`})}
     ${extra?`<div class="sub">${extra}</div>`:""}</div>`;
 }
 function trapSlot(p,s,v){
@@ -1804,7 +2318,7 @@ function fanHTML(cards,renderFn){
   }).join("");
 }
 function markersHTML(){
-  return `<div class="markers">${[0,1,2,3,4].map(i=>`<i class="${G.dragon.alive&&i<G.dragon.hp?"on":""}"></i>`).join("")}</div>`;
+  return `<div class="markers">${Array.from({length:G.dragon.maxHp||3},(_,i)=>`<i class="${G.dragon.alive&&i<G.dragon.hp?"on":""}"></i>`).join("")}</div>`;
 }
 function renderDragon(){
   const d=G.dragon,box=$("dragonBox");
@@ -1813,16 +2327,19 @@ function renderDragon(){
     <div class="dragonart">${DRAGON_SVG}${typeof artImgHTML==="function"?artImgHTML("dragao-"+d.id,"Arte de "+d.n):""}</div>
     <div class="dragonmeta"><div class="dsub">Dragão neutro</div>
     <div class="dname">${d.n}</div>${markersHTML()}
-    <div class="dsub" style="margin-top:4px">${d.alive?d.hp+" de 5 de vida":"Derrotado"}</div></div></div>
+    <div class="dsub" style="margin-top:4px">${d.alive?d.hp+" de "+(d.maxHp||3)+" de vida":"Derrotado"}</div></div></div>
     <div class="dragonfx">${d.txt}</div>`;
-  $("dragonStrip").innerHTML=`<div class="dragonchip" onclick="showDragon()" title="Ver o Dragão">
-    <span class="dic">${DRAGON_SVG}</span>
-    <strong>${d.alive?d.n:d.n+" derrotado"}</strong>${markersHTML()}</div>`;
+  $("dragonStrip").innerHTML=`<button class="dragonpedestal ${d.alive?"":"dead"} ${d.alive&&d.hp===1?"exposed":""}" onclick="showDragon()" title="Ver o Dragão e a recompensa" aria-label="${d.n}">
+    <span class="pedestal-circle">${DRAGON_SVG}${typeof artImgHTML==="function"?artImgHTML("dragao-"+d.id,"Arte de "+d.n):""}</span>
+    <span class="pedestal-plate"><span class="pname">${d.n}</span>
+    <span class="psub" style="display:block">DRAGÃO NEUTRO</span>${markersHTML()}
+    <span class="php" style="display:block">${d.alive?(d.hp===1?"⚠ EXPOSTO — ":"")+d.hp+" DE "+(d.maxHp||3)+" DE VIDA":"DERROTADO"}</span>
+    <span class="pfx" style="display:block">${d.txt}</span></span></button>`;
 }
 function renderDesc(){
   const box=$("descContent");if(!box)return;
   if(!descCard){
-    box.innerHTML=`<h3>Carta selecionada</h3><div class="inspect-placeholder"><div class="big">🂠</div>
+    box.innerHTML=`<h3>Inspetor de carta</h3><div class="inspect-placeholder"><div class="big">🂠</div>
       <div>Clique ou passe o mouse numa carta para ver a arte grande e o texto dela aqui.</div></div>`;
     return;
   }
@@ -1830,7 +2347,7 @@ function renderDesc(){
   const seals=c.t==="unidade"?`<div class="dseals"><div class="seal atk">ATK ${c._atk!==undefined?c._atk:c.atk}</div>
     <div class="seal def">DEF ${c._def!==undefined?c._def:c.def}</div></div>`:"";
   const meta=c.t==="unidade"?c.c+" · "+c.r:c.t==="magia"?"Magia":c.t==="armadilha"?"Armadilha":"Golpe no Dragão";
-  box.innerHTML=`<h3>Carta selecionada</h3>
+  box.innerHTML=`<h3>Inspetor de carta</h3>
     <div class="dhead"><div class="thumb">${cardFace(c,{atk:c._atk,def:c._def})}</div>
     <div class="dinfo"><div class="dname2">${c.n}</div><div class="dmeta">${meta}</div>
     <div class="dtxt">${c.txt||"Sem efeito."}</div>
@@ -1846,10 +2363,11 @@ function render(){
   $("oppPanel").innerHTML=lifePanel(o,"Nome adversário");
   $("mePanel").innerHTML=lifePanel(v,"Meu nome");
   $("oppHand").innerHTML=fanHTML(P(o).hand,()=>cardBack(""));
-  $("oppTraps").innerHTML=[0,1].map(s=>trapSlot(o,s,v)).join("");
-  $("oppUnits").innerHTML=[0,1,2].map(s=>unitSlot(o,s,v)).join("");
-  $("myUnits").innerHTML=[0,1,2].map(s=>unitSlot(v,s,v)).join("");
-  $("myTraps").innerHTML=[0,1].map(s=>trapSlot(v,s,v)).join("");
+  const unitRow=p=>[0,1].map(s=>unitSlot(p,s,v)).join("")+'<div class="dragon-gap" aria-hidden="true"></div>'+[2,3].map(s=>unitSlot(p,s,v)).join("");
+  $("oppTraps").innerHTML=[0,1,2].map(s=>trapSlot(o,s,v)).join("");
+  $("oppUnits").innerHTML=unitRow(o);
+  $("myUnits").innerHTML=unitRow(v);
+  $("myTraps").innerHTML=[0,1,2].map(s=>trapSlot(v,s,v)).join("");
   renderDragon();renderDesc();
   $("deckInfo").innerHTML=`<span class="chip" title="Cartas no deck sorteado">🂠 Deck <b>${G.deck.length}</b> · <span class="owner-full">${G.mode==="2p"?(G.deckOwner===0?"J1":"J2"):(G.deckOwner===viewer()?"seu":"adversário")}</span><span class="owner-short">${G.mode==="2p"?(G.deckOwner===0?"J1":"J2"):(G.deckOwner===viewer()?"seu":"adv.")}</span></span><span class="chip turn">▶ Vez de <b>${P(G.current).name}</b></span>`;
   const la=$("lastAction");if(la)la.textContent=G.log.length?"Última ação: "+G.log[G.log.length-1]:"";
@@ -1875,8 +2393,9 @@ function advLabel(){
 function renderActions(){
   const box=$("actions");box.innerHTML="";
   const _adv=$("advBtn");const _advLbl=advLabel();
-  _adv.innerHTML=(G.phase===4&&!G.over?ACTION_ICONS.flag:ACTION_ICONS.skip)+`<span class="holdlbl">${_advLbl}</span>`;
-  _adv.classList.add("iconbtn");_adv.title=_advLbl+" (fase atual: "+PHASES[G.phase]+")";_adv.setAttribute("aria-label",_advLbl);
+  const _sur=$("surrenderBtn");if(_sur){_sur.disabled=!!G.over;_sur.textContent=G.over?"🏳 Render-se":"🏳 Render-se";}
+  _adv.innerHTML=`<span class="adv-main">${G.over?"NOVA PARTIDA":G.phase===4?"PASSAR TURNO":"AVANÇAR FASE"}</span><small>${_advLbl}</small>`;
+  _adv.classList.remove("iconbtn");_adv.title=_advLbl+" (fase atual: "+PHASES[G.phase]+")";_adv.setAttribute("aria-label",_advLbl);
   _adv.disabled=!G.over&&((G.mode==="bot"&&G.current!==0)||(G.mode==="online"&&G.current!==viewer()));
   if(G.over){
     const reward=awardMatch();
@@ -1890,20 +2409,14 @@ function renderActions(){
   const p=G.current;
   const btn=(label,fn,primary)=>`<button class="${primary?"primary":""}" onclick="${fn}">${label}</button>`;
   if(G.phase===1){
-    hint("Invocação: toque numa Unidade dourada da mão. Especial sacrifica 1, Lendária sacrifica 2.");
-    if(sel&&sel.kind==="hand"){
-      const c=P(p).hand[sel.idx];
-      if(c&&c.t==="unidade"){
-        const cost=sacrificeCost(c);
-        box.innerHTML=`<span><strong>${c.n}</strong>${cost?" — sacrifícios: "+sacSel.length+"/"+cost:""}</span>`
-          +iconBtn("faceUp","Invocar face pra cima","doSummon(true)",true)+iconBtn("faceDown","Invocar oculta (blefe)","doSummon(false)");
-      }
-    }
+    hint(typeof tributeFlow!=="undefined"&&tributeFlow
+      ?"Tributo: selecione "+tributeFlow.cost+" Unidade(s) destacada(s) ("+sacSel.length+"/"+tributeFlow.cost+"). Clique fora das destacadas para cancelar sem custo."
+      :"Invocação ("+((G.summonCount||0))+"/2): toque numa Unidade dourada da mão e escolha o estilo no meio da tela. Até 2 por turno, pelo menos uma Comum. Especial sacrifica 1, Lendária sacrifica 2.");
   }else if(G.phase===2){
     hint("Efeitos: use até 1 Magia ou Armadilha dourada. Se pedir alvo, toque no alvo.");
     if(sel&&sel.kind==="hand"){
       const c=P(p).hand[sel.idx];
-      if(c&&(c.t==="magia"||c.t==="armadilha")&&!["golpe","muralha","troca","oraculo","correntes"].includes(c.fx))
+      if(c&&(c.t==="magia"||c.t==="armadilha")&&!TARGET_FX.includes(c.fx))
         box.innerHTML=iconBtn(c.t==="armadilha"?"trap":"spark",c.t==="armadilha"?"Colocar armadilha":"Usar "+c.n,"doEffect()",true);
       else if(c)box.innerHTML=`<span><strong>${c.n}</strong> — agora clique no alvo.</span>`;
     }
@@ -1923,13 +2436,17 @@ try{speedFactor=parseFloat(localStorage.getItem("dragon-duel-speed"))||1;soundOn
 const waitMs=ms=>new Promise(r=>setTimeout(r,ms*speedFactor));
 const reducedMotion=()=>typeof window!=="undefined"&&window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function isHumanTurn(){return !!G&&!G.over&&(G.mode==="2p"||(G.mode==="online"?G.current===viewer():G.current===0));}
+const OWN_TARGET_FX=["golpe","muralha","troca","golpe3","muralha3"];
+const FOE_TARGET_FX=["oraculo","correntes","congela"];
+const TARGET_FX=[...OWN_TARGET_FX,...FOE_TARGET_FX];
 function effectPlayable(p,c){
   if(!c||G.effectUsed||G.phase!==2)return false;
   if(c.t==="armadilha")return P(p).traps.some(t=>!t);
   if(c.t!=="magia")return false;
-  if(["golpe","muralha","troca"].includes(c.fx))return P(p).units.some(Boolean);
+  if(OWN_TARGET_FX.includes(c.fx))return P(p).units.some(Boolean);
   if(c.fx==="oraculo")return P(opp(p)).units.some(u=>u&&!u.faceUp)||P(opp(p)).traps.some(t=>t&&!t.revealed);
   if(c.fx==="correntes")return P(opp(p)).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
+  if(c.fx==="congela")return P(opp(p)).units.some(u=>u&&u.faceUp);
   return true;
 }
 function isPlayableHand(i){
@@ -1952,9 +2469,10 @@ function isTargetableUnit(p,s){
   const cur=G.current,u=P(p).units[s];if(!u)return false;
   if(G.phase===4&&sel&&sel.kind==="attacker"&&p!==cur)return true;
   if(G.phase===2&&sel&&sel.kind==="hand"){const c=P(cur).hand[sel.idx];
-    if(c&&["golpe","muralha","troca"].includes(c.fx))return p===cur;
+    if(c&&OWN_TARGET_FX.includes(c.fx))return p===cur;
     if(c&&c.fx==="oraculo")return p!==cur&&!u.faceUp;
-    if(c&&c.fx==="correntes")return p!==cur&&u.faceUp&&(u.r==="especial"||u.r==="lendaria");}
+    if(c&&c.fx==="correntes")return p!==cur&&u.faceUp&&(u.r==="especial"||u.r==="lendaria");
+    if(c&&c.fx==="congela")return p!==cur&&u.faceUp;}
   return false;
 }
 function isTargetableTrap(p,s){
@@ -1997,7 +2515,7 @@ function showActionPop(o){
     pop.querySelector("p").textContent=o.text||"";
     const extra=pop.querySelector(".pop-extra");
     if(o.lifeFrom!==undefined&&o.lifeTo!==undefined){
-      const pct=v=>Math.max(0,Math.min(100,v/20*100));
+      const pct=v=>Math.max(0,Math.min(100,v/(((G&&G.cfg&&G.cfg.life)||15))*100));
       extra.innerHTML=`<div class="pop-life"><div class="track"><div class="fill" style="width:${pct(o.lifeFrom)}%"></div></div>
         <div class="lbl"><span>${o.lifeName||"Vida"}</span><span>${Math.max(0,o.lifeFrom)} → ${Math.max(0,o.lifeTo)}</span></div></div>`;
       requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=extra.querySelector(".fill");if(f)f.style.width=pct(o.lifeTo)+"%";}));
@@ -2095,6 +2613,7 @@ async function maybeDragonPop(before){
   }
 }
 async function enterPhase(ph,skipBanner){
+  clearTributeVisual();summonPending=null;const _sp=$("summonPop");if(_sp)_sp.classList.remove("on");
   G.phase=Math.min(4,ph);sel=null;sacSel=[];render();
   if(G.mode==="online"&&ON.role==="host")hostBroadcastEvent({kind:"phase",actor:G.current,phase:G.phase});
   if(!skipBanner)await showBanner(phaseBannerText(G.phase));
@@ -2107,6 +2626,7 @@ function scheduleAutoCheck(delay){
   if(animLock||(!isHumanTurn()&&!onlineHost))return;
   setTimeout(async()=>{
     if(tok!==autoToken||animLock||(!isHumanTurn()&&!onlineHost))return;
+    if(tributeFlow||summonPending)return;
     if(hasLegalAction(G.current))return;
     if(G.phase<4)await enterPhase(G.phase+1);
     else finishTurn();
@@ -2127,6 +2647,7 @@ async function performSummon(faceUp){
   const cost=sacrificeCost(c);
   if(sacSel.length<cost){hint("Escolha "+cost+" Unidade(s) sua(s) face pra cima para sacrificar, clicando nelas.");return;}
   const before=snap(),zones=zonesSnapshot();
+  clearTributeVisual();summonPending=null;
   animLock=true;autoToken++;
   const ok=summon(p,idx,faceUp,sacSel);
   sel=null;sacSel=[];render();
@@ -2227,7 +2748,7 @@ async function performAttack(p,slot,target){
 }
 
 /* ===== v8: vitrine grande, fim de partida, inspeção, seta, velocidade/som ===== */
-let showcaseChain=Promise.resolve(),pendingShowcase=null,endShownFor=-1;
+let showcaseChain=Promise.resolve(),pendingShowcase=null,endShownFor=-1,endShownForMatchId=null;
 function toggleSpeed(){
   speedFactor=speedFactor===1?0.55:speedFactor===0.55?1.5:1;
   try{localStorage.setItem("dragon-duel-speed",String(speedFactor));}catch(e){}
@@ -2380,14 +2901,17 @@ function showcaseDiff(before,opts){
   return showcaseChain;
 }
 function nextMatchMenu(){
+  dismissRematch();clearTributeVisual();closeSummonChoice(false);
   if(G&&G.mode==="online"&&typeof ON!=="undefined"&&ON.inMatch)leaveOnlineMatch(true);
   const es=$("endScreen");if(es)es.classList.remove("on");
   gameToken++;autoToken++;animLock=false;
   showView("modes");
 }
 function showEndScreen(){
-  if(!G||!G.over||endShownFor===gameToken)return;
-  endShownFor=gameToken;
+  if(!G||!G.over)return;
+  if(G.matchId&&endShownForMatchId===G.matchId)return;
+  const sm=$("screenMatch");if(sm&&!sm.classList.contains("on"))return;
+  endShownFor=gameToken;endShownForMatchId=G.matchId||null;
   const reward=awardMatch()||G._rewardMsg||"";
   const es=$("endScreen");if(!es)return;
   const victory=(G.mode==="bot"&&G.winner===0)||(G.mode==="online"&&G.winner===viewer()),defeat=(G.mode==="bot"&&G.winner===1)||(G.mode==="online"&&G.winner!==-1&&G.winner!==viewer()),draw=G.winner===-1;
@@ -2410,7 +2934,7 @@ function showEndScreen(){
       c.style.transform="rotate("+(Math.random()*360)+"deg)";es.appendChild(c);
       setTimeout(()=>c.remove(),6200);}
   }
-  const rb=$("endRematchBtn");if(rb)rb.style.display=G.mode==="online"?"":"none";
+  const rb=$("endRematchBtn");if(rb)rb.style.display=(G.mode==="online"&&typeof ON!=="undefined"&&ON.inMatch&&ON.rematchDismissedFor!==G.matchId)?"":"none";
   es.classList.add("on");
   beep(victory?880:defeat?240:520,.16,"triangle");
   if(victory)setTimeout(()=>beep(1174,.2,"triangle"),180);
@@ -2446,11 +2970,12 @@ function initInspect(){
     if(info){setDesc(info.c,info.atk,info.def);renderDesc();}
   });
   document.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
     const el=e.target.closest&&e.target.closest("[data-hand],[data-unit],[data-trap]");
     if(!el)return;pressEl=el;
     pressTimer=setTimeout(()=>{
       const info=inspectEl(el);
-      if(info){suppressClick=true;setDesc(info.c,info.atk,info.def);renderDesc();openBig(info.c,"",info.atk,info.def);}
+      if(info){suppressClick=true;setDesc(info.c,info.atk,info.def);renderDesc();if(isMobile())openBig(info.c,"",info.atk,info.def);}
     },480);
   });
   ["pointerup","pointercancel","pointermove"].forEach(ev=>document.addEventListener(ev,()=>{
@@ -2490,11 +3015,11 @@ function advanceBtn(){
 }
 async function advance(){if(animLock)return;animLock=true;await enterPhase(G.phase+1);animLock=false;render();scheduleAutoCheck();}
 function pendingTarget(){
-  if(G.over||!isHumanTurn())return false;
+  if(G.over||!isHumanTurn()||tributeFlow||summonPending)return false;
   if(G.phase===4&&sel&&sel.kind==="attacker")return true;
   if(G.phase===2&&sel&&sel.kind==="hand"){
     const c=P(G.current).hand[sel.idx];
-    return !!(c&&["golpe","muralha","troca","oraculo","correntes"].includes(c.fx));
+    return !!(c&&TARGET_FX.includes(c.fx));
   }
   if(G.phase===1&&sel&&sel.kind==="hand"){
     const c=P(G.current).hand[sel.idx];
@@ -2515,22 +3040,164 @@ function showDragon(){
   renderDesc();
   if(isMobile())openBig({n:d.n,t:"golpe",txt:d.txt},"");
 }
+
+/* ===== v16: estilo de invocação + tributo guiado =====
+   Fluxo exato: clica na carta -> estilo no meio da tela (só se houver
+   Unidades tributáveis suficientes; senão avisa sem travar) -> clica no
+   estilo -> tela escurece e só as tributáveis ficam em cor normal
+   piscando -> seleciona as necessárias -> volta ao normal e invoca com
+   as animações de sempre. Clicar fora das destacadas aborta sem custo.
+   Online: seleção é 100% local (nada é enviado/sincronizado); o
+   adversário só recebe a invocação final já pronta. */
+let summonPending=null,tributeFlow=null;
+function summonBlockReason(p,c){
+  if(!c||c.t!=="unidade")return "Escolha uma Unidade da mão para invocar.";
+  if(G.phase!==1)return "Invocação é na fase de Invocação.";
+  const count=G.summonCount||0;
+  if(count>=2)return "Você já invocou 2 Unidades neste turno.";
+  if(count===1&&G.summonedNonCommon&&c.r!=="comum")
+    return "A segunda invocação do turno precisa ser uma Unidade Comum.";
+  const cost=sacrificeCost(c),elig=eligibleSacrifices(p).length;
+  if(elig<cost)return c.n+" pede "+cost+" tributo(s), mas você só tem "+elig+
+    " Unidade(s) tributável(is) (face pra cima e que não acabou de entrar). Invoque uma Comum antes ou avance a fase.";
+  const free=P(p).units.filter(u=>!u).length;
+  if(free+cost<=0)return "Seu campo de Unidades está cheio.";
+  return null;
+}
+function tributeToggle(selected,slot,cost){
+  const cur=Array.isArray(selected)?selected.slice():[];
+  const i=cur.indexOf(slot);
+  if(i>=0)cur.splice(i,1);
+  else if(cur.length<cost)cur.push(slot);
+  return cur;
+}
+function clearTributeVisual(){
+  tributeFlow=null;
+  if(typeof document!=="undefined"){
+    document.body.classList.remove("tribute-mode");
+    const bar=$("tributeBar");if(bar)bar.classList.remove("on");
+  }
+}
+function updateTributeBar(){
+  const bar=$("tributeBar");if(!bar||!tributeFlow)return;
+  bar.textContent="✦ Tributo: selecione "+tributeFlow.cost+" Unidade(s) destacada(s) — "+
+    sacSel.length+"/"+tributeFlow.cost+" · clique fora das destacadas para cancelar sem custo";
+  bar.classList.add("on");
+}
+function closeSummonChoice(deselect){
+  summonPending=null;
+  const pop=$("summonPop");if(pop)pop.classList.remove("on");
+  if(deselect){sel=null;sacSel=[];if(G)render();}
+}
+function openSummonChoice(handIdx){
+  if(animLock||!G||G.over)return false;
+  const p=G.current,c=P(p).hand[handIdx];if(!c)return false;
+  sel={kind:"hand",idx:handIdx};sacSel=[];setDesc(c);
+  const reason=summonBlockReason(p,c);
+  if(reason){summonPending=null;render();hint(reason);toast(reason);return false;}
+  summonPending={handIdx};
+  const cost=sacrificeCost(c);
+  render();
+  if(isMobile()){
+    openBig(c,
+      iconBtn("faceUp","Invocar face pra cima","chooseSummonStyle(true)",true)+
+      iconBtn("faceDown","Invocar oculta (blefe)","chooseSummonStyle(false)")+
+      '<button onclick="closeBig();closeSummonChoice(true)">Cancelar</button>');
+    return true;
+  }
+  const pop=$("summonPop");
+  if(pop){
+    $("summonTitle").textContent="Invocar "+c.n;
+    $("summonText").textContent=(cost
+      ?"Esta carta pede "+cost+" tributo(s). Escolha o estilo e depois selecione as Unidades destacadas."
+      :"Escolha como ela entra em campo.")+" Clique fora para fechar.";
+    pop.classList.add("on");
+  }
+  return true;
+}
+function chooseSummonStyle(faceUp){
+  if(!summonPending&&!(sel&&sel.kind==="hand"))return;
+  const handIdx=summonPending?summonPending.handIdx:sel.idx;
+  summonPending=null;
+  const pop=$("summonPop");if(pop)pop.classList.remove("on");
+  closeBig();
+  const p=G.current,c=P(p).hand[handIdx];if(!c)return;
+  sel={kind:"hand",idx:handIdx};
+  const reason=summonBlockReason(p,c);
+  if(reason){sel=null;sacSel=[];render();hint(reason);toast(reason);return;}
+  const cost=sacrificeCost(c);
+  if(!cost){sacSel=[];performSummon(faceUp);return;}
+  sacSel=[];
+  tributeFlow={handIdx,faceUp:!!faceUp,cost,eligible:eligibleSacrifices(p)};
+  document.body.classList.add("tribute-mode");
+  render();updateTributeBar();
+  hint("Tributo: selecione "+cost+" Unidade(s) destacada(s). Clique fora das destacadas para cancelar sem custo.");
+}
+function abortTribute(silent){
+  if(!tributeFlow)return;
+  clearTributeVisual();
+  sel=null;sacSel=[];
+  render();
+  if(!silent){hint("Invocação cancelada. Nenhum tributo foi pago.");toast("Invocação cancelada, sem custo.");}
+}
+function clickTributeUnit(slot){
+  if(!tributeFlow)return;
+  sacSel=tributeToggle(sacSel,slot,tributeFlow.cost);
+  render();updateTributeBar();
+  if(sacSel.length>=tributeFlow.cost){
+    const faceUp=tributeFlow.faceUp;
+    clearTributeVisual();
+    render();
+    performSummon(faceUp);
+  }
+}
+function initSummonFlow(){
+  const pop=$("summonPop");
+  if(pop)pop.addEventListener("click",e=>{if(e.target===pop)closeSummonChoice(true);});
+  const up=$("summonFaceUpBtn"),down=$("summonFaceDownBtn"),cancel=$("summonCancelBtn");
+  if(up)up.onclick=()=>chooseSummonStyle(true);
+  if(down)down.onclick=()=>chooseSummonStyle(false);
+  if(cancel)cancel.onclick=()=>closeSummonChoice(true);
+  document.addEventListener("click",e=>{
+    if(!tributeFlow)return;
+    const unitEl2=e.target.closest&&e.target.closest("#myUnits [data-unit]");
+    if(unitEl2){
+      const slot=+unitEl2.dataset.unit.split("-")[1];
+      if(tributeFlow.eligible.includes(slot))return; /* clickUnit trata */
+    }
+    if(e.target.closest&&e.target.closest("#surrenderBtn,#settingsBtn")){abortTribute(true);return;}
+    e.preventDefault();e.stopPropagation();
+    abortTribute(false);
+  },true);
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    if(tributeFlow)abortTribute(false);
+    else if(summonPending)closeSummonChoice(true);
+  });
+  /* botão direito arrasta; menu do navegador não abre na página
+     (campos de texto ficam de fora para colar código/nome) */
+  document.addEventListener("contextmenu",e=>{
+    if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
+    e.preventDefault();
+  });
+  document.addEventListener("dragstart",e=>{
+    if(e.target.closest&&e.target.closest("input,textarea"))return;
+    e.preventDefault();
+  });
+}
 function clickHand(i){
-  if(animLock)return;
+  if(animLock||tributeFlow)return;
   const p=viewer();
   if(G.mode==="bot"&&G.current!==0)return;
   const c=P(p).hand[i];setDesc(c);
   if(G.mode==="online"&&G.current!==viewer()){render();return;}
+  if(G.phase===1&&c&&c.t==="unidade"&&isHumanTurn()){openSummonChoice(i);return;}
   sel={kind:"hand",idx:i};sacSel=[];
   render();
   if(isMobile()&&c){
     let acts="";
-    if(G.phase===1&&c.t==="unidade"){
-      const cost=sacrificeCost(c);
-      acts=cost?`<button class="primary" onclick="closeBig();hint('Escolha ${cost} Unidade(s) sua(s) para sacrificar tocando nelas, depois confirme nos botões.')">Escolher sacrifício (${cost})</button>`
-        :iconBtn("faceUp","Invocar face pra cima","closeBig();doSummon(true)",true)+iconBtn("faceDown","Invocar oculta (blefe)","closeBig();doSummon(false)");
-    }else if(G.phase===2&&(c.t==="magia"||c.t==="armadilha")){
-      acts=["golpe","muralha","troca","oraculo","correntes"].includes(c.fx)
+    if(G.phase===2&&(c.t==="magia"||c.t==="armadilha")){
+      acts=TARGET_FX.includes(c.fx)
         ?`<button class="primary" onclick="closeBig();hint('Agora toque no alvo de ${c.n}.')">Escolher alvo</button>`
         :iconBtn(c.t==="armadilha"?"trap":"spark",c.t==="armadilha"?"Colocar armadilha":"Usar "+c.n,"closeBig();doEffect()",true);
     }
@@ -2538,6 +3205,10 @@ function clickHand(i){
   }
 }
 function clickUnit(p,s){
+  if(tributeFlow){
+    if(p===G.current&&tributeFlow.eligible.includes(s))clickTributeUnit(s);
+    return;
+  }
   if(animLock)return;
   const cur=G.current,v=viewer();
   const u=P(p).units[s];
@@ -2545,13 +3216,6 @@ function clickUnit(p,s){
   else if(u)setDesc({n:"Unidade oculta",t:"armadilha",txt:"Identidade escondida. Ao ser atacada, ela é revelada e o combate acontece normalmente."});
   if((G.mode==="bot"&&cur!==0)||(G.mode==="online"&&cur!==viewer())){render();return;}
   const wasPending=pendingTarget();
-  if(G.phase===1&&sel&&sel.kind==="hand"&&p===cur){
-    const c=P(cur).hand[sel.idx];
-    if(c&&sacrificeCost(c)>0&&eligibleSacrifices(cur).includes(s)){
-      sacSel=sacSel.includes(s)?sacSel.filter(x=>x!==s):[...sacSel,s].slice(0,sacrificeCost(c));
-      render();return;
-    }
-  }
   if(G.phase===2&&sel&&sel.kind==="hand"){
     const c=P(cur).hand[sel.idx];
     if(c&&effectPlayable(cur,c)){performEffect({side:p,kind:"unit",slot:s});return;}
@@ -2599,7 +3263,7 @@ function clickTrap(p,s){
     else openBig({n:"Armadilha oculta",t:"armadilha",txt:"Armadilha virada pra baixo. Ela ativa sozinha quando a condição dela acontecer."},"");
   }
 }
-function doSummon(faceUp){performSummon(faceUp);}
+function doSummon(faceUp){chooseSummonStyle(faceUp);}
 function doEffect(){performEffect();}
 function doDirect(){if(sel)performAttack(G.current,sel.idx,"direct");}
 
@@ -2611,18 +3275,19 @@ async function botTurnAnimated(){
   // Invocação
   G.phase=1;render();await showBanner(phaseBannerText(1),750);
   const oppBigNow=P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));
-  const units=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
-    .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
-  if(units.length){
+  let summonGuard=0;
+  while(summonGuard++<3&&!G.over&&tok===gameToken){
+    const units=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="unidade"&&canSummon(p,x.c))
+      .sort((a,b)=>((b.c.atk+b.c.def)+(b.c.fx==="cacadora"&&oppBigNow?6:0))-((a.c.atk+a.c.def)+(a.c.fx==="cacadora"&&oppBigNow?6:0)));
+    if(!units.length)break;
     const {c,i}=units[0];
     const sac=eligibleSacrifices(p).sort((a,b)=>(atkOf(P(p).units[a])+defOf(P(p).units[a]))-(atkOf(P(p).units[b])+defOf(P(p).units[b]))).slice(0,sacrificeCost(c));
     const bluff=c.r==="comum"&&!["cacadora","cinzas"].includes(c.fx)&&G.rng()<0.35;
     const before=snap(),zones=zonesSnapshot();
-    if(summon(p,i,!bluff,sac)){
-      render();
-      await showcaseDiff(zones,{player:p,context:sac.length?"sacrifice":undefined});
-      await maybeDragonPop(before);
-    }
+    if(!summon(p,i,!bluff,sac))break;
+    render();
+    await showcaseDiff(zones,{player:p,context:sac.length?"sacrifice":undefined});
+    await maybeDragonPop(before);
   }
   if(tok!==gameToken||G.over){animLock=false;render();return;}
   // Efeitos
@@ -2630,16 +3295,7 @@ async function botTurnAnimated(){
   const eff=P(p).hand.map((c,i)=>({c,i})).filter(x=>x.c.t==="magia"||x.c.t==="armadilha");
   for(const {c,i} of eff){
     if(G.effectUsed)break;
-    let target=null,doIt=false;
-    if(c.t==="armadilha")doIt=true;
-    else if(c.fx==="sopro"&&P(p).hp<=12)doIt=true;
-    else if(c.fx==="chamado")doIt=true;
-    else if(c.fx==="golpe"){const sl=P(p).units.findIndex(u=>eligibleAttacker(u));if(sl>=0){target={side:p,kind:"unit",slot:sl};doIt=true;}}
-    else if(c.fx==="oraculo"){const sl=P(o).units.findIndex(u=>u&&!u.faceUp);if(sl>=0){target={side:o,kind:"unit",slot:sl};doIt=true;}}
-    else if(c.fx==="correntes"){const cand=P(o).units.map((u,sl)=>({u,sl})).filter(x=>x.u&&x.u.faceUp&&(x.u.r==="especial"||x.u.r==="lendaria")).sort((a,b)=>(atkOf(b.u)+defOf(b.u))-(atkOf(a.u)+defOf(a.u)));if(cand.length){target={side:o,kind:"unit",slot:cand[0].sl};doIt=true;}}
-    else if(c.fx==="virada"){const oppBig=P(o).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));const myBig=P(p).units.some(u=>u&&u.faceUp&&(u.r==="especial"||u.r==="lendaria"));if((oppBig&&!myBig)||P(p).hp<P(o).hp||P(p).hand.length<=2)doIt=true;}
-    else if(c.fx==="chuva"&&P(o).units.filter(u=>u&&u.faceUp).length>=2)doIt=true;
-    else if(c.fx==="pacto"&&P(p).hp>8&&P(p).hand.length<=4)doIt=true;
+    const plan=botEffectPlan(p,c),target=plan.target||null,doIt=plan.doIt;
     if(doIt){
       const before=snap(),zones=zonesSnapshot();
       if(playEffect(p,i,target)){
@@ -2656,7 +3312,7 @@ async function botTurnAnimated(){
   if(tok!==gameToken||G.over){animLock=false;render();return;}
   // Revelação
   G.phase=3;render();await showBanner(phaseBannerText(3),750);
-  for(let sl=0;sl<3;sl++){
+  for(let sl=0;sl<P(p).units.length;sl++){
     const u=P(p).units[sl];
     if(u&&!u.faceUp&&!u.lockReveal&&G.rng()<0.6){
       const before=snap(),zones=zonesSnapshot();
@@ -2673,7 +3329,7 @@ async function botTurnAnimated(){
   if(tok!==gameToken||G.over){animLock=false;render();return;}
   // Ataque
   G.phase=4;render();await showBanner(phaseBannerText(4),750);
-  for(let sl=0;sl<3;sl++){
+  for(let sl=0;sl<P(p).units.length;sl++){
     if(G.over||tok!==gameToken)break;
     const u=P(p).units[sl];
     if(!eligibleAttacker(u))continue;
@@ -2762,14 +3418,13 @@ function myDeckNames(){
 function opponentDeckNames(){return [...BASE_DECK,...OPPONENT_EXPANSIONS];}
 let coinPending=null;
 function startUI(mode){
+  clearTributeVisual();closeSummonChoice(false);
   gameToken++;autoToken++;animLock=true;pendingShowcase=null;
   const es=$("endScreen");if(es)es.classList.remove("on");
   sel=null;sacSel=[];descCard=null;
   newGame(mode,Math.random,{playerDeck:myDeckNames(),opponentDeck:opponentDeckNames()});G._startedAt=Date.now();
   if(mode==="bot"&&S)G.players[0].name=S.name;
   if(S)renderApp();
-  $("modeBot").classList.toggle("on",mode==="bot");
-  $("mode2p").classList.toggle("on",mode==="2p");
   render();
   showCoinToss();
 }
@@ -2804,15 +3459,36 @@ async function continueAfterCoin(){
 
 /* ===== v7: tela inicial, perfil, coleção, loja e créditos ===== */
 const ALL_CARDS=[...DEFS,{n:"Golpe no Dragão",t:"golpe",fx:"golpeDragao",set:"base",released:true,txt:"Ao comprar, fica guardado: no começo do seu próximo turno, causa 1 de dano ao Dragão.",art:""}];
-const PRICE=c=>c.t==="unidade"?(c.r==="lendaria"?600:c.r==="especial"?220:80):c.t==="golpe"?120:150;
-const PACK_PRICE=250,START_CREDITS=1000,DAILY_BONUS=150,EVENT_BONUS=200;
+const PRICE=c=>c.price||(c.t==="unidade"?(c.r==="lendaria"?600:c.r==="especial"?220:80):c.t==="golpe"?120:150);
+const PACK_PRICE=300,START_CREDITS=1000,DAILY_BONUS=150,EVENT_BONUS=200;
+const SHOP_CAP=5; /* máximo de cópias por carta vindas da loja (pacote e compra unitária) */
+const SELL_PRICE=c=>Math.max(10,Math.floor(PRICE(c)*0.4/5)*5); /* venda: 40% do preço da loja */
+const PACK_WEIGHT={comum:10,especial:4,lendaria:1.2};
+const rarityLabel=r=>r==="lendaria"?"Lendária":r==="especial"?"Especial":"Comum";
+const REWARDS={bot:{win:120,draw:60,loss:30},online:{win:150,draw:75,loss:40},"2p":{win:60,draw:60,loss:60}};
+function rewardFor(mode,result,surrendered){
+  if(surrendered)return 0;
+  const t=REWARDS[mode]||REWARDS.bot;
+  return t[result]!==undefined?t[result]:0;
+}
+function packEligible(ownedMap){
+  const owned=ownedMap||(S?S.owned:{});
+  return EXPANSION_CARDS.filter(c=>(owned[c.n]||0)<SHOP_CAP);
+}
+function packChance(c,ownedMap){
+  const owned=ownedMap||(S?S.owned:{});
+  if((owned[c.n]||0)>=SHOP_CAP)return 0;
+  const pool=packEligible(owned);
+  const total=pool.reduce((a,x)=>a+(PACK_WEIGHT[x.r]||PACK_WEIGHT.comum),0);
+  return total?(PACK_WEIGHT[c.r]||PACK_WEIGHT.comum)/total*100:0;
+}
 const AVATARS=["🧙","🧝","🦸","🥷","🧛","🐲","🦉","⚔️"];
 const STARTER=[]; // v10: deck base já é do jogador; owned guarda só expansões compradas
 const SAVE_KEY="dragon-duel-v7";
 let S=null;
 function defaultState(){
   const owned={};STARTER.forEach(n=>owned[n]=1);
-  return {name:"Jogador",avatar:"🧙",avatarPhoto:"",credits:START_CREDITS,owned,wins:0,losses:0,draws:0,matches:0,xp:0,lastDaily:"",eventClaimed:false,playerId:"",friends:[],history:[],deckActive:null,missions:{date:"",progress:{},claimed:{}},cosmetics:{owned:[],equipped:{emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]}},tutorialDone:false};
+  return {name:"Jogador",avatar:"🧙",avatarPhoto:"",credits:START_CREDITS,owned,wins:0,losses:0,draws:0,matches:0,lastDaily:"",eventClaimed:false,playerId:"",friends:[],history:[],recordedMatches:[],rewardMsgs:{},deckActive:null,missions:{date:"",progress:{},claimed:{}},cosmetics:{owned:[],equipped:{emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]}},tutorialDone:false};
 }
 function loadState(){
   try{const raw=localStorage.getItem(SAVE_KEY);if(raw){S={...defaultState(),...JSON.parse(raw)};}}catch(e){}
@@ -2825,14 +3501,13 @@ function loadState(){
 function saveState(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 const ownedCount=()=>EXPANSION_CARDS.filter(c=>(S.owned[c.n]||0)>0).length;
 const isOwned=c=>c.set==="base"||(S.owned[c.n]||0)>0;
-const levelOf=()=>1+Math.floor(S.xp/100);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function toast(msg){
-  const t=$("toast");t.textContent=msg;t.classList.add("on");
+  const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("on");
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3400);
 }
-function appModal(html){$("appModalBox").innerHTML=html;$("appModal").classList.add("on");}
-function closeAppModal(){$("appModal").classList.remove("on");}
+function appModal(html){const b=$("appModalBox"),m=$("appModal");if(!b||!m)return;b.innerHTML=html;m.classList.add("on");}
+function closeAppModal(){const m=$("appModal");if(m)m.classList.remove("on");}
 function showView(name){
   $("screenMatch").classList.remove("on");
   $("screenApp").classList.add("on");
@@ -2841,21 +3516,18 @@ function showView(name){
   document.querySelector(".appcontent").scrollTop=0;
   renderApp();
 }
-function goHome(){if(typeof ON!=="undefined"&&ON.inMatch)leaveOnlineMatch(true);gameToken++;autoToken++;animLock=false;const pop=$("actionPop");if(pop)pop.classList.remove("on");const es=$("endScreen");if(es)es.classList.remove("on");const sc=$("showcase");if(sc)sc.classList.remove("on");const ct=$("coinToss");if(ct)ct.classList.remove("on");coinPending=null;showView("home");}
+function goHome(){dismissRematch();clearTributeVisual();closeSummonChoice(false);if(typeof ON!=="undefined"&&ON.inMatch)leaveOnlineMatch(true);gameToken++;autoToken++;animLock=false;const pop=$("actionPop");if(pop)pop.classList.remove("on");const es=$("endScreen");if(es)es.classList.remove("on");const sc=$("showcase");if(sc)sc.classList.remove("on");const ct=$("coinToss");if(ct)ct.classList.remove("on");coinPending=null;showView("home");}
 function startMatch(mode){
   $("screenApp").classList.remove("on");
   $("screenMatch").classList.add("on");
   startUI(mode);
 }
 function renderApp(){
-  if(!S)return;
+  if(!S||typeof document==="undefined")return;
   document.querySelectorAll(".js-credits").forEach(e=>e.textContent=S.credits.toLocaleString("pt-BR"));
   document.querySelectorAll(".js-name").forEach(e=>e.textContent=S.name);
   ensureV14State();
   document.querySelectorAll(".js-avatar").forEach(e=>e.innerHTML=avatarInnerHTML(S.avatarPhoto,S.avatar));
-  document.querySelectorAll(".js-level").forEach(e=>e.textContent="Nv. "+levelOf());
-  document.querySelectorAll(".js-xp").forEach(e=>e.textContent=S.xp+" XP");
-  document.querySelectorAll(".js-xpbar").forEach(e=>e.style.width=(S.xp%100)+"%");
   document.querySelectorAll(".js-wins").forEach(e=>e.textContent=S.wins);
   document.querySelectorAll(".js-losses").forEach(e=>e.textContent=S.losses);
   document.querySelectorAll(".js-matches").forEach(e=>e.textContent=S.matches);
@@ -2902,9 +3574,16 @@ function openCardDetail(name){
   const c=cardByName(name);if(!c)return;
   const q=S.owned[c.n]||0;
   const badge=`<span class="setbadge ${c.set==="base"?"base":""}">${SETS[c.set].n}</span>`;
-  if(c.set==="base"){openBig(c,badge+`<span style="font-weight:800">Carta do deck base (sua)</span>`);return;}
-  openBig(c,badge+`<span style="font-weight:800">${q?"Na sua coleção (×"+q+" na coleção)":"Você ainda não tem esta carta"}</span>
-    <button class="gold" onclick="closeBig();confirmBuy('${esc(c.n)}')">Comprar por ● ${PRICE(c)}</button>`);
+  const status=c.set==="base"?"Carta do deck base (sua)":(q?"Na sua coleção (×"+q+"/"+SHOP_CAP+")":"Você ainda não tem esta carta");
+  const meta=c.set==="base"?"":`<p class="note">${rarityLabel(c.r)} · preço ● ${PRICE(c)} · chance no pacote ≈${packChance(c).toFixed(2).replace(".",",")}% por carta sorteada · venda ● ${SELL_PRICE(c)} por cópia</p>`;
+  const buyBtn=c.set!=="base"?(q>=SHOP_CAP
+    ?`<button disabled>Limite de ${SHOP_CAP} cópias atingido</button>`
+    :`<button class="gold" onclick="closeBig();closeAppModal();confirmBuy('${esc(c.n)}')">Comprar por ● ${PRICE(c)}</button>`):"";
+  const sellBtn=c.set!=="base"&&q>0?`<button class="sellbtn" style="width:auto" onclick="closeBig();confirmSell('${esc(c.n)}')">Vender cópias (● ${SELL_PRICE(c)} cada)</button>`:"";
+  if(isMobile()){openBig(c,badge+`<span style="font-weight:800">${status}</span>`+meta+buyBtn+sellBtn);return;}
+  appModal(`<h2>${esc(c.n)}</h2><div class="reveal"><div class="mc">${cardFace(c)}</div></div>
+    <p>${badge} <b>${status}</b></p>${meta}<p class="note">${esc(c.txt||"Sem efeito.")}${c.t==="unidade"&&sacrificeCost(c)?" Necessário "+sacrificeCost(c)+" sacrifício(s).":""}</p>
+    <div class="modalbtns">${buyBtn}${sellBtn}<button class="primary" onclick="closeAppModal()">Fechar</button></div>`);
 }
 function filterCards(q,type,cls,rar,set){
   q=(q||"").toLowerCase();
@@ -2923,7 +3602,7 @@ function renderCollection(){
   grid.innerHTML=list.length?list.map(c=>{
     const q=S.owned[c.n]||0,base=c.set==="base";
     return `<div class="ccell ${base||q?"":"locked"}" onclick="openCardDetail('${esc(c.n)}')">
-      <span class="qty">${base?"BASE":q?"SUA ×"+q:"EXPANSÃO I"}</span>
+      <span class="qty">${base?"BASE":q?"SUA ×"+q+"/"+SHOP_CAP:SETS[c.set].short}</span>
       ${!base&&!q?'<span class="locklbl">🔒 Na loja</span>':""}
       ${cardFace(c)}</div>`;
   }).join(""):'<p class="note">Nenhuma carta com esses filtros.</p>';
@@ -2953,24 +3632,33 @@ function renderDeck(){
 }
 function renderShop(){
   const grid=$("shopGrid");if(!grid||!S)return;
-  const list=filterCards($("shopSearch").value,$("shopType").value,"",$("shopRarity").value,"exp1");
+  const list=filterCards($("shopSearch").value,$("shopType").value,"",$("shopRarity").value,"")
+    .filter(c=>c.set!=="base");
   grid.innerHTML=list.length?list.map(c=>{
-    const q=S.owned[c.n]||0,p=PRICE(c);
+    const q=S.owned[c.n]||0,p=PRICE(c),capped=q>=SHOP_CAP;
     return `<div class="shopcell">
       <div class="ccell ${q?"":"locked"}" onclick="openCardDetail('${esc(c.n)}')">
-        ${q?`<span class="qty">×${q}</span>`:""}${cardFace(c)}</div>
-      <button class="buybtn ${S.credits>=p?"gold":""}" ${S.credits>=p?"":"disabled"}
-        onclick="confirmBuy('${esc(c.n)}')">${S.credits>=p?(q?"Comprar outra · ● "+p:"Comprar · ● "+p):"Sem créditos · ● "+p}</button>
+        <span class="qty">${q?"×"+q+"/"+SHOP_CAP:SETS[c.set].short}</span>${cardFace(c)}</div>
+      <div class="shopmeta"><span class="rar-${c.r}">${rarityLabel(c.r)}</span><span>pacote ≈${packChance(c).toFixed(2).replace(".",",")}%</span>${q?`<span>venda ● ${SELL_PRICE(c)}</span>`:""}</div>
+      <button class="buybtn ${!capped&&S.credits>=p?"gold":""}" ${capped||S.credits<p?"disabled":""}
+        onclick="confirmBuy('${esc(c.n)}')">${capped?"Limite de "+SHOP_CAP+" cópias":S.credits>=p?(q?"Comprar outra · ● "+p:"Comprar · ● "+p):"Sem créditos · ● "+p}</button>
+      ${q?`<button class="sellbtn" onclick="confirmSell('${esc(c.n)}')">Vender cópias · ● ${SELL_PRICE(c)} cada</button>`:""}
     </div>`;
   }).join(""):'<p class="note">Nenhuma carta com esses filtros.</p>';
 }
 function confirmBuy(name){
   const c=cardByName(name);if(!c)return;
   const p=PRICE(c);
+  if((S.owned[c.n]||0)>=SHOP_CAP){
+    appModal(`<h2>Limite atingido</h2><p>Você já tem <b>${SHOP_CAP} cópias</b> de <b>${esc(c.n)}</b>, o máximo vindo da loja. Venda cópias se quiser liberar espaço.</p>
+      <div class="modalbtns"><button class="sellbtn" style="width:auto" onclick="confirmSell('${esc(c.n)}')">Vender cópias</button>
+      <button class="primary" onclick="closeAppModal()">Voltar</button></div>`);
+    return;
+  }
   if(S.credits<p){
     appModal(`<h2>Créditos insuficientes 😢</h2>
       <p><b>${esc(c.n)}</b> custa ● ${p} e você tem ● ${S.credits.toLocaleString("pt-BR")}.</p>
-      <p class="note">Vença partidas contra o robô (+100 por vitória) ou resgate o bônus do dia na tela inicial.</p>
+      <p class="note">Vença partidas (robô +120, online +150) ou resgate o bônus do dia e as missões na tela inicial.</p>
       <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('modes')">⚔ Jogar e ganhar créditos</button>
       <button onclick="closeAppModal()">Voltar</button></div>`);
     return;
@@ -2985,6 +3673,7 @@ function confirmBuy(name){
 function doBuy(name){
   const c=cardByName(name);if(!c)return;
   const p=PRICE(c);
+  if((S.owned[c.n]||0)>=SHOP_CAP){confirmBuy(name);return;}
   if(S.credits<p){confirmBuy(name);return;}
   S.credits-=p;S.owned[c.n]=(S.owned[c.n]||0)+1;saveState();renderApp();
   appModal(`<h2>🎉 Carta nova na sua coleção!</h2>
@@ -2993,33 +3682,98 @@ function doBuy(name){
     <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('deck')">Montar meu deck</button>
     <button onclick="closeAppModal()">Continuar na loja</button></div>`);
 }
-function drawPackCard(){
-  const roll=Math.random();let pool;
-  if(roll<0.08)pool=EXPANSION_CARDS.filter(c=>c.r==="lendaria");
-  else if(roll<0.38)pool=EXPANSION_CARDS.filter(c=>c.r==="especial");
-  else if(roll<0.63)pool=EXPANSION_CARDS.filter(c=>c.t==="magia"||c.t==="armadilha");
-  else pool=EXPANSION_CARDS.filter(c=>c.r==="comum");
-  return pool[Math.floor(Math.random()*pool.length)];
+function drawPackCard(rng,ownedMap){
+  rng=rng||Math.random;
+  const pool=packEligible(ownedMap);
+  if(!pool.length)return null;
+  const total=pool.reduce((a,c)=>a+(PACK_WEIGHT[c.r]||PACK_WEIGHT.comum),0);
+  let roll=rng()*total;
+  for(const c of pool){roll-=(PACK_WEIGHT[c.r]||PACK_WEIGHT.comum);if(roll<0)return c;}
+  return pool[pool.length-1];
 }
 function buyPack(){
   if(S.credits<PACK_PRICE){
     appModal(`<h2>Créditos insuficientes 😢</h2>
-      <p>O Pacote Expansão I custa ● ${PACK_PRICE} e você tem ● ${S.credits.toLocaleString("pt-BR")}.</p>
-      <p class="note">Vença partidas contra o robô (+100 por vitória) ou resgate o bônus do dia na tela inicial.</p>
+      <p>O Pacote de Expansão custa ● ${PACK_PRICE} e você tem ● ${S.credits.toLocaleString("pt-BR")}.</p>
+      <p class="note">Vença partidas (robô +120, online +150) ou resgate o bônus do dia e as missões na tela inicial.</p>
       <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('modes')">⚔ Jogar e ganhar créditos</button>
       <button onclick="closeAppModal()">Voltar</button></div>`);
     return;
   }
+  const sim={...S.owned},got=[];
+  for(let i=0;i<3;i++){
+    const c=drawPackCard(Math.random,sim);
+    if(!c)break;
+    got.push(c);sim[c.n]=(sim[c.n]||0)+1;
+  }
+  if(got.length<3){
+    appModal(`<h2>Coleção completa no limite 🎉</h2>
+      <p>Quase todas as cartas já estão com ${SHOP_CAP} cópias, então o pacote não tem 3 cartas para sortear. Nada foi cobrado.</p>
+      <div class="modalbtns"><button class="primary" onclick="closeAppModal()">Fechar</button></div>`);
+    return;
+  }
   S.credits-=PACK_PRICE;
-  const got=[drawPackCard(),drawPackCard(),drawPackCard()];
   got.forEach(c=>S.owned[c.n]=(S.owned[c.n]||0)+1);
   saveState();renderApp();
-  appModal(`<h2>🎴 Pacote Expansão I aberto!</h2>
+  appModal(`<h2>🎴 Pacote de Expansão aberto!</h2>
     <div class="reveal">${got.map(c=>`<div class="mc">${cardFace(c)}</div>`).join("")}</div>
-    <p>${got.map(c=>"<b>"+esc(c.n)+"</b>").join(" · ")} entraram na sua coleção.
+    <p>${got.map(c=>"<b>"+esc(c.n)+"</b> ("+rarityLabel(c.r).toLowerCase()+")").join(" · ")} entraram na sua coleção.
     Saldo: ● ${S.credits.toLocaleString("pt-BR")}.</p>
     <div class="modalbtns"><button class="gold" onclick="buyPack()">Abrir outro (● ${PACK_PRICE})</button>
     <button class="primary" onclick="closeAppModal();showView('collection')">Ver minha coleção</button>
+    <button onclick="closeAppModal()">Fechar</button></div>`);
+}
+let sellQty=1;
+function sellCard(name,qty){
+  const c=cardByName(name);
+  if(!c||c.set==="base"||!S)return {ok:false,reason:"Carta não vendável."};
+  const owned=S.owned[c.n]||0;
+  qty=Math.max(0,Math.min(owned,Math.floor(qty)||0));
+  if(!qty)return {ok:false,reason:"Você não tem cópias para vender."};
+  const total=SELL_PRICE(c)*qty;
+  S.credits+=total;
+  S.owned[c.n]=owned-qty;
+  if(S.owned[c.n]<=0)delete S.owned[c.n];
+  if(Array.isArray(S.deckActive)){
+    let left=qty;
+    for(let i=S.deckActive.length-1;i>=0&&left>0;i--)
+      if(S.deckActive[i]===c.n){S.deckActive.splice(i,1);left--;}
+    if(S.deckActive.length<30)S.deckActive=null;
+  }
+  if(typeof deckDraft!=="undefined")deckDraft=null;
+  saveState();
+  if(typeof document!=="undefined")renderApp();
+  return {ok:true,qty,total,credits:S.credits,owned:S.owned[c.n]||0};
+}
+function confirmSell(name){
+  const c=cardByName(name);if(!c)return;
+  const owned=S.owned[c.n]||0;
+  if(!owned){toast("Você não tem cópias de "+c.n+" para vender.");return;}
+  sellQty=Math.max(1,Math.min(owned,sellQty||1));
+  appModal(`<h2>Vender ${esc(c.n)}?</h2>
+    <div class="reveal"><div class="mc">${cardFace(c)}</div></div>
+    <p>Você tem <b>×${owned}/${SHOP_CAP}</b>. A loja recompra por <b style="color:var(--gold)">● ${SELL_PRICE(c)}</b> cada (40% do preço de ● ${PRICE(c)}).</p>
+    <div class="qtyrow"><button onclick="changeSellQty('${esc(c.n)}',-1)" aria-label="Menos uma cópia">−</button>
+    <span class="qnum">${sellQty} cópia${sellQty>1?"s":""}</span>
+    <button onclick="changeSellQty('${esc(c.n)}',1)" aria-label="Mais uma cópia">+</button></div>
+    <p>Total: <b style="color:var(--gold)">● ${(SELL_PRICE(c)*sellQty).toLocaleString("pt-BR")}</b> · saldo depois: ● ${(S.credits+SELL_PRICE(c)*sellQty).toLocaleString("pt-BR")}</p>
+    <p class="note">Cópias vendidas saem também do deck ativo, se estiverem nele.</p>
+    <div class="modalbtns"><button class="gold" onclick="doSell('${esc(c.n)}')">Confirmar venda</button>
+    <button onclick="closeAppModal()">Cancelar</button></div>`);
+}
+function changeSellQty(name,delta){
+  const owned=S.owned[name]||0;
+  sellQty=Math.max(1,Math.min(owned,(sellQty||1)+delta));
+  confirmSell(name);
+}
+function doSell(name){
+  const r=sellCard(name,sellQty);
+  if(!r.ok){toast(r.reason);closeAppModal();return;}
+  sellQty=1;
+  appModal(`<h2>💰 Venda feita!</h2>
+    <p>Você vendeu <b>${r.qty} cópia(s)</b> de <b>${esc(name)}</b> por <b style="color:var(--gold)">● ${r.total.toLocaleString("pt-BR")}</b>.</p>
+    <p>Saldo: ● ${r.credits.toLocaleString("pt-BR")} · restam ×${r.owned} na coleção.</p>
+    <div class="modalbtns"><button class="primary" onclick="closeAppModal();showView('shop')">Voltar à loja</button>
     <button onclick="closeAppModal()">Fechar</button></div>`);
 }
 function confirmReset(){
@@ -3034,21 +3788,40 @@ function doReset(){
   toast("Progresso apagado. Amigos, histórico e seu código de jogador foram mantidos.");
 }
 function awardMatch(){
-  if(!G||!G.over||G._rewarded)return "";
-  G._rewarded=true;
+  if(!G||!G.over||!S)return "";
+  ensureV14State();
+  if(!G.matchId)G.matchId="legacy-"+gameToken+"-"+(G._startedAt||0);
+  const matchId=G.matchId;
+  if(S.recordedMatches.includes(matchId)||S.history.some(h=>h&&h.matchId===matchId)){
+    if(!S.recordedMatches.includes(matchId)){S.recordedMatches.push(matchId);saveState();}
+    return S.rewardMsgs[matchId]||G._rewardMsg||"";
+  }
+  const me=G.mode==="online"?viewer():0;
+  const result=G.winner===-1?"draw":(G.mode==="2p"?"win":G.winner===me?"win":"loss");
+  const surrendered=G.surrenderedBy!==null&&G.surrenderedBy!==undefined&&
+    (G.mode==="2p"||G.surrenderedBy===me);
+  const credits=rewardFor(G.mode,result,surrendered);
   S.matches++;
-  let credits=0,xp=0,msg="";
-  if(G.mode==="bot"||G.mode==="online"){
-    const me=G.mode==="online"?viewer():0;
-    if(G.winner===me){S.wins++;credits=100;xp=30;msg="🏆 Vitória! +100 créditos e +30 XP.";}
-    else if(G.winner===-1){S.draws++;credits=50;xp=15;msg="Empate! +50 créditos e +15 XP.";}
-    else{S.losses++;credits=30;xp=10;msg="Derrota… +30 créditos e +10 XP pela partida.";}
-  }else{credits=40;xp=10;msg="Partida de 2 jogadores concluída: +40 créditos e +10 XP.";}
+  let msg="";
+  if(G.mode==="2p"){
+    msg=surrendered?"Partida encerrada por rendição: sem créditos."
+      :"Partida de 2 jogadores concluída: +"+credits+" créditos.";
+  }else if(result==="win"){S.wins++;msg="🏆 Vitória! +"+credits+" créditos.";}
+  else if(result==="draw"){S.draws++;msg="Empate! +"+credits+" créditos.";}
+  else{S.losses++;msg=surrendered?"Você se rendeu: sem créditos nesta partida."
+    :"Derrota… +"+credits+" créditos pela partida.";}
   missionProgress("jogar2");
   if(G.mode==="online")missionProgress("online1");
   if((G.mode==="bot"&&G.winner===0)||(G.mode==="online"&&G.winner===viewer())){missionProgress("vencer1");missionProgress("vencer2");}
   recordMatchHistory(credits);
-  S.credits+=credits;S.xp+=xp;saveState();G._rewardMsg=msg;
+  S.credits+=credits;
+  S.recordedMatches.push(matchId);
+  if(S.recordedMatches.length>200)S.recordedMatches=S.recordedMatches.slice(-200);
+  S.rewardMsgs[matchId]=msg;
+  const msgKeys=Object.keys(S.rewardMsgs);
+  if(msgKeys.length>200)msgKeys.slice(0,msgKeys.length-200).forEach(k=>delete S.rewardMsgs[k]);
+  G._rewarded=true;G._rewardMsg=msg;
+  saveState();
   const coin=$("matchCredits");if(coin)coin.textContent="● "+S.credits.toLocaleString("pt-BR");
   return msg;
 }
@@ -3064,11 +3837,22 @@ function toggleSettings(force){
 }
 function surrenderMatch(){
   if(!G||G.over){toggleSettings(false);return;}
-  if(!confirm("Desistir desta partida?"))return;
+  if(!confirm("Render-se? Você perde a partida e não ganha créditos por ela."))return;
+  abortTribute(true);closeSummonChoice(false);
   toggleSettings(false);
-  if(G.mode==="online"&&ON.role==="guest"){sendOnline({type:"surrender"});toast("Você desistiu. Avisando seu amigo…");return;}
+  if(G.mode==="online"&&ON.role==="guest"){
+    G.surrenderedBy=viewer();
+    sendOnline({type:"surrender"});
+    toast("Você se rendeu. Avisando seu amigo…");
+    const b=$("surrenderBtn");if(b)b.disabled=true;
+    return;
+  }
   const loser=G.mode==="bot"?0:G.mode==="online"?viewer():G.current;
-  P(loser).hp=0;log(P(loser).name+" desistiu da partida.");checkEnd();render();if(G.mode==="online"&&ON.role==="host")broadcastOnlineState();maybeEndScreen();
+  G.surrenderedBy=loser;
+  P(loser).hp=0;log(P(loser).name+" se rendeu.");
+  checkEnd();render();
+  if(G.mode==="online"&&ON.role==="host")broadcastOnlineState();
+  maybeEndScreen();
 }
 
 /* ===== v12: online com código de sala, amigos e histórico =====
@@ -3079,7 +3863,7 @@ function surrenderMatch(){
 const ON={peer:null,peerReady:false,roomPeer:null,conn:null,role:null,myIndex:0,
   roomCode:"",oppId:"",oppName:"",oppAvatar:"👹",oppAvatarPhoto:"",oppDeck:null,inMatch:false,
   presence:{},actionQueue:Promise.resolve(),applyQueue:Promise.resolve(),seq:0,lastSeq:0,seenEvents:new Set(),originId:null,pendingAnim:null,optimistic:false,
-  reconnectTimer:null,leaving:false,pendingInvite:null,startedAt:0};
+  reconnectTimer:null,leaving:false,pendingInvite:null,startedAt:0,rematchDismissedFor:null,rematchPendingFor:null};
 function genPlayerId(){
   const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";
   const buf=new Uint32Array(10);
@@ -3256,14 +4040,11 @@ function guestReceiveMessage(data){
   else if(data.type==="state"&&data.state){
     applyOnlineState(data.state,false);
   }
-  else if(data.type==="rematch-request"){
-    appModal(`<h2>🔁 Revanche?</h2><p><b>${esc(ON.oppName)}</b> pediu uma revanche.</p>
-      <div class="modalbtns"><button class="gold" onclick="closeAppModal();sendOnline({type:'rematch-accept'})">Aceitar revanche</button>
-      <button onclick="closeAppModal();sendOnline({type:'rematch-decline'})">Agora não</button></div>`);
-  }
+  else if(data.type==="rematch-request"){showRematchPrompt();}
+  else if(data.type==="rematch-decline"){if(ON.inMatch)toast(ON.oppName+" não quis revanche agora.");}
   else if(data.type==="emote"){showEmote(data.emote,ON.oppName);}
   else if(data.type==="leave"){
-    if(G&&!G.over){G.winner=viewer();G.over=true;log(ON.oppName+" saiu da partida. Você venceu por abandono.");render();maybeEndScreen();}
+    if(G&&!G.over){G.surrenderedBy=1-viewer();G.winner=viewer();G.over=true;log(ON.oppName+" saiu da partida. Você venceu por abandono.");render();maybeEndScreen();}
     ON.inMatch=false;
   }
 }
@@ -3272,17 +4053,13 @@ function hostReceiveMessage(data){
     ON.actionQueue=ON.actionQueue.then(()=>hostExecuteAction(data.action)).catch(()=>{});
   }
   else if(data.type==="surrender"){
-    if(G&&!G.over){P(1).hp=0;log(P(1).name+" desistiu da partida.");checkEnd();render();broadcastOnlineState();maybeEndScreen();}
+    if(G&&!G.over){G.surrenderedBy=1;P(1).hp=0;log(P(1).name+" se rendeu.");checkEnd();render();broadcastOnlineState();maybeEndScreen();}
   }
-  else if(data.type==="rematch-request"){
-    appModal(`<h2>🔁 Revanche?</h2><p><b>${esc(ON.oppName)}</b> pediu uma revanche.</p>
-      <div class="modalbtns"><button class="gold" onclick="closeAppModal();startOnlineMatchHost()">Aceitar revanche</button>
-      <button onclick="closeAppModal();sendOnline({type:'rematch-decline'})">Agora não</button></div>`);
-  }
-  else if(data.type==="rematch-accept"){toast(ON.oppName+" aceitou a revanche!");startOnlineMatchHost();}
-  else if(data.type==="rematch-decline"){toast(ON.oppName+" não quis revanche agora.");}
+  else if(data.type==="rematch-request"){showRematchPrompt();}
+  else if(data.type==="rematch-accept"){if(rematchAllowed()){toast(ON.oppName+" aceitou a revanche!");startOnlineMatchHost();}}
+  else if(data.type==="rematch-decline"){if(ON.inMatch)toast(ON.oppName+" não quis revanche agora.");}
   else if(data.type==="leave"){
-    if(G&&!G.over){G.winner=0;G.over=true;log(ON.oppName+" saiu da partida. Você venceu por abandono.");render();broadcastOnlineState();maybeEndScreen();}
+    if(G&&!G.over){G.surrenderedBy=1;G.winner=0;G.over=true;log(ON.oppName+" saiu da partida. Você venceu por abandono.");render();broadcastOnlineState();maybeEndScreen();}
     ON.inMatch=false;
   }
   else if(data.type==="emote"){showEmote(data.emote,ON.oppName);}
@@ -3333,9 +4110,10 @@ function hostBroadcastEvent(anim){
   ON.pendingAnim=null;
 }
 function startOnlineMatchHost(){
+  clearTributeVisual();closeSummonChoice(false);
   gameToken++;autoToken++;animLock=true;pendingShowcase=null;sel=null;sacSel=[];descCard=null;
   const es=$("endScreen");if(es)es.classList.remove("on");
-  ON.inMatch=true;ON.leaving=false;ON.startedAt=Date.now();ON.seq=0;ON.lastSeq=0;ON.seenEvents=new Set();ON.originId=null;ON.pendingAnim=null;ON.optimistic=false;
+  ON.inMatch=true;ON.leaving=false;ON.rematchPendingFor=null;ON.startedAt=Date.now();ON.seq=0;ON.lastSeq=0;ON.seenEvents=new Set();ON.originId=null;ON.pendingAnim=null;ON.optimistic=false;
   newGame("online",Math.random,{playerDeck:myDeckNames(),opponentDeck:ON.oppDeck||opponentDeckNames()});
   G.players[0].name=S.name;G.players[1].name=ON.oppName;G._startedAt=ON.startedAt;
   $("screenApp").classList.remove("on");$("screenMatch").classList.add("on");
@@ -3359,15 +4137,16 @@ function filteredStateFor(idx){
   return {
     mode:"online",deck:G.deck.map((c,i)=>({n:"Carta oculta",t:"oculta",id:-(i+1)})),
     deckNames:G.deckNames.slice(),playerDeck:G.playerDeck.slice(),opponentDeck:G.opponentDeck.slice(),
-    deckOwner:G.deckOwner,starter:G.starter,dragon:{...G.dragon},turn:G.turn,current:G.current,
-    phase:G.phase,over:G.over,winner:G.winner,summoned:G.summoned,effectUsed:G.effectUsed,
+    deckOwner:G.deckOwner,starter:G.starter,dragon:{...G.dragon},cfg:G.cfg?{...G.cfg}:undefined,turn:G.turn,current:G.current,
+    phase:G.phase,over:G.over,winner:G.winner,summoned:G.summoned,summonCount:G.summonCount||0,summonedNonCommon:!!G.summonedNonCommon,effectUsed:G.effectUsed,
     firstTurnDone:G.firstTurnDone,log:G.log.map(sanitize),_startedAt:G._startedAt||ON.startedAt,
+    matchId:G.matchId||null,surrenderedBy:G.surrenderedBy===undefined?null:G.surrenderedBy,
     pendingDragonStrikes:JSON.parse(JSON.stringify(G.pendingDragonStrikes||[])),strikeSeq:G.strikeSeq||0,
     _seq:ON.seq,_originEventId:ON.originId||null,
     _anim:ON.pendingAnim?(()=>{const a=JSON.parse(JSON.stringify(ON.pendingAnim));
       a.seq=ON.seq;if(a.text)a.text=sanitize(a.text);if(a.title)a.title=sanitize(a.title);return a;})():null,
     players:G.players.map((pl,p)=>({
-      name:pl.name,hp:pl.hp,heldGolpes:(pl.heldGolpes||[]).map(cloneCard),
+      name:pl.name,hp:pl.hp,dragonBlessing:!!pl.dragonBlessing,heldGolpes:(pl.heldGolpes||[]).map(cloneCard),
       hand:pl.hand.map((c,i)=>p===idx?cloneCard(c):{n:"Carta oculta",t:"oculta",id:-(1000+i)}),
       units:pl.units.map(u=>{
         if(!u)return null;
@@ -3431,6 +4210,7 @@ async function playOnlineAnim(anim,before){
   }
 }
 function applyOnlineState(state,isCoin){
+  if(ON.leaving||!ON.inMatch)return ON.applyQueue; /* estado tardio não ressuscita partida encerrada */
   if(state&&state._seq){
     if(!isCoin&&state._seq<=ON.lastSeq)return ON.applyQueue; /* duplicado/fora de ordem */
     if(state._seq>ON.lastSeq)ON.lastSeq=state._seq;
@@ -3442,7 +4222,7 @@ function applyOnlineState(state,isCoin){
     const ownOptimistic=!!(state._originEventId&&ON.seenEvents.has(state._originEventId));
     const anim=state._anim||null;
     G=state;G.rng=Math.random;
-    if(G.current!==viewer()){sel=null;sacSel=[];}
+    if(G.current!==viewer()||G.over){clearTributeVisual();closeSummonChoice(false);sel=null;sacSel=[];}
     render();
     if(before&&!ownOptimistic)await playOnlineAnim(anim,before);
     render();
@@ -3478,23 +4258,46 @@ function onlineDisconnected(){
   }
 }
 function leaveOnlineMatch(notify){
+  dismissRematch();
   if(notify&&ON.inMatch)sendOnline({type:"leave"});
   ON.inMatch=false;ON.leaving=true;
   clearTimeout(ON.reconnectTimer);
   if(ON.conn){try{ON.conn.close();}catch(e){}ON.conn=null;}
   cancelRoom(true);
 }
-function requestRematch(){
+function dismissRematch(){
+  if(G&&G.mode==="online"&&G.matchId)ON.rematchDismissedFor=G.matchId;
+  ON.rematchPendingFor=null;
   const es=$("endScreen");if(es)es.classList.remove("on");
-  if(ON.role==="host"){
-    sendOnline({type:"rematch-request"});
-    toast("Pedido de revanche enviado. Se ele aceitar, a nova partida começa.");
-    // dono também pode começar direto se o convidado aceitar pelo prompt dele;
-    // aqui aguardamos o aceite para não atropelar.
-  }else{
-    sendOnline({type:"rematch-request"});
-    toast("Pedido de revanche enviado para "+ON.oppName+".");
-  }
+}
+function rematchAllowed(){
+  return !!(ON.inMatch&&!ON.leaving&&G&&G.mode==="online"&&G.over&&
+    ON.rematchDismissedFor!==G.matchId);
+}
+function showRematchPrompt(){
+  if(!rematchAllowed())return;
+  if(ON.rematchPendingFor===G.matchId)return;
+  ON.rematchPendingFor=G.matchId;
+  appModal(`<h2>🔁 Revanche?</h2><p><b>${esc(ON.oppName)}</b> pediu uma revanche.</p>
+    <div class="modalbtns"><button class="gold" onclick="acceptRematchPrompt()">Aceitar revanche</button>
+    <button onclick="declineRematchPrompt()">Agora não</button></div>`);
+}
+function acceptRematchPrompt(){
+  ON.rematchPendingFor=null;closeAppModal();
+  const es=$("endScreen");if(es)es.classList.remove("on");
+  if(ON.role==="host")startOnlineMatchHost();
+  else{sendOnline({type:"rematch-accept"});toast("Revanche aceita! Aguardando a nova partida…");}
+}
+function declineRematchPrompt(){
+  if(G&&G.matchId)ON.rematchDismissedFor=G.matchId;
+  ON.rematchPendingFor=null;closeAppModal();
+  sendOnline({type:"rematch-decline"});
+}
+function requestRematch(){
+  if(!rematchAllowed())return;
+  const es=$("endScreen");if(es)es.classList.remove("on");
+  sendOnline({type:"rematch-request"});
+  toast("Pedido de revanche enviado. Se ele aceitar, a nova partida começa.");
 }
 /* amigos */
 function saveFriend(f){
@@ -3571,7 +4374,9 @@ function inviteFriend(id){
 }
 /* histórico */
 function recordMatchHistory(credits){
-  if(!S||!G)return;
+  if(!S||!G)return false;
+  ensureV14State();
+  if(G.matchId&&S.history.some(h=>h&&h.matchId===G.matchId))return false;
   const me=G.mode==="online"?viewer():0;
   const oppName=G.mode==="bot"?"Robô":G.mode==="online"?ON.oppName:P(1-me).name;
   const result=G.winner===-1?"draw":(G.mode==="2p"?"win":G.winner===me?"win":"loss");
@@ -3580,7 +4385,7 @@ function recordMatchHistory(credits){
   const deckOwnerTxt=G.mode==="2p"?(G.deckOwner===0?"deck do Jogador 1":"deck do Jogador 2")
     :(G.deckOwner===me?"seu deck":"deck do adversário");
   const dur=G._startedAt?Math.max(0,Math.round((Date.now()-G._startedAt)/1000)):0;
-  S.history.unshift({date:Date.now(),opponent:oppName,mode:G.mode,result,resultTxt,
+  S.history.unshift({date:Date.now(),matchId:G.matchId||null,opponent:oppName,mode:G.mode,result,resultTxt,
     deckOwner:deckOwnerTxt,turns:G.turn,duration:dur,credits});
   S.history=S.history.slice(0,100);
   if(G.mode==="online"&&ON.oppId){
@@ -3588,12 +4393,15 @@ function recordMatchHistory(credits){
     if(f){if(result==="win")f.wins=(f.wins||0)+1;else if(result==="loss")f.losses=(f.losses||0)+1;else f.draws=(f.draws||0)+1;f.lastPlayed=Date.now();}
   }
   saveState();renderHistory();renderOnline();
+  return true;
 }
 function renderHistory(){
   const box=$("historyList");if(!box||!S)return;
   if(!S.history.length){box.innerHTML='<p class="note">Nenhuma partida registrada ainda. Jogue contra o robô, com um amigo no mesmo aparelho ou online, e ela aparece aqui.</p>';return;}
   const modeTxt={bot:"Contra o robô","2p":"2 jogadores",online:"Online"};
-  box.innerHTML=S.history.map(h=>{
+  const seenHist=new Set();
+  const hist=S.history.filter(h=>{if(!h||!h.matchId)return true;if(seenHist.has(h.matchId))return false;seenHist.add(h.matchId);return true;});
+  box.innerHTML=hist.map(h=>{
     const d=new Date(h.date);
     const dur=h.duration?Math.floor(h.duration/60)+"min "+String(h.duration%60).padStart(2,"0")+"s":"—";
     return `<div class="histrow">
@@ -3606,6 +4414,7 @@ function renderHistory(){
 function clearHistory(){
   if(!confirm("Apagar todo o histórico de partidas?"))return;
   S.history=[];saveState();renderHistory();toast("Histórico apagado.");
+  /* recordedMatches fica: partida já registrada não volta a registrar */
 }
 
 
@@ -3655,7 +4464,22 @@ function renderArtHelp(){
 /* ---- estado novo (compatível com salvamento antigo) ---- */
 function ensureV14State(){
   if(!S)return;
+  if("xp" in S)delete S.xp; /* v16: progresso antigo ignorado, save continua válido */
+  if(!Array.isArray(S.recordedMatches))S.recordedMatches=[];
+  if(!S.rewardMsgs||typeof S.rewardMsgs!=="object")S.rewardMsgs={};
+  if(Array.isArray(S.history)){
+    const seen=new Set();
+    S.history=S.history.filter(h=>{
+      if(!h||!h.matchId)return true;
+      if(seen.has(h.matchId))return false;
+      seen.add(h.matchId);return true;
+    });
+  }
   if(!("deckActive" in S))S.deckActive=null;
+  /* v15: quem tinha salvo exatamente o deck base antigo (30, 1 lendária)
+     migra para o novo padrão de 32 com 3 lendárias; deck customizado fica. */
+  if(Array.isArray(S.deckActive)&&S.deckActive.length===30&&!S.deckActive.some(n=>/Azrael|Bahamut/.test(n))
+     &&S.deckActive.every(n=>BASE_DECK.includes(n)))S.deckActive=null;
   if(!S.missions||typeof S.missions!=="object")S.missions={date:"",progress:{},claimed:{}};
   if(!S.cosmetics||typeof S.cosmetics!=="object")S.cosmetics={owned:[],equipped:{}};
   if(!Array.isArray(S.cosmetics.owned))S.cosmetics.owned=[];
@@ -3666,7 +4490,7 @@ function ensureV14State(){
 }
 
 /* ---- montador de deck: Meu deck ≠ Minhas cartas ---- */
-const DECK_MIN=30;
+const DECK_MIN=30,DECK_MAX=40;
 function ownedPoolCounts(){
   const pool={};
   BASE_DECK.forEach(n=>pool[n]=(pool[n]||0)+1);
@@ -3674,11 +4498,15 @@ function ownedPoolCounts(){
   return pool;
 }
 function defaultDeckNames(){
-  const ownedExp=EXPANSION_CARDS.filter(c=>S&&(S.owned[c.n]||0)>0).map(c=>c.n);
+  /* padrão: base de 32 + até 8 expansões (4 comuns, 3 especiais, 1 lendária), teto de 40 */
+  const byRarity=r=>EXPANSION_CARDS.filter(c=>S&&(S.owned[c.n]||0)>0&&c.r===r)
+    .sort((a,b)=>((b.t==="unidade")-(a.t==="unidade"))||(PRICE(b)-PRICE(a)));
+  const ownedExp=[...byRarity("comum").slice(0,4),...byRarity("especial").slice(0,3),
+    ...byRarity("lendaria").slice(0,1)].slice(0,DECK_MAX-BASE_DECK.length).map(c=>c.n);
   return [...BASE_DECK,...ownedExp];
 }
 function validDeckNames(names){
-  if(!Array.isArray(names)||names.length<DECK_MIN)return null;
+  if(!Array.isArray(names)||names.length<DECK_MIN||names.length>DECK_MAX)return null;
   const pool=ownedPoolCounts(),used={};
   for(const n of names){used[n]=(used[n]||0)+1;if(!pool[n]||used[n]>pool[n])return null;}
   return names.slice();
@@ -3695,13 +4523,16 @@ function deckDraftNames(){
 function deckToggle(name,add){
   const draft=deckDraftNames(),pool=ownedPoolCounts();
   const inDeck=draft.filter(n=>n===name).length;
-  if(add){if(inDeck<(pool[name]||0))draft.push(name);}
+  if(add){
+    if(draft.length>=DECK_MAX){toast("Deck ativo no máximo de "+DECK_MAX+" cartas. Tire alguma antes de pôr outra.");return;}
+    if(inDeck<(pool[name]||0))draft.push(name);
+  }
   else{const i=draft.indexOf(name);if(i>=0)draft.splice(i,1);}
   renderDeck();
 }
 function deckSave(){
   const v=validDeckNames(deckDraftNames());
-  if(!v){toast("Seu deck ativo precisa de pelo menos "+DECK_MIN+" cartas das que você tem.");return false;}
+  if(!v){toast("Seu deck ativo precisa de "+DECK_MIN+" a "+DECK_MAX+" cartas das que você tem.");return false;}
   S.deckActive=v;saveState();renderDeck();
   toast("Deck ativo salvo com "+v.length+" cartas! 🎴");
   return true;
@@ -3711,9 +4542,9 @@ function renderDeck(){
   const grid=$("deckGrid");if(!grid||!S)return;
   ensureV14State();
   const draft=deckDraftNames(),pool=ownedPoolCounts(),comp=deckComposition(draft);
-  const ok=draft.length>=DECK_MIN;
+  const ok=draft.length>=DECK_MIN&&draft.length<=DECK_MAX;
   $("deckHead").innerHTML="Deck ativo: <span class=\"deckcount "+(ok?"ok":"bad")+"\">"+draft.length+" cartas</span>"+
-    (ok?" — pronto para jogar.":" — faltam "+(DECK_MIN-draft.length)+" para o mínimo de "+DECK_MIN+".")+
+    (ok?" — pronto para jogar (mínimo "+DECK_MIN+", máximo "+DECK_MAX+").":draft.length<DECK_MIN?" — faltam "+(DECK_MIN-draft.length)+" para o mínimo de "+DECK_MIN+".":" — passou do máximo de "+DECK_MAX+".")+
     " Toque em <b>− tirar</b> para deixar sobressalente e em <b>+ pôr</b> para trazer de volta.";
   $("deckSummary").innerHTML=[["Total",comp.total],["Comuns",comp.comum],["Especiais",comp.especial],
     ["Lendárias",comp.lendaria],["Magias",comp.magia],["Armadilhas",comp.armadilha],
@@ -3950,6 +4781,7 @@ function iconBtn(icon,label,fn,primary){
 function initIconHoldLabels(){
   let timer=null;
   document.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
     const b=e.target.closest&&e.target.closest(".iconbtn");if(!b)return;
     timer=setTimeout(()=>b.classList.add("showlbl"),420);
   });
@@ -3979,11 +4811,13 @@ function dragDropAction(kind,fromIdx,drop){
 function initDrag(){
   let drag=null;
   document.addEventListener("pointerdown",e=>{
-    if(!G||animLock||!isHumanTurn())return;
+    if(!G||animLock||!isHumanTurn()||tributeFlow||summonPending)return;
+    if(e.pointerType==="mouse"&&e.button!==2)return; /* PC: arrastar só com o botão direito */
     const handEl2=e.target.closest&&e.target.closest("#hand [data-hand]");
     const unitEl2=e.target.closest&&e.target.closest("#myUnits [data-unit]");
     if(!handEl2&&!unitEl2)return;
     const el=handEl2||unitEl2;
+    if(e.pointerType==="mouse")e.preventDefault();
     drag={kind:handEl2?"hand":"unit",
       idx:handEl2?+el.dataset.hand:+el.dataset.unit.split("-")[1],
       x0:e.clientX,y0:e.clientY,el,ghost:null,moved:false};
@@ -4025,11 +4859,10 @@ function initDrag(){
     if(!drop)return;
     const plan=dragDropAction(d.kind,d.idx,drop);
     if(!plan){hint("Solte a carta dourada sobre o seu campo (ou sobre o alvo, para atacar).");return;}
-    if(plan.action==="summon-choice"){sel={kind:"hand",idx:plan.handIdx};sacSel=[];setDesc(P(G.current).hand[plan.handIdx]);render();
-      hint("Escolha: olho aberto invoca face pra cima, olho fechado invoca oculta (blefe).");}
+    if(plan.action==="summon-choice"){openSummonChoice(plan.handIdx);}
     else if(plan.action==="effect"){sel={kind:"hand",idx:plan.handIdx};sacSel=[];
       const c=P(G.current).hand[plan.handIdx];
-      if(["golpe","muralha","troca","oraculo","correntes"].includes(c.fx)){render();hint("Agora toque no alvo de "+c.n+".");}
+      if(TARGET_FX.includes(c.fx)){render();hint("Agora toque no alvo de "+c.n+".");}
       else performEffect();}
     else if(plan.action==="attack"){sel={kind:"attacker",idx:plan.slot};performAttack(G.current,plan.slot,plan.target);}
   });
@@ -4038,13 +4871,13 @@ function initDrag(){
 
 /* ---- tutorial guiado (só na primeira vez + botão para refazer) ---- */
 const TUTORIAL_STEPS=[
- {t:"Bem-vindo ao Mitorya! 🎴",p:"Você e seu adversário têm 20 de vida. Vença reduzindo a vida dele a zero. O Dragão no centro é um objetivo extra: quem der o golpe final nele ganha recompensa."},
+ {t:"Bem-vindo ao Mitorya! 🎴",p:"Você e seu adversário têm 15 de vida e campo de 4 Unidades + 3 Efeitos/armadilhas. Vença reduzindo a vida dele a zero. O Dragão no pedestal no centro é o objetivo disputado: quem der o golpe final compra 2 cartas e ganha a Bênção (+1 ATK permanente para todo o time)."},
  {t:"As fases do turno",p:"Cada turno passa por Compra → Invocação → Efeitos → Revelação → Ataque. O botão redondo de setinhas avança a fase; a bandeirinha encerra o turno. Segure o botão para ver o nome dele."},
- {t:"Invocar e blefar",p:"Arraste uma Unidade dourada da mão para o seu campo (ou clique nela). Olho aberto = face pra cima. Olho fechado = oculta, um blefe: o adversário não sabe quem é até atacar."},
- {t:"Bolinhas de tributo ●●",p:"Carta com 1 bolinha no canto precisa de 1 sacrifício; com 2 bolinhas, 2 sacrifícios. Comum não tem bolinha e entra de graça. Na carta grande à esquerda está escrito quantos sacrifícios ela pede."},
- {t:"Atacar",p:"Na fase de Ataque, arraste sua Unidade para cima da Unidade inimiga (ou clique nas duas). ATK maior que a DEF vence e o dono perde a diferença. ATK igual à DEF: as duas morrem. Sem Unidade inimiga em campo, ataque direto com as espadas."},
- {t:"Golpe do Dragão 🔥",p:"Ao comprar Golpe no Dragão, ele fica guardado e acerta sozinho no começo do seu próximo turno. Cinco golpes derrubam o Dragão."},
- {t:"Deck, loja e missões",p:"Em Meu deck você monta seu deck ativo (mínimo 30 cartas) e deixa o resto sobressalente. Missões diárias rendem créditos para cartas de expansão, emotes, avatares, molduras e tabuleiros na loja."},
+ {t:"Invocar e blefar",p:"Você pode invocar até 2 Unidades por turno, desde que pelo menos uma seja Comum. Clique numa Unidade dourada da mão e escolha o estilo no meio da tela (no PC, arrastar é com o botão direito do mouse; no celular, com o toque). Se pedir tributo, a tela escurece e só as Unidades tributáveis piscam. Olho aberto = face pra cima. Olho fechado = oculta, um blefe: o adversário não sabe quem é até atacar."},
+ {t:"Bolinhas de tributo ●●",p:"Carta com 1 bolinha no canto precisa de 1 sacrifício; com 2 bolinhas, 2 sacrifícios. Comum não tem bolinha e entra de graça. No inspetor à esquerda (no celular, na carta grande) está escrito quantos sacrifícios ela pede."},
+ {t:"Atacar",p:"Na fase de Ataque, arraste sua Unidade para cima da Unidade inimiga (botão direito no PC, toque no celular) ou clique nas duas. ATK maior que a DEF vence e o dono perde a diferença. ATK igual à DEF: as duas morrem. Sem Unidade inimiga em campo, ataque direto com as espadas."},
+ {t:"Golpe do Dragão 🔥",p:"Ao comprar Golpe no Dragão, ele fica guardado (o adversário vê!) e acerta sozinho no começo do seu próximo turno. Três golpes derrubam o Dragão. Com 1 de vida ele fica EXPOSTO: conteste o golpe final no seu turno antes que o Golpe guardado do adversário acerte."},
+ {t:"Deck, loja e missões",p:"Em Meu deck você monta seu deck ativo (30 a 40 cartas) e deixa o resto sobressalente. Missões diárias rendem créditos para cartas de expansão, emotes, avatares, molduras e tabuleiros na loja."},
  {t:"Pronto para jogar! ⚔",p:"Comece contra o robô para treinar. Depois crie uma sala online e mande o código MITORYA para um amigo. Boa partida!"},
 ];
 let tutorialStep=-1;
@@ -4081,9 +4914,6 @@ function maybeFirstTutorial(){
 
 if(typeof document!=="undefined"){
   document.addEventListener("DOMContentLoaded",()=>{
-    $("modeBot").onclick=()=>startUI("bot");
-    $("mode2p").onclick=()=>startUI("2p");
-    $("newGame").onclick=()=>startUI(G?G.mode:"bot");
     $("advBtn").onclick=advanceBtn;
     $("logBtn").onclick=()=>$("logBox").classList.toggle("open");
     $("rulesBtn").onclick=()=>$("rulesOv").classList.add("on");
@@ -4098,7 +4928,7 @@ if(typeof document!=="undefined"){
       await showBanner(phaseBannerText(G.phase),800);scheduleAutoCheck();};
     $("appModal").addEventListener("click",e=>{if(e.target.id==="appModal")closeAppModal();});
     $("settingsMenu").addEventListener("click",e=>{if(e.target.id==="settingsMenu")toggleSettings(false);});
-    loadState();initInspect();initDrag();initIconHoldLabels();refreshSpeedSoundBtns();initOnline();
+    loadState();initInspect();initDrag();initIconHoldLabels();initSummonFlow();refreshSpeedSoundBtns();initOnline();
     let _rsz;window.addEventListener("resize",()=>{clearTimeout(_rsz);_rsz=setTimeout(()=>{if(G)render();},160);});
     document.querySelectorAll(".dragonArt").forEach(e=>e.innerHTML=DRAGON_SVG);
     if(isMobile()){
@@ -4114,6 +4944,8 @@ if(typeof module!=="undefined"&&module.exports){
     dailyMissions,missionProgress,claimMission,COSMETICS,buyCosmetic,equipCosmetic,ownsCosmetic,PHOTO_COST,applyAvatarPhoto,
     exportSaveCode,importSaveCode,dragDropAction,iconBtn,ACTION_ICONS,TUTORIAL_STEPS,startTutorial,skipTutorial,finishTutorial,maybeFirstTutorial,
     defaultState,loadState,saveState,ensureV14State,sacrificeCost,renderDesc,avatarInnerHTML,
+    PRICE,SELL_PRICE,PACK_PRICE,PACK_WEIGHT,SHOP_CAP,REWARDS,rewardFor,packEligible,packChance,drawPackCard,sellCard,
+    awardMatch,recordMatchHistory,summonBlockReason,tributeToggle,botEffectPlan,DECK_MAX,
     get G(){return G;},setPhase:v=>{G.phase=v;},get S(){return S;},set S(v){S=v;},get tutorialStep(){return tutorialStep;}};
 }
 </script>

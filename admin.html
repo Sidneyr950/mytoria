@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mitorya — Painel Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0824;--bg2:#0b0e1a;--panel:rgba(32,28,78,.82);--panel2:rgba(18,15,50,.92);
+  --border:#454aa0;--border2:#646ad0;--blue:#2f7bff;
+  --gold:#f5c04e;--gold2:#ffdf7e;--txt:#f5f6ff;--mut:#c2c6f2;--red:#ff5a6a;--green:#4ade80;
+  --serif:'Cinzel',serif;--sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1100px 600px at 50% -10%,#2a2070 0%,var(--bg) 55%,var(--bg2) 100%);
+  color:var(--txt);font-family:var(--sans);padding:18px 14px 60px}
+h1,h2,h3{font-family:var(--serif);color:var(--gold2);letter-spacing:.04em;margin:.2em 0 .5em}
+h1{font-size:clamp(26px,5vw,40px);text-align:center}
+h1 .sub{display:block;font-size:13px;font-family:var(--sans);color:var(--mut);letter-spacing:.22em;text-transform:uppercase;margin-top:4px}
+.wrap{max-width:1060px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(0,0,0,.38)}
+.note{color:var(--mut);font-size:14px;line-height:1.5}
+.err{color:var(--red);font-weight:700;min-height:1.2em}
+.ok{color:var(--green);font-weight:700}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border2);
+  background:var(--panel2);color:var(--txt);font-family:var(--sans);font-size:16px;min-height:48px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button{font-family:var(--sans);font-weight:800;border-radius:12px;border:1px solid var(--border2);
+  background:var(--panel2);color:var(--txt);padding:11px 18px;cursor:pointer;min-height:46px;font-size:15px}
+button:hover{border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a05;border-color:var(--gold)}
+button.primary{background:linear-gradient(180deg,#3b82f6,var(--blue));color:#fff;border-color:var(--blue)}
+button.danger{border-color:var(--red);color:var(--red)}
+button.small{min-height:38px;padding:7px 12px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.row .narrow{flex:0 0 auto}
+#loginBox,#deniedBox{max-width:460px;margin:26px auto}
+#deniedBox{text-align:center;border-color:var(--red)}
+#deniedBox h2{color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.tabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a05;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-top:14px}
+.item{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.item .thumb{height:92px;border-radius:10px;background:radial-gradient(circle at 50% 38%,#3a2f8a,#141038 75%);
+  display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+.item .thumb img{width:100%;height:100%;object-fit:cover}
+.item b{font-size:15px;line-height:1.25}
+.item .meta{color:var(--mut);font-size:12.5px;line-height:1.45}
+.item .price{color:var(--gold);font-weight:900}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;padding:2px 8px;border-radius:99px;
+  border:1px solid var(--gold);color:var(--gold2);text-transform:uppercase}
+.badge.resgate{border-color:#c084fc;color:#e9d5ff}
+.badge.base{border-color:var(--border2);color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(100,106,208,.35);vertical-align:top;word-break:break-word}
+th{color:var(--gold2);font-family:var(--serif);font-size:13px;letter-spacing:.05em}
+code{background:rgba(0,0,0,.4);padding:2px 7px;border-radius:7px;color:var(--gold2);font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat .box{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.stat .v{font-size:24px;font-weight:900;color:var(--gold2)}
+.stat .k{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+fieldset{border:1px solid var(--border);border-radius:14px;margin:16px 0;padding:6px 16px 16px}
+legend{font-family:var(--serif);color:var(--gold2);padding:0 8px;font-weight:700}
+#modal{position:fixed;inset:0;background:rgba(4,3,22,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal.on{display:flex}
+#modal .box{background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:22px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
+.bigcode{font-size:clamp(20px,6vw,30px);text-align:center;letter-spacing:.06em;margin:14px 0}
+.hidden{display:none!important}
+details{margin:10px 0}summary{cursor:pointer;color:var(--gold2);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--border2);border-radius:99px;padding:3px 10px;font-size:12.5px;color:var(--mut)}
+@media(max-width:640px){.row>*{flex:1 1 100%}.row .narrow{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚔️ MITORYA <span class="sub">Painel do Admin</span></h1>
+
+  <!-- ============ LOGIN (primeira tela, sempre) ============ -->
+  <section id="loginBox" class="panel">
+    <h2>Entrar</h2>
+    <p class="note">Use a <b>mesma conta do jogo</b>. Só entra quem estiver na lista de admins do Firebase
+      (coleção <code>admins</code>) — o endereço secreto desta página <b>não</b> é a proteção;
+      quem protege são as regras do Firestore.</p>
+    <label for="loginId">Usuário ou e-mail</label>
+    <input id="loginId" autocomplete="username" placeholder="seu nick ou seu e-mail">
+    <label for="loginPass">Senha</label>
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="sua senha do jogo">
+    <p class="err" id="loginErr"></p>
+    <button class="gold" id="btnLogin" style="width:100%">Entrar</button>
+    <p class="note" style="text-align:center;margin:14px 0 8px">— ou —</p>
+    <button class="primary" id="btnGoogle" style="width:100%">Entrar com Google</button>
+    <p class="note" id="loginStatus"></p>
+  </section>
+
+  <!-- ============ ACESSO NEGADO ============ -->
+  <section id="deniedBox" class="panel hidden">
+    <h2>⛔ Acesso negado</h2>
+    <p class="note">Você entrou como <b id="deniedWho"></b>, mas essa conta <b>não é admin</b> do Mitorya.
+      Nenhuma função do painel fica disponível.</p>
+    <p class="note">Se você é o dono do jogo, falta criar o documento <code>admins/{seu UID}</code>
+      no console do Firebase — o passo a passo está no tutorial do admin.</p>
+    <button id="btnDeniedLogout">Sair e tentar outra conta</button>
+  </section>
+
+  <!-- ============ PAINEL (só depois de confirmar admin) ============ -->
+  <main id="panelBox" class="hidden">
+    <div class="panel row" style="align-items:center">
+      <div>👑 Admin: <b id="adminWho"></b><div class="note" id="adminUid"></div></div>
+      <button class="narrow" id="btnLogout">Sair</button>
+    </div>
+
+    <nav class="tabs">
+      <button data-tab="itens" class="on">🎁 Itens e códigos</button>
+      <button data-tab="jogador">🧙 Jogador por nick</button>
+      <button data-tab="registro">📜 Registro (audit)</button>
+    </nav>
+
+    <!-- ---- ABA ITENS ---- -->
+    <section id="tab-itens" class="panel">
+      <h2>Itens do jogo</h2>
+      <p class="note">Todos os itens: cartas, avatares, molduras, tabuleiros/tapetes, emotes, versos,
+        efeitos de vitória e pacotes. <b>Gerar código</b> cria um código de resgate que o jogador digita no jogo.
+        Itens com selo <span class="badge resgate">só resgate</span> são os novos da v19.</p>
+      <div class="row">
+        <div><label for="itemSearch">Buscar</label><input id="itemSearch" placeholder="nome ou id do item…"></div>
+        <div><label for="itemFilter">Tipo</label>
+          <select id="itemFilter">
+            <option value="todos">Todos os tipos</option>
+            <option value="card">🂠 Cartas</option>
+            <option value="avatar">🧙 Avatares</option>
+            <option value="frame">🟨 Molduras</option>
+            <option value="board">🌌 Tabuleiros / tapetes</option>
+            <option value="emote">😂 Emotes</option>
+            <option value="cardback">🎴 Versos de carta</option>
+            <option value="victory">🏆 Efeitos de vitória</option>
+            <option value="pack">🎁 Pacotes</option>
+          </select></div>
+        <div class="narrow"><label>&nbsp;</label>
+          <button class="gold" id="btnCreditsCode">● Gerar código de créditos</button></div>
+      </div>
+      <p class="note" id="itemCount"></p>
+      <div class="grid" id="itemGrid"></div>
+
+      <h3 style="margin-top:30px">Códigos gerados</h3>
+      <p class="note">Quantos resgates cada código já teve. Apagar um código impede novos resgates
+        (quem já resgatou fica com o item).</p>
+      <div class="row"><button class="narrow small" id="btnReloadCodes">↻ Atualizar lista</button></div>
+      <div style="overflow-x:auto"><table id="codesTable">
+        <thead><tr><th>Código</th><th>Prêmio</th><th>Usos</th><th>Validade</th><th>Criado</th><th></th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+
+    <!-- ---- ABA JOGADOR ---- -->
+    <section id="tab-jogador" class="panel hidden">
+      <h2>Jogador por nick</h2>
+      <div class="row">
+        <div><label for="nickInput">Nick exato do jogador</label>
+          <input id="nickInput" placeholder="ex.: sidney"></div>
+        <div class="narrow"><label>&nbsp;</label>
+          <button class="gold" id="btnLookup">Buscar jogador</button></div>
+      </div>
+      <p class="err" id="playerErr"></p>
+      <div id="playerSheet" class="hidden">
+        <h3 id="playerTitle"></h3>
+        <p class="note" id="playerUid"></p>
+        <p class="note">⚠️ Peça pro jogador <b>fechar o jogo</b> (ou sair e entrar de novo) antes de mexer:
+          se ele estiver jogando, o jogo pode salvar por cima das suas alterações.</p>
+        <div class="stat">
+          <div class="box"><div class="v" id="stElo">—</div><div class="k">Elo</div></div>
+          <div class="box"><div class="v" id="stPontos">—</div><div class="k">Pontos no elo</div></div>
+          <div class="box"><div class="v" id="stCredits">—</div><div class="k">Créditos ●</div></div>
+          <div class="box"><div class="v" id="stCards">—</div><div class="k">Cartas de expansão</div></div>
+          <div class="box"><div class="v" id="stCosm">—</div><div class="k">Cosméticos</div></div>
+        </div>
+        <details><summary>Coleção de cartas (expansão)</summary><div class="chips" id="playerCards"></div></details>
+        <details><summary>Cosméticos que ele tem</summary><div class="chips" id="playerCosm"></div></details>
+
+        <fieldset><legend>● Créditos</legend>
+          <div class="row">
+            <div><label for="creditsDelta">Quantidade (use número negativo pra tirar)</label>
+              <input id="creditsDelta" type="number" step="1" placeholder="ex.: 500 ou -200"></div>
+            <div class="narrow"><label>&nbsp;</label>
+              <button class="gold" id="btnCredits">Aplicar créditos</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>🏆 Pontos de ranqueada (com a matemática dos elos)</legend>
+          <p class="note">Sem elo → Escama (100) → Garra (200) → Dragão (350). Subiu de elo, os pontos
+            continuam contando no elo novo; caiu, volta pro elo anterior com o saldo
+            (ex.: Escama com 10 e −15 vira Sem elo com 95). Em <b>Sem elo</b>, tirar pontos não faz nada
+            (igual no jogo) — pra zerar alguém, use “Definir elo” abaixo.</p>
+          <div class="row">
+            <div><label for="rankedDelta">Pontos (+ ou −)</label>
+              <input id="rankedDelta" type="number" step="1" placeholder="ex.: 50 ou -30"></div>
+            <div class="narrow"><label>&nbsp;</label>
+              <button class="gold" id="btnRanked">Aplicar pontos</button></div>
+          </div>
+          <div class="row">
+            <div><label for="setEloSel">Definir elo direto</label>
+              <select id="setEloSel">
+                <option value="0">Sem elo</option><option value="1">Escama</option>
+                <option value="2">Garra</option><option value="3">Dragão</option>
+              </select></div>
+            <div><label for="setEloPontos">Pontos dentro do elo</label>
+              <input id="setEloPontos" type="number" step="1" min="0" value="0"></div>
+            <div class="narrow"><label>&nbsp;</label>
+              <button id="btnSetElo">Definir elo</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>🂠 Cartas</legend>
+          <div class="row">
+            <button class="gold" id="btnUnlockAllCards">Liberar TODAS as cartas (5 cópias de cada expansão)</button>
+          </div>
+          <div class="row">
+            <div><label for="cardSel">Carta específica (expansão)</label><select id="cardSel"></select></div>
+            <div><label for="cardQty">Cópias pra adicionar</label>
+              <input id="cardQty" type="number" step="1" min="1" value="1"></div>
+            <div class="narrow"><label>&nbsp;</label>
+              <button id="btnUnlockCard">Dar carta</button></div>
+          </div>
+          <p class="note">Cartas do deck base todo jogador já tem — por isso só as de expansão aparecem aqui.</p>
+        </fieldset>
+
+        <fieldset><legend>✨ Cosméticos</legend>
+          <div class="row">
+            <button class="gold" id="btnUnlockAllCosm">Liberar TODOS os cosméticos</button>
+          </div>
+          <div class="row">
+            <div><label for="cosmSel">Cosmético específico</label><select id="cosmSel"></select></div>
+            <div class="narrow"><label>&nbsp;</label>
+              <button id="btnUnlockCosm">Dar cosmético</button></div>
+          </div>
+        </fieldset>
+        <p class="ok" id="playerOk"></p>
+      </div>
+    </section>
+
+    <!-- ---- ABA REGISTRO ---- -->
+    <section id="tab-registro" class="panel hidden">
+      <h2>Registro de ações do admin</h2>
+      <p class="note">Tudo que é feito neste painel fica gravado aqui (coleção <code>adminLogs</code>).
+        Ninguém edita nem apaga registro — nem o admin.</p>
+      <div class="row"><button class="narrow small" id="btnReloadLogs">↻ Atualizar</button></div>
+      <div style="overflow-x:auto"><table id="logsTable">
+        <thead><tr><th>Quando</th><th>Ação</th><th>Detalhes</th><th>Admin</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MODAL GERAR CÓDIGO ============ -->
+<div id="modal"><div class="box" id="modalBox"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ================================================================
+   MITORYA — PAINEL ADMIN (arquivo único, vai ao lado do index.html)
+   Login primeiro; só passa quem tiver documento em admins/{uid}.
+   A proteção de verdade são as regras do Firestore
+   (mitorya-admin-regras.txt) — esconder o endereço não protege.
+   ================================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDMWLnAFZZP0KGP-GM7CbxY4En2cqUJf9g",
+  authDomain: "mitorya-3132e.firebaseapp.com",
+  databaseURL: "https://mitorya-3132e-default-rtdb.firebaseio.com",
+  projectId: "mitorya-3132e",
+  storageBucket: "mitorya-3132e.firebasestorage.app",
+  messagingSenderId: "483739545018",
+  appId: "1:483739545018:web:6986c553201f8b38270183"
+};
+
+/* ---------- catálogo: cartas (extraído do jogo v18.3) ---------- */
+const CARDS = [{"n": "Soldada da Guarda", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Escudeiro", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Espadachim", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Lanceira", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Arqueira da Floresta", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Caçador", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Batedora", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Aprendiz Arcana", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Ilusionista", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Iria, a Curandeira", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Mercenária", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Ladrão", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Filhote de Dragão", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Lobo Gigante", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Capitã da Guarda", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Cavaleiro Real", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Arqueira Élfica", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Feiticeira", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Assassino das Sombras", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Grifo Imperial", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Hidra Jovem", "t": "unidade", "r": "especial", "set": "base", "price": 220}, {"n": "Rainha Leonora de Aço", "t": "unidade", "r": "lendaria", "set": "base", "price": 600}, {"n": "Azrael, Arquimago Supremo", "t": "unidade", "r": "lendaria", "set": "base", "price": 600}, {"n": "Bahamut, Dragão Primordial", "t": "unidade", "r": "lendaria", "set": "base", "price": 600}, {"n": "Golpe Certeiro", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Muralha Viva", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Olho do Oráculo", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Sopro de Vida", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Troca de Destino", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Chamado do Dragão", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Emboscada", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Espinhos", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Rede de Caça", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Escudo Partido", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Último Suspiro", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Caçadora de Titãs", "t": "unidade", "r": "comum", "set": "base", "price": 80}, {"n": "Correntes do Abismo", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Virada do Destino", "t": "magia", "r": null, "set": "base", "price": 150}, {"n": "Fosso de Espinhos", "t": "armadilha", "r": null, "set": "base", "price": 150}, {"n": "Sentinela de Bronze", "t": "unidade", "r": "comum", "set": "exp1", "price": 80}, {"n": "Bruxa das Cinzas", "t": "unidade", "r": "comum", "set": "exp1", "price": 90}, {"n": "Duelista Veloz", "t": "unidade", "r": "especial", "set": "exp1", "price": 240}, {"n": "Golem de Obsidiana", "t": "unidade", "r": "especial", "set": "exp1", "price": 260}, {"n": "Fênix Renascida", "t": "unidade", "r": "lendaria", "set": "exp1", "price": 600}, {"n": "Chuva de Flechas", "t": "magia", "r": "especial", "set": "exp1", "price": 220}, {"n": "Pacto de Sangue", "t": "magia", "r": "comum", "set": "exp1", "price": 130}, {"n": "Manto de Sombras", "t": "armadilha", "r": "especial", "set": "exp1", "price": 260}, {"n": "Escudeira do Amanhecer", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Piqueiro da Muralha", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Recruta Valente", "t": "unidade", "r": "comum", "set": "exp2", "price": 70}, {"n": "Arqueira do Véu", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Batedor das Copas", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Atiradora Precisa", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Adepta das Marés", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Runista Menor", "t": "unidade", "r": "comum", "set": "exp2", "price": 80}, {"n": "Piromante Aprendiz", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Curandeira do Bosque", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Lâmina Silenciosa", "t": "unidade", "r": "comum", "set": "exp2", "price": 110}, {"n": "Saqueadora", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Espião da Corte", "t": "unidade", "r": "comum", "set": "exp2", "price": 80}, {"n": "Filhote de Grifo", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Tartaruga de Pedra", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Raposa Espectral", "t": "unidade", "r": "comum", "set": "exp2", "price": 100}, {"n": "Golem de Barro", "t": "unidade", "r": "comum", "set": "exp2", "price": 90}, {"n": "Lanceiro do Rio", "t": "unidade", "r": "comum", "set": "exp2", "price": 120}, {"n": "Cavaleira do Eclipse", "t": "unidade", "r": "especial", "set": "exp2", "price": 260}, {"n": "Mestre de Armas", "t": "unidade", "r": "especial", "set": "exp2", "price": 280}, {"n": "Arqueira da Lua", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Caçador de Dragões", "t": "unidade", "r": "especial", "set": "exp2", "price": 240}, {"n": "Arquimaga das Cinzas", "t": "unidade", "r": "especial", "set": "exp2", "price": 320}, {"n": "Oráculo Cego", "t": "unidade", "r": "especial", "set": "exp2", "price": 260}, {"n": "Druida da Floresta", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Assassina Real", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Sombra Vingativa", "t": "unidade", "r": "especial", "set": "exp2", "price": 280}, {"n": "Hidra de Gelo", "t": "unidade", "r": "especial", "set": "exp2", "price": 320}, {"n": "Grifo Ancião", "t": "unidade", "r": "especial", "set": "exp2", "price": 300}, {"n": "Seraphina, Lâmina do Amanhecer", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 750}, {"n": "Kael, Arqueiro do Fim", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 800}, {"n": "Morgana, Rainha das Brumas", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 850}, {"n": "Noctis, Rei Assassino", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 900}, {"n": "Leviatã Ancestral", "t": "unidade", "r": "lendaria", "set": "exp2", "price": 900}, {"n": "Fúria Controlada", "t": "magia", "r": "comum", "set": "exp2", "price": 120}, {"n": "Escudo de Runas", "t": "magia", "r": "comum", "set": "exp2", "price": 120}, {"n": "Brisa Curativa", "t": "magia", "r": "comum", "set": "exp2", "price": 110}, {"n": "Olhar do Falcão", "t": "magia", "r": "comum", "set": "exp2", "price": 120}, {"n": "Golpe Devastador", "t": "magia", "r": "especial", "set": "exp2", "price": 260}, {"n": "Muralha de Espinhos", "t": "magia", "r": "especial", "set": "exp2", "price": 240}, {"n": "Corrente de Gelo", "t": "magia", "r": "especial", "set": "exp2", "price": 280}, {"n": "Quebra da Bênção", "t": "magia", "r": "especial", "set": "exp2", "price": 320}, {"n": "Chuva de Fogo", "t": "magia", "r": "lendaria", "set": "exp2", "price": 550}, {"n": "Renascimento", "t": "magia", "r": "lendaria", "set": "exp2", "price": 600}, {"n": "Rede Reforçada", "t": "armadilha", "r": "comum", "set": "exp2", "price": 130}, {"n": "Espinhos Venenosos", "t": "armadilha", "r": "comum", "set": "exp2", "price": 140}, {"n": "Alarme da Torre", "t": "armadilha", "r": "comum", "set": "exp2", "price": 130}, {"n": "Manto Espelhado", "t": "armadilha", "r": "especial", "set": "exp2", "price": 300}, {"n": "Armadilha de Gelo", "t": "armadilha", "r": "especial", "set": "exp2", "price": 280}, {"n": "Último Desejo", "t": "armadilha", "r": "especial", "set": "exp2", "price": 260}, {"n": "Contramagia", "t": "armadilha", "r": "lendaria", "set": "exp2", "price": 650}, {"n": "Fosso Profundo", "t": "armadilha", "r": "lendaria", "set": "exp2", "price": 600}, {"n": "Golpe no Dragão", "t": "golpe", "r": null, "set": "base", "price": 120}]; /* {n:nome, t:tipo, r:raridade, set, price} */
+
+/* ---------- catálogo: cosméticos atuais do jogo ---------- */
+const COSMETICS = [
+ {id:"emote-boa",kind:"emote",icon:"👍",n:"Boa jogada!",price:0,img:""},
+ {id:"emote-quase",kind:"emote",icon:"😱",n:"Quase!",price:0,img:""},
+ {id:"emote-riso",kind:"emote",icon:"😂",n:"Risada",price:0,img:""},
+ {id:"emote-fogo",kind:"emote",icon:"🔥",n:"Fogo!",price:0,img:""},
+ {id:"emote-dragao",kind:"emote",icon:"🐲",n:"Dragão bravo",price:150,img:""},
+ {id:"emote-caveira",kind:"emote",icon:"💀",n:"Já era",price:150,img:""},
+ {id:"emote-coracao",kind:"emote",icon:"❤️",n:"Coração",price:120,img:""},
+ {id:"emote-oculos",kind:"emote",icon:"😎",n:"Tranquilo",price:120,img:""},
+ {id:"emote-estrela",kind:"emote",icon:"⭐",n:"Estrela da partida",price:150,img:""},
+ {id:"avatar-raposa",kind:"avatar",icon:"🦊",n:"Avatar Raposa",price:200,img:""},
+ {id:"avatar-lobo",kind:"avatar",icon:"🐺",n:"Avatar Lobo",price:200,img:""},
+ {id:"avatar-coruja-real",kind:"avatar",icon:"🦅",n:"Avatar Águia",price:250,img:""},
+ {id:"avatar-robo",kind:"avatar",icon:"🤖",n:"Avatar Robô",price:250,img:""},
+ {id:"avatar-fenix",kind:"avatar",icon:"🦩",n:"Avatar Fênix",price:300,img:""},
+ {id:"frame-ouro",kind:"frame",icon:"🟨",n:"Moldura de Ouro",price:300,img:""},
+ {id:"frame-neon",kind:"frame",icon:"🟩",n:"Moldura Neon",price:300,img:""},
+ {id:"frame-sangue",kind:"frame",icon:"🟥",n:"Moldura Sangue",price:300,img:""},
+ {id:"board-floresta",kind:"board",icon:"🌲",n:"Tabuleiro Floresta",price:350,img:""},
+ {id:"board-vulcao",kind:"board",icon:"🌋",n:"Tabuleiro Vulcão",price:350,img:""},
+ {id:"board-oceano",kind:"board",icon:"🌊",n:"Tabuleiro Oceano",price:350,img:""},
+ {id:"board-nebulosa",kind:"board",icon:"🌌",n:"Tabuleiro Nebulosa",price:400,img:""},
+ {id:"victory-trofeu",kind:"victory",icon:"🏆",n:"Vitória Troféu",price:250,img:""},
+ {id:"victory-dragao",kind:"victory",icon:"🐉",n:"Vitória Dragão",price:400,img:""},
+ {id:"victory-festa",kind:"victory",icon:"🎉",n:"Vitória Festa",price:250,img:""},
+ {id:"verso-dragao-dourado",kind:"cardback",icon:"🐲",n:"Verso Dragão Dourado",price:250,img:""},
+ {id:"verso-abismo",kind:"cardback",icon:"🌊",n:"Verso do Abismo",price:200,img:""},
+ {id:"verso-floresta",kind:"cardback",icon:"🌲",n:"Verso da Floresta",price:200,img:""}
+];
+/* ---------- itens NOVOS da v19 (imagem pinimg, só resgate) ----------
+   img: cole aqui a URL completa da imagem (a mesma do jogo v19)
+   pra aparecer a miniatura. Sem URL, mostra o ícone — o código de
+   resgate funciona igual, porque o que vale é o id. */
+const NEW_ITEMS_V19 = [
+ {id:"verso-espiral-carmesim",kind:"cardback",icon:"🎴",n:"Verso Espiral Carmesim",price:280,img:"https://i.pinimg.com/736x/49/07/53/490753826ded32c0160a9039f5d38f15.jpg"},
+ {id:"verso-portal-galactico",kind:"cardback",icon:"🎴",n:"Verso Portal Galáctico",price:300,img:"https://i.pinimg.com/736x/7b/ba/7d/7bba7d2942905280e5e35f65eaf5bbd9.jpg"},
+ {id:"verso-mare-tempestuosa",kind:"cardback",icon:"🎴",n:"Verso Maré Tempestuosa",price:230,img:"https://i.pinimg.com/736x/b2/72/da/b272dacad3d358103734f94d10dc5839.jpg"},
+ {id:"board-grimorio-dourado",kind:"board",icon:"🖼️",n:"Tapete Grimório Dourado",price:450,img:"https://i.pinimg.com/1200x/1c/02/17/1c02175bb2791f0d9226e37a2ca11d0f.jpg"},
+ {id:"board-quarto-neon",kind:"board",icon:"🖼️",n:"Tapete Quarto Neon",price:380,img:"https://i.pinimg.com/1200x/6c/12/69/6c1269afc479c6324f1942d7e9300897.jpg"},
+ {id:"board-verao-neon",kind:"board",icon:"🖼️",n:"Tapete Verão Neon",price:420,img:"https://i.pinimg.com/736x/98/25/ac/9825ac7210b95c687deb33c2daabf92c.jpg"},
+ {id:"board-dragao-roxo-veloz",kind:"board",icon:"🖼️",n:"Tapete Dragão Roxo Veloz",price:460,img:"https://i.pinimg.com/736x/1a/4a/c4/1a4ac403e5b5a6a35bffda4f9ac30bc2.jpg"},
+ {id:"board-dragao-carmesim",kind:"board",icon:"🖼️",n:"Tapete Dragão Carmesim",price:480,img:"https://i.pinimg.com/736x/cb/e8/24/cbe8241baae3457f884c41fb5924bdbf.jpg"},
+ {id:"board-sombra-sorridente",kind:"board",icon:"🖼️",n:"Tapete Sombra Sorridente",price:360,img:"https://i.pinimg.com/736x/d8/c3/0b/d8c30be095d096ac0c608e903db84b1f.jpg"},
+ {id:"avatar-chama-oculta",kind:"avatar",icon:"🧙",n:"Avatar Chama Oculta",price:320,img:"https://i.pinimg.com/736x/47/a1/bb/47a1bb607893da1787611bab3b59a86f.jpg"},
+ {id:"avatar-caveira-neon",kind:"avatar",icon:"🧙",n:"Avatar Caveira Neon",price:300,img:"https://i.pinimg.com/736x/f2/2c/d5/f22cd5deadb65f1f2efa94907a2542df.jpg"},
+ {id:"avatar-oculos-escuros",kind:"avatar",icon:"🧙",n:"Avatar Óculos Escuros",price:260,img:"https://i.pinimg.com/736x/94/c5/72/94c572f97060ae6211cbffb188e19833.jpg"},
+ {id:"avatar-rainha-entediada",kind:"avatar",icon:"🧙",n:"Avatar Rainha Entediada",price:340,img:"https://i.pinimg.com/1200x/88/b9/93/88b9938c6bfc4c7c422341b1ad1ded3c.jpg"},
+ {id:"avatar-vampira-gotica",kind:"avatar",icon:"🧙",n:"Avatar Vampira Gótica",price:320,img:"https://i.pinimg.com/736x/71/56/38/715638b6f7035b5d177173d66a94168f.jpg"}
+];
+const PACKS = [
+ {id:"iniciante",icon:"🌱",n:"Pacote do Iniciante",price:150,img:""},
+ {id:"expansao",icon:"🎴",n:"Pacote de Expansão",price:300,img:""},
+ {id:"colecionador",icon:"👑",n:"Pacote do Colecionador",price:750,img:""}
+];
+const KIND_LABEL = {card:"Carta",avatar:"Avatar",frame:"Moldura",board:"Tabuleiro / tapete",
+  emote:"Emote",cardback:"Verso de carta",victory:"Efeito de vitória",pack:"Pacote",credits:"Créditos"};
+const ALL_ITEMS = [
+  ...CARDS.map(c=>({itemId:c.n,itemType:"card",n:c.n,icon:"🂠",price:c.price,img:"",
+    meta:(c.r?c.r+" · ":"")+c.t+(c.set==="base"?" · deck base":" · "+c.set),base:c.set==="base"})),
+  ...[...COSMETICS,...NEW_ITEMS_V19].map(c=>({itemId:c.id,itemType:c.kind,n:c.n,icon:c.icon,
+    price:c.price,img:c.img||"",meta:c.id+(c.pin?" · pinimg "+c.pin:""),redeemOnly:!!c.redeemOnly})),
+  ...PACKS.map(p=>({itemId:p.id,itemType:"pack",n:p.n,icon:p.icon,price:p.price,img:p.img||"",meta:"pacote "+p.id}))
+];
+
+/* ---------- elos: MESMA matemática do jogo ---------- */
+const ELOS=[{id:"sem",n:"Sem elo",lim:100},{id:"escama",n:"Escama",lim:200},
+            {id:"garra",n:"Garra",lim:350},{id:"dragao",n:"Dragão",lim:Infinity}];
+const ELO_BASE=[0,100,300,650];
+function eloScoreOf(st){return ELO_BASE[st.elo]+st.pontos;}
+function decomposeEloScore(score){
+  let elo=0,p=Math.max(0,Math.round(score||0));
+  while(elo<3&&p>=ELOS[elo].lim){p-=ELOS[elo].lim;elo++;}
+  return {elo,pontos:p};
+}
+function rankedStateFromProfile(prof){
+  if(!prof)return {elo:0,pontos:0};
+  if(prof.rankedV>=18&&typeof prof.elo==="number")
+    return {elo:Math.max(0,Math.min(3,prof.elo)),pontos:Math.max(0,prof.pontosElo||0)};
+  return decomposeEloScore(Math.max(0,(prof.pontosRanked||1000)-1000));
+}
+function applyEloDelta(st,delta){
+  if(delta<0&&st.elo===0)return {elo:0,pontos:st.pontos,aplicado:0,promoted:false,demoted:false};
+  let elo=st.elo,p=st.pontos+delta;
+  while(elo<3&&p>=ELOS[elo].lim){p-=ELOS[elo].lim;elo++;}
+  while(elo>0&&p<0){elo--;p+=ELOS[elo].lim;}
+  if(p<0)p=0;
+  const novo={elo,pontos:p};
+  return {...novo,aplicado:eloScoreOf(novo)-eloScoreOf(st),promoted:elo>st.elo,demoted:elo<st.elo};
+}
+function eloFields(st){ /* campos que o jogo lê em profiles/{uid} */
+  const score=eloScoreOf(st);
+  return {elo:st.elo,pontosElo:st.pontos,eloScore:score,pontosRanked:1000+score,rankedV:18};
+}
+
+/* ---------- códigos de resgate ---------- */
+function normalizeCode(raw){
+  return String(raw||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"").replace(/-{2,}/g,"-").replace(/^-|-$/g,"");
+}
+function randomCode(){
+  const abc="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";
+  const buf=new Uint32Array(8);
+  (typeof crypto!=="undefined"&&crypto.getRandomValues)?crypto.getRandomValues(buf)
+    :buf.forEach((_,i)=>buf[i]=Math.floor(Math.random()*1e9));
+  buf.forEach(v=>s+=abc[v%abc.length]);
+  return "MITORYA-"+s.slice(0,4)+"-"+s.slice(4);
+}
+/* Monta o documento codes/{CODE}. Puro/testável: quem grava converte
+   expiresAtMs -> Timestamp e createdAt -> serverTimestamp. */
+function buildCodeDoc(opts){
+  const maxUses=Math.floor(Number(opts.maxUses));
+  if(!maxUses||maxUses<1)throw new Error("Informe quantos resgates o código permite (1 ou mais).");
+  const days=opts.expiryDays===""||opts.expiryDays==null?null:Number(opts.expiryDays);
+  if(days!==null&&(!isFinite(days)||days<1))throw new Error("Validade: deixe vazio (sem validade) ou informe dias (1 ou mais).");
+  const isCredits=opts.itemType==="credits";
+  const credits=isCredits?Math.floor(Number(opts.credits)):0;
+  if(isCredits&&(!credits||credits<1))throw new Error("Informe quantos créditos o código dá.");
+  if(isCredits&&credits>1000)throw new Error("Máximo 1000 créditos por resgate (limite das regras do jogo). Gere mais códigos se precisar.");
+  return {
+    itemId:isCredits?"credits":String(opts.itemId),
+    itemType:String(opts.itemType),
+    itemName:isCredits?("● "+credits+" créditos"):String(opts.itemName||opts.itemId),
+    credits:credits,
+    maxUses:maxUses,
+    uses:0,
+    expiresAtMs:days===null?null:(opts.nowMs||Date.now())+days*86400000,
+    exclusiveRedeemOnly:!!opts.exclusiveRedeemOnly,
+    active:true,
+    createdBy:String(opts.createdBy||""),
+    createdByEmail:String(opts.createdByEmail||"")
+  };
+}
+
+/* ---------- portão do admin (testável com firebase falso) ---------- */
+async function gateDecision(user,db){
+  if(!user)return "login";
+  const doc=await db.collection("admins").doc(user.uid).get();
+  return doc.exists?"admin":"denied";
+}
+
+/* ================================================================
+   Daqui pra baixo é tela. Nada roda sem admin confirmado.
+   ================================================================ */
+let auth=null,db=null,adminUser=null,currentPlayer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function show(view){
+  ["loginBox","deniedBox","panelBox"].forEach(id=>$(id).classList.toggle("hidden",id!==view));
+}
+function requireAdmin(){
+  if(!adminUser)throw new Error("Sessão de admin não confirmada. Entre de novo.");
+}
+async function audit(action,details,target){
+  try{
+    await db.collection("adminLogs").add({
+      action:action,details:String(details||""),
+      adminUid:adminUser.uid,adminEmail:adminUser.email||"",
+      targetUid:(target&&target.uid)||"",targetNick:(target&&target.nick)||"",
+      at:firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }catch(e){console.warn("audit falhou",e);}
+}
+async function copyText(txt,btn){
+  try{await navigator.clipboard.writeText(txt);}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+    ta.select();document.execCommand("copy");ta.remove();
+  }
+  if(btn){const old=btn.textContent;btn.textContent="Copiado ✓";setTimeout(()=>btn.textContent=old,1600);}
+}
+function fmtDate(ts){
+  if(!ts)return "sem validade";
+  const d=ts.toDate?ts.toDate():new Date(ts);
+  return d.toLocaleDateString("pt-BR")+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+
+/* ---------- login ---------- */
+async function resolveEmail(id){
+  id=String(id||"").trim();
+  if(id.includes("@"))return id.toLowerCase();
+  const doc=await db.collection("usernames").doc(id.toLowerCase()).get();
+  if(!doc.exists||!doc.data().loginEmail)throw new Error("Usuário ou senha não conferem.");
+  return doc.data().loginEmail;
+}
+async function doLogin(){
+  $("loginErr").textContent="";$("btnLogin").disabled=true;
+  try{
+    const email=await resolveEmail($("loginId").value);
+    await auth.signInWithEmailAndPassword(email,$("loginPass").value);
+    /* onAuthStateChanged confere se é admin */
+  }catch(e){$("loginErr").textContent="Usuário/e-mail ou senha não conferem. Confira e tente de novo.";}
+  finally{$("btnLogin").disabled=false;}
+}
+async function doGoogle(){
+  $("loginErr").textContent="";
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(provider);
+  }catch(e){$("loginErr").textContent="Login com Google cancelado ou bloqueado pelo navegador.";}
+}
+async function onUser(user){
+  if(!user){adminUser=null;show("loginBox");return;}
+  $("loginStatus").textContent="Conferindo se você é admin…";
+  let decision;
+  try{decision=await gateDecision(user,db);}
+  catch(e){
+    $("loginStatus").textContent="";
+    $("loginErr").textContent="Não consegui conferir o admin (regras novas já foram publicadas?). Tente de novo.";
+    show("loginBox");return;
+  }
+  $("loginStatus").textContent="";
+  if(decision!=="admin"){
+    adminUser=null;
+    $("deniedWho").textContent=user.email||user.uid;
+    show("deniedBox");return;
+  }
+  adminUser=user;
+  $("adminWho").textContent=user.email||user.uid;
+  $("adminUid").textContent="UID: "+user.uid;
+  show("panelBox");
+  renderItems();loadCodes();fillPlayerSelects();
+}
+
+/* ---------- itens ---------- */
+function renderItems(){
+  const q=($("itemSearch").value||"").trim().toLowerCase();
+  const f=$("itemFilter").value;
+  const list=ALL_ITEMS.filter(it=>
+    (f==="todos"||it.itemType===f)&&
+    (!q||it.n.toLowerCase().includes(q)||String(it.itemId).toLowerCase().includes(q)));
+  $("itemCount").textContent=list.length+" item(ns) de "+ALL_ITEMS.length+" no total.";
+  $("itemGrid").innerHTML=list.map(it=>{
+    const idx=ALL_ITEMS.indexOf(it);
+    return `<div class="item">
+      <div class="thumb">${it.img?`<img src="${esc(it.img)}" alt="" onerror="this.remove()">`:esc(it.icon)}</div>
+      <b>${esc(it.n)}</b>
+      <div>${it.redeemOnly?'<span class="badge resgate">só resgate</span> ':''}${it.base?'<span class="badge base">deck base</span> ':''}<span class="badge">${esc(KIND_LABEL[it.itemType]||it.itemType)}</span></div>
+      <div class="meta">${esc(it.meta)}</div>
+      <div class="price">● ${it.price}${it.base?' <span class="note">(valor; base já é de todos)</span>':''}</div>
+      <button class="gold small" data-gen="${idx}">🎟️ Gerar código</button>
+    </div>`;
+  }).join("")||'<p class="note">Nenhum item com essa busca.</p>';
+  $("itemGrid").querySelectorAll("[data-gen]").forEach(b=>
+    b.onclick=()=>openCodeModal(ALL_ITEMS[Number(b.dataset.gen)]));
+}
+
+/* ---------- gerar código ---------- */
+function openCodeModal(item){ /* item null = código de créditos */
+  requireAdmin();
+  const isCredits=!item;
+  $("modalBox").innerHTML=`
+    <h3>${isCredits?"● Código de créditos":"🎟️ Código: "+esc(item.n)}</h3>
+    <p class="note">${isCredits?"O jogador resgata e recebe os créditos na conta."
+      :esc(KIND_LABEL[item.itemType]||item.itemType)+" · valor ● "+item.price+" · id <code>"+esc(item.itemId)+"</code>"}</p>
+    ${isCredits?`<label for="mCredits">Quantos créditos por resgate? (máx. 1000)</label>
+      <input id="mCredits" type="number" min="1" max="1000" step="1" value="300">`:""}
+    <label for="mUses">Quantos resgates esse código permite? *</label>
+    <input id="mUses" type="number" min="1" step="1" value="1">
+    <label for="mDays">Validade em dias (vazio = sem validade)</label>
+    <input id="mDays" type="number" min="1" step="1" placeholder="ex.: 30">
+    <label for="mCustom">Código personalizado (vazio = gerar automático)</label>
+    <input id="mCustom" placeholder="ex.: DRAGAO2027" style="text-transform:uppercase">
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--txt)">
+      <input type="checkbox" id="mRedeemOnly" style="width:auto;min-height:auto;margin-top:3px"
+        ${item&&item.redeemOnly?"checked":""}>
+      <span>Marcar como <b>só resgate</b> (item exclusivo de código, não vendido na loja)</span></label>
+    <p class="err" id="mErr"></p>
+    <div class="row">
+      <button id="mCancel">Cancelar</button>
+      <button class="gold" id="mCreate">Criar código</button>
+    </div>`;
+  $("modal").classList.add("on");
+  $("mCancel").onclick=closeModal;
+  $("mCreate").onclick=async()=>{
+    $("mErr").textContent="";$("mCreate").disabled=true;
+    try{
+      const code=normalizeCode($("mCustom").value)||randomCode();
+      if(code.length<4)throw new Error("Código personalizado precisa de pelo menos 4 caracteres (letras, números e -).");
+      const docData=buildCodeDoc({
+        itemId:item?item.itemId:"credits",itemType:item?item.itemType:"credits",
+        itemName:item?item.n:"",credits:isCredits?$("mCredits").value:0,
+        maxUses:$("mUses").value,expiryDays:$("mDays").value,
+        exclusiveRedeemOnly:$("mRedeemOnly").checked,
+        createdBy:adminUser.uid,createdByEmail:adminUser.email||""
+      });
+      const ref=db.collection("codes").doc(code);
+      await db.runTransaction(async tx=>{
+        const snap=await tx.get(ref);
+        if(snap.exists)throw new Error("Esse código já existe. Escolha outro.");
+        tx.set(ref,{
+          itemId:docData.itemId,itemType:docData.itemType,itemName:docData.itemName,
+          credits:docData.credits,maxUses:docData.maxUses,uses:0,
+          expiresAt:docData.expiresAtMs?firebase.firestore.Timestamp.fromMillis(docData.expiresAtMs):null,
+          exclusiveRedeemOnly:docData.exclusiveRedeemOnly,active:true,
+          createdBy:docData.createdBy,createdByEmail:docData.createdByEmail,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+      });
+      await audit("codigo.criar",
+        code+" → "+docData.itemName+" ("+docData.itemType+"/"+docData.itemId+"), "+
+        docData.maxUses+" resgate(s)"+(docData.expiresAtMs?", validade "+fmtDate(docData.expiresAtMs):", sem validade")+
+        (docData.exclusiveRedeemOnly?", só resgate":""));
+      $("modalBox").innerHTML=`
+        <h3>✅ Código criado</h3>
+        <p class="note">${esc(docData.itemName)} · ${docData.maxUses} resgate(s)${docData.expiresAtMs?" · válido até "+fmtDate(docData.expiresAtMs):" · sem validade"}</p>
+        <div class="bigcode"><code>${esc(code)}</code></div>
+        <div class="row">
+          <button class="gold" id="mCopy">📋 Copiar código</button>
+          <button id="mClose">Fechar</button>
+        </div>`;
+      $("mCopy").onclick=e=>copyText(code,e.target);
+      $("mClose").onclick=closeModal;
+      loadCodes();
+    }catch(e){
+      $("mErr").textContent=e.message||"Não consegui criar o código. Confira as regras publicadas e tente de novo.";
+      $("mCreate").disabled=false;
+    }
+  };
+}
+function closeModal(){$("modal").classList.remove("on");$("modalBox").innerHTML="";}
+
+async function loadCodes(){
+  if(!adminUser)return;
+  const tbody=$("codesTable").querySelector("tbody");
+  try{
+    const snap=await db.collection("codes").orderBy("createdAt","desc").limit(100).get();
+    if(snap.empty){tbody.innerHTML='<tr><td colspan="6" class="note">Nenhum código gerado ainda.</td></tr>';return;}
+    tbody.innerHTML=snap.docs.map(d=>{
+      const c=d.data();
+      const expired=c.expiresAt&&c.expiresAt.toMillis()<Date.now();
+      return `<tr>
+        <td><code>${esc(d.id)}</code>${c.exclusiveRedeemOnly?' <span class="badge resgate">só resgate</span>':''}</td>
+        <td>${esc(c.itemName||c.itemId)}<div class="note">${esc(KIND_LABEL[c.itemType]||c.itemType)}</div></td>
+        <td><b>${c.uses||0}</b> / ${c.maxUses}${(c.uses||0)>=(c.maxUses||0)?' <span class="err">esgotado</span>':''}</td>
+        <td>${c.expiresAt?fmtDate(c.expiresAt):"sem validade"}${expired?' <span class="err">vencido</span>':''}</td>
+        <td>${c.createdAt?fmtDate(c.createdAt):"—"}</td>
+        <td><div class="row" style="flex-wrap:nowrap">
+          <button class="small" data-copy="${esc(d.id)}">Copiar</button>
+          <button class="small danger" data-del="${esc(d.id)}">Apagar</button></div></td></tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(b.dataset.copy,b));
+    tbody.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Apagar o código "+b.dataset.del+"? Ninguém mais resgata ele."))return;
+      await db.collection("codes").doc(b.dataset.del).delete();
+      await audit("codigo.apagar",b.dataset.del);
+      loadCodes();
+    });
+  }catch(e){
+    tbody.innerHTML='<tr><td colspan="6" class="err">Não consegui listar os códigos. As regras novas foram publicadas?</td></tr>';
+  }
+}
+
+/* ---------- jogador ---------- */
+function fillPlayerSelects(){
+  $("cardSel").innerHTML=CARDS.filter(c=>c.set!=="base")
+    .map(c=>`<option value="${esc(c.n)}">${esc(c.n)} (● ${c.price})</option>`).join("");
+  $("cosmSel").innerHTML=[...COSMETICS,...NEW_ITEMS_V19]
+    .map(c=>`<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.n)} — ${esc(KIND_LABEL[c.kind])} (● ${c.price})</option>`).join("");
+}
+async function lookupPlayer(){
+  requireAdmin();
+  $("playerErr").textContent="";$("playerOk").textContent="";
+  const nick=$("nickInput").value.trim();
+  if(!nick){$("playerErr").textContent="Digite o nick do jogador.";return;}
+  try{
+    const u=await db.collection("usernames").doc(nick.toLowerCase()).get();
+    if(!u.exists){$("playerErr").textContent="Jogador “"+nick+"” não encontrado. Confira o nick exato.";$("playerSheet").classList.add("hidden");return;}
+    currentPlayer={uid:u.data().uid,nick:u.data().nome||nick};
+    await refreshPlayer();
+  }catch(e){$("playerErr").textContent="Erro ao buscar: "+(e.message||e);}
+}
+async function refreshPlayer(){
+  const uid=currentPlayer.uid;
+  const [priv,prof]=await Promise.all([
+    db.collection("users").doc(uid).get(),
+    db.collection("profiles").doc(uid).get()
+  ]);
+  currentPlayer.priv=priv.exists?priv.data():{};
+  currentPlayer.prof=prof.exists?prof.data():{};
+  const st=rankedStateFromProfile(currentPlayer.prof);
+  const owned=currentPlayer.priv.owned||{};
+  const expOwned=CARDS.filter(c=>c.set!=="base"&&(owned[c.n]||0)>0);
+  const cosmOwned=(currentPlayer.priv.cosmetics&&currentPlayer.priv.cosmetics.owned)||[];
+  $("playerTitle").textContent="🧙 "+currentPlayer.nick;
+  $("playerUid").textContent="UID: "+uid;
+  $("stElo").textContent=ELOS[st.elo].n;
+  $("stPontos").textContent=st.pontos+(st.elo<3?" / "+ELOS[st.elo].lim:"");
+  $("stCredits").textContent="● "+(currentPlayer.priv.credits||0);
+  $("stCards").textContent=expOwned.length+" / "+CARDS.filter(c=>c.set!=="base").length;
+  $("stCosm").textContent=cosmOwned.length;
+  $("playerCards").innerHTML=expOwned.length
+    ?expOwned.map(c=>`<span class="chip">${esc(c.n)} ×${owned[c.n]}</span>`).join("")
+    :'<span class="note">Nenhuma carta de expansão ainda.</span>';
+  const cosmName=id=>{const c=[...COSMETICS,...NEW_ITEMS_V19].find(x=>x.id===id);return c?c.icon+" "+c.n:id;};
+  $("playerCosm").innerHTML=cosmOwned.length
+    ?cosmOwned.map(id=>`<span class="chip">${esc(cosmName(id))}</span>`).join("")
+    :'<span class="note">Nenhum cosmético comprado ainda (os grátis ele já tem).</span>';
+  $("playerSheet").classList.remove("hidden");
+}
+function playerDone(msg){$("playerOk").textContent="✅ "+msg;$("playerErr").textContent="";}
+async function playerAction(fn){
+  requireAdmin();
+  if(!currentPlayer){$("playerErr").textContent="Busque um jogador primeiro.";return;}
+  try{await fn();await refreshPlayer();}
+  catch(e){$("playerErr").textContent="Erro: "+(e.message||e);}
+}
+function wirePlayer(){
+  $("btnLookup").onclick=lookupPlayer;
+  $("nickInput").addEventListener("keydown",e=>{if(e.key==="Enter")lookupPlayer();});
+  $("btnCredits").onclick=()=>playerAction(async()=>{
+    const delta=Math.floor(Number($("creditsDelta").value));
+    if(!delta)throw new Error("Informe uma quantidade diferente de zero.");
+    const ref=db.collection("users").doc(currentPlayer.uid);
+    let before=0,after=0;
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      before=(snap.exists&&snap.data().credits)||0;
+      after=Math.max(0,before+delta);
+      tx.set(ref,{credits:after},{merge:true});
+    });
+    await audit("jogador.creditos","● "+before+" → ● "+after+" ("+(delta>0?"+":"")+delta+")",currentPlayer);
+    playerDone("Créditos de "+currentPlayer.nick+": ● "+before+" → ● "+after+".");
+  });
+  $("btnRanked").onclick=()=>playerAction(async()=>{
+    const delta=Math.floor(Number($("rankedDelta").value));
+    if(!delta)throw new Error("Informe pontos diferentes de zero.");
+    const ref=db.collection("profiles").doc(currentPlayer.uid);
+    let before,after;
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      before=rankedStateFromProfile(snap.exists?snap.data():null);
+      after=applyEloDelta(before,delta);
+      tx.set(ref,eloFields(after),{merge:true});
+    });
+    const txt=ELOS[before.elo].n+" "+before.pontos+" → "+ELOS[after.elo].n+" "+after.pontos+
+      (after.aplicado!==delta?" (aplicado "+after.aplicado+" de "+delta+": Sem elo não perde ponto)":"");
+    await audit("jogador.pontos",txt,currentPlayer);
+    playerDone(currentPlayer.nick+": "+txt+".");
+  });
+  $("btnSetElo").onclick=()=>playerAction(async()=>{
+    const elo=Math.max(0,Math.min(3,Number($("setEloSel").value)));
+    let pontos=Math.max(0,Math.floor(Number($("setEloPontos").value)||0));
+    if(elo<3&&pontos>=ELOS[elo].lim)
+      throw new Error(ELOS[elo].n+" vai até "+(ELOS[elo].lim-1)+" pontos; "+pontos+" já seria o elo seguinte.");
+    if(!confirm("Definir "+currentPlayer.nick+" como "+ELOS[elo].n+" com "+pontos+" pontos?"))return;
+    await db.collection("profiles").doc(currentPlayer.uid).set(eloFields({elo,pontos}),{merge:true});
+    await audit("jogador.elo","definido "+ELOS[elo].n+" · "+pontos+" pontos",currentPlayer);
+    playerDone(currentPlayer.nick+" agora é "+ELOS[elo].n+" com "+pontos+" pontos.");
+  });
+  $("btnUnlockAllCards").onclick=()=>playerAction(async()=>{
+    if(!confirm("Liberar TODAS as cartas de expansão (5 cópias de cada) pra "+currentPlayer.nick+"?"))return;
+    const ref=db.collection("users").doc(currentPlayer.uid);
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      const owned={...((snap.exists&&snap.data().owned)||{})};
+      CARDS.filter(c=>c.set!=="base").forEach(c=>owned[c.n]=Math.max(owned[c.n]||0,5));
+      tx.set(ref,{owned},{merge:true});
+    });
+    await audit("jogador.cartas.todas","5 cópias de cada carta de expansão",currentPlayer);
+    playerDone("Todas as cartas liberadas pra "+currentPlayer.nick+".");
+  });
+  $("btnUnlockCard").onclick=()=>playerAction(async()=>{
+    const name=$("cardSel").value,qty=Math.max(1,Math.floor(Number($("cardQty").value)||1));
+    const ref=db.collection("users").doc(currentPlayer.uid);
+    let total=0;
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      const owned={...((snap.exists&&snap.data().owned)||{})};
+      owned[name]=(owned[name]||0)+qty;total=owned[name];
+      tx.set(ref,{owned},{merge:true});
+    });
+    await audit("jogador.carta","+"+qty+"× "+name+" (total "+total+")",currentPlayer);
+    playerDone(currentPlayer.nick+" ganhou "+qty+"× "+name+" (agora tem "+total+").");
+  });
+  $("btnUnlockAllCosm").onclick=()=>playerAction(async()=>{
+    if(!confirm("Liberar TODOS os cosméticos (incl. os novos v19) pra "+currentPlayer.nick+"?"))return;
+    const ref=db.collection("users").doc(currentPlayer.uid);
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      const cosm={...((snap.exists&&snap.data().cosmetics)||{})};
+      const owned=new Set(cosm.owned||[]);
+      [...COSMETICS,...NEW_ITEMS_V19].forEach(c=>owned.add(c.id));
+      cosm.owned=[...owned];
+      if(!cosm.equipped)cosm.equipped={emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]};
+      tx.set(ref,{cosmetics:cosm},{merge:true});
+    });
+    await audit("jogador.cosmeticos.todos","todos os cosméticos liberados",currentPlayer);
+    playerDone("Todos os cosméticos liberados pra "+currentPlayer.nick+".");
+  });
+  $("btnUnlockCosm").onclick=()=>playerAction(async()=>{
+    const id=$("cosmSel").value;
+    const ref=db.collection("users").doc(currentPlayer.uid);
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      const cosm={...((snap.exists&&snap.data().cosmetics)||{})};
+      const owned=new Set(cosm.owned||[]);owned.add(id);
+      cosm.owned=[...owned];
+      if(!cosm.equipped)cosm.equipped={emotes:["emote-boa","emote-quase","emote-riso","emote-fogo"]};
+      tx.set(ref,{cosmetics:cosm},{merge:true});
+    });
+    await audit("jogador.cosmetico",id,currentPlayer);
+    playerDone(currentPlayer.nick+" ganhou o cosmético "+id+".");
+  });
+}
+
+/* ---------- registro ---------- */
+async function loadLogs(){
+  if(!adminUser)return;
+  const tbody=$("logsTable").querySelector("tbody");
+  try{
+    const snap=await db.collection("adminLogs").orderBy("at","desc").limit(50).get();
+    if(snap.empty){tbody.innerHTML='<tr><td colspan="4" class="note">Nenhuma ação registrada ainda.</td></tr>';return;}
+    tbody.innerHTML=snap.docs.map(d=>{
+      const l=d.data();
+      return `<tr><td>${l.at?fmtDate(l.at):"—"}</td><td><code>${esc(l.action)}</code></td>
+        <td>${esc(l.details)}${l.targetNick?' <span class="note">→ '+esc(l.targetNick)+'</span>':''}</td>
+        <td>${esc(l.adminEmail||l.adminUid)}</td></tr>`;
+    }).join("");
+  }catch(e){
+    tbody.innerHTML='<tr><td colspan="4" class="err">Não consegui ler o registro. As regras novas foram publicadas?</td></tr>';
+  }
+}
+
+/* ---------- arranque ---------- */
+function init(){
+  if(typeof firebase==="undefined"){
+    $("loginErr").textContent="Não consegui carregar o Firebase (internet?). Recarregue a página.";
+    return;
+  }
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  auth=firebase.auth();db=firebase.firestore();
+  $("btnLogin").onclick=doLogin;
+  $("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+  $("btnGoogle").onclick=doGoogle;
+  $("btnLogout").onclick=()=>auth.signOut();
+  $("btnDeniedLogout").onclick=()=>auth.signOut();
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+    ["itens","jogador","registro"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+    if(b.dataset.tab==="registro")loadLogs();
+    if(b.dataset.tab==="itens")loadCodes();
+  });
+  $("itemSearch").addEventListener("input",renderItems);
+  $("itemFilter").addEventListener("change",renderItems);
+  $("btnCreditsCode").onclick=()=>openCodeModal(null);
+  $("btnReloadCodes").onclick=loadCodes;
+  $("btnReloadLogs").onclick=loadLogs;
+  $("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
+  wirePlayer();
+  auth.onAuthStateChanged(onUser);
+}
+if(typeof document!=="undefined"&&document.getElementById&&document.getElementById("loginBox")){
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+  else init();
+}
+/* exposto só pros testes automáticos */
+if(typeof window!=="undefined")window.__MITORYA_ADMIN_TEST__={
+  ELOS,applyEloDelta,eloFields,rankedStateFromProfile,buildCodeDoc,normalizeCode,randomCode,
+  gateDecision,ALL_ITEMS,CARDS,COSMETICS,NEW_ITEMS_V19,PACKS};
+</script>
+</body>
+</html>
